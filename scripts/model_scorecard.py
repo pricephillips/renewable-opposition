@@ -25,6 +25,12 @@ Stage rule (each model, each stage)
   misses in a row. The rule is applied from the oldest period forward, so the
   result is the same on every run with the same inputs.
 
+Drift (model program, stage three)
+  The two latest live vintages are compared on the counties both hold: the
+  rank correlation (Spearman) of the rank score, and the share of counties
+  whose band changed. Either one past its limit (config/model_program.json
+  "drift") flags the model, and the monthly workflow opens an issue.
+
 Writes (internal)
   data/model/model_scorecard.json   every measure, every stage's state, and
                                     what changed since the committed file
@@ -34,7 +40,8 @@ Usage
   python scripts/model_scorecard.py [--today YYYY-MM-DD] [--github-output PATH]
 
 --github-output appends stage_changed=true|false and a one-line message, for
-the monthly workflow to open an issue when a stage opens or closes.
+the monthly workflow to open an issue when a stage opens or closes. The
+workflow reads the drift flags from the JSON file.
 """
 from __future__ import annotations
 
@@ -211,6 +218,54 @@ def stage_states(chain: list[dict], spec: dict) -> dict:
 
 
 # ── Scorecard ───────────────────────────────────────────────────────────────
+def _ranks(v: list[float]) -> list[float]:
+    """Ranks from 1, ties sharing their mean rank."""
+    order = sorted(range(len(v)), key=lambda i: v[i])
+    r = [0.0] * len(v)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return r
+
+
+def spearman(a: list[float], b: list[float]) -> float | None:
+    if len(a) < 3:
+        return None
+    ra, rb = _ranks(a), _ranks(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    va = sum((x - ma) ** 2 for x in ra) ** 0.5
+    vb = sum((y - mb) ** 2 for y in rb) ** 0.5
+    return None if va == 0 or vb == 0 else cov / (va * vb)
+
+
+def drift(prev: list[dict], cur: list[dict], cfg: dict) -> dict:
+    """Rank correlation and band moves between two vintages, on the counties both hold."""
+    a = {r["county_fips"]: r for r in prev}
+    common = [r for r in cur if r["county_fips"] in a]
+    pairs = [(float(a[r["county_fips"]]["rank_score"]), float(r["rank_score"])) for r in common
+             if a[r["county_fips"]].get("rank_score", "") != "" and r.get("rank_score", "") != ""]
+    rho = spearman([x for x, _ in pairs], [y for _, y in pairs])
+    col = cfg.get("band_column")
+    banded = [r for r in common if col and r.get(col) and a[r["county_fips"]].get(col)]
+    moved = sum(1 for r in banded if r[col] != a[r["county_fips"]][col])
+    share = moved / len(banded) if banded else None
+    reasons = []
+    if rho is not None and rho < cfg["min_rank_correlation"]:
+        reasons.append(f"rank correlation {rho:.3f} is below {cfg['min_rank_correlation']}")
+    if share is not None and share > cfg["max_band_moved_share"]:
+        reasons.append(f"{share:.1%} of counties changed band, more than {cfg['max_band_moved_share']:.0%}")
+    return {"counties": len(pairs), "rank_correlation": None if rho is None else round(rho, 4),
+            "banded": len(banded), "band_moved": moved,
+            "band_moved_share": None if share is None else round(share, 4),
+            "flagged": bool(reasons), "reasons": reasons}
+
+
 def build(program: dict, root: Path, today: dt.date) -> dict:
     manifest_path = root / VINTAGE_REL / "manifest.csv"
     manifest = read_csv(manifest_path) if manifest_path.exists() else []
@@ -231,10 +286,18 @@ def build(program: dict, root: Path, today: dt.date) -> dict:
         stop = spec.get("stop_rule")
         stop_hit = bool(stop and today > dt.date.fromisoformat(stop["by"])
                         and states.get(stop["stage"], {}).get("state") != "open")
+        live = sorted((m for m in manifest if m["model"] == model and m["kind"] == "live"),
+                      key=lambda m: m["as_of"])
+        moved = None
+        if spec.get("drift") and len(live) >= 2:
+            a, b = live[-2:]
+            moved = {"from": a["vintage_id"], "to": b["vintage_id"],
+                     **drift(read_csv(root / VINTAGE_REL / model / f"{a['vintage_id']}.csv"),
+                             read_csv(root / VINTAGE_REL / model / f"{b['vintage_id']}.csv"), spec["drift"])}
         models[model] = {"name": spec["name"], "horizon_months": spec["horizon_months"],
                          "vintages": sorted(vs, key=lambda v: v["as_of"]),
                          "periods": [v["vintage_id"] for v in chain], "stages": states,
-                         "stop_rule_reached": stop_hit}
+                         "stop_rule_reached": stop_hit, "drift": moved}
     return {"as_of": today.isoformat(), "program_version": program.get("version", ""), "models": models}
 
 
@@ -288,6 +351,13 @@ def report(card: dict, program: dict) -> str:
                   + ("The stop rule has been reached." if m["stop_rule_reached"] else
                      f"Stop rule: {spec['stop_rule']['stage']} must open by {spec['stop_rule']['by']}."
                      if spec.get("stop_rule") else ""), ""]
+        d = m.get("drift")
+        if d:
+            lines += [f"Drift from {d['from']} to {d['to']}: rank correlation {_f(d['rank_correlation'])} on "
+                      f"{d['counties']} counties; {d['band_moved']} of {d['banded']} counties changed band. "
+                      + ("Flagged: " + "; ".join(d["reasons"]) + "." if d["flagged"] else "Within the limits."), ""]
+        elif spec.get("drift"):
+            lines += ["Drift: needs two live vintages.", ""]
     return "\n".join(lines).rstrip() + "\n"
 
 
