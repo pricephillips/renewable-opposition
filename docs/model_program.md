@@ -82,6 +82,8 @@ The smaller pool was tried the same day as a sixth stage two challenger, `yearly
 
 **Stage C1: the shared core.** Pin `cost_core.py` from data-centers with a `config/cost_format.lock`, move `scripts/cost_ledger.py` onto it, and delete the copied code. This closes the gap the staff admin page lists.
 
+Built on November 30, 2026, as step 2 of the shared core plan Price approved on November 13 (`docs/shared_cost_core_plan.md` in data-centers). `scripts/cost_core.py` is the same bytes as data-centers' `cost_core.py`, and `config/cost_format.lock` pins its SHA-256 with the same values as the data-centers lock. `scripts/cost_ledger.py` and `scripts/cost_cfo.py` now take the anchor format, the date spans, escalation, capital at risk, the deferral cost and the wording guard from the core, so the copied code is gone. Every file under `data/cost/` and the stale anchor report came out byte for byte the same before and after the change, on the run dates of November 12 and November 30, 2026. `tests/test_cost_ledger.py` fails when the core and the lock differ, and the weekly shared formats job (`shared-formats.yml`) compares the lock with the data-centers one.
+
 **Stage C2: spec 039 parity in the ledger.** Market-scoped anchors and the carrying cost on deployed capital.
 
 **Stage C3: what staff read.** Per-site cost cards and a staff-only cost page.

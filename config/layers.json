@@ -322,6 +322,10 @@
     "scripts/promote_reviewed.py": "The gated step from review to seed; marks each promoted row and records its decisions (derived)."
   },
   "dynamic": {
+    "scripts/cost_core.py": {
+      "files": [],
+      "reason": "The shared cost core, the same bytes as data-centers cost_core.py (pinned by config/cost_format.lock). Its selftest writes fixture files to a temporary directory only; it writes no repository file."
+    },
     "scripts/model_vintage.py": {
       "files": ["data/model/vintages/manifest.csv", "data/model/vintages/*/*.csv"],
       "reason": "Freezes each model's scores into data/model/vintages/<model>/<vintage_id>.csv, named by the model in config/model_program.json and the date, and appends to the manifest. A frozen file is never rewritten. Tests write to a temp dir."

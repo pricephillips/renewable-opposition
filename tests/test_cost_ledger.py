@@ -261,3 +261,15 @@ def test_stale_items_report_and_github_output(tmp_path):
     cfo.write_github_output(out2, [])
     assert out2.read_text() == "stale=false\nstale_count=0\n"
     assert not cl.banned_hits({"report": report})
+
+
+def test_the_shared_cost_core_matches_its_lock():
+    """scripts/cost_core.py is the same bytes as data-centers' cost_core.py,
+    pinned by config/cost_format.lock (docs/model_program.md, stage C1)."""
+    import cost_core
+    from common import ROOT
+    assert cost_core.lock_problems(ROOT / "config" / "cost_format.lock", ROOT / "scripts" / "cost_core.py") == []
+    assert cost_core.selftest() == 0
+    # The ledger keeps no copy of a shared rule.
+    assert cl.AnchorError is cost_core.AnchorError and cl.BANNED is cost_core.BANNED
+    assert cl.span_range is cost_core.span_range and cl.parse_partial is cost_core.parse_partial
