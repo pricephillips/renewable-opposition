@@ -5,7 +5,7 @@
     "scripts/model_vintage.py freezes a model's scores into data/model/vintages/<model>/ and never edits a frozen file. scripts/model_scorecard.py scores every frozen vintage against the outcomes recorded since and opens or closes each stage by the rule below. No step waits on a person.",
     "A new model is one more entry here with a kind the two scripts know. A new place or technology needs no code: the frame and the outcome come from the published record."
   ],
-  "version": "2026-11-26",
+  "version": "2026-11-29",
   "models": {
     "headwind_county": {
       "name": "Renewable Headwind Model, county part",
@@ -43,6 +43,21 @@
         "test_years": [2022, 2023, 2024, 2025],
         "C": 0.1,
         "gate": {"brier_skill_min": 0.05, "years_needed": 3, "auc_reference": "window_annualized", "auc_tolerance": 0.0}
+      },
+      "stage_three": {
+        "note": "The promotion rule (scripts/headwind_promotion.py, docs/model_program.md stage three): the registered pool plus one candidate, on the stage two test years. Candidates are the plug-in inputs in config/headwind_inputs.json that the pool does not list, then the variables named here. A pass opens an issue; the registration amendment comes in a pull request.",
+        "auc_gain_min": 0.01,
+        "years_needed": 3,
+        "calibration_stage": "pilot",
+        "shuffles": 10,
+        "seed": 0,
+        "candidates": []
+      },
+      "drift": {
+        "note": "Between the two latest live vintages (scripts/model_scorecard.py): a rank correlation below the minimum, or a larger share of counties changing band, opens an issue.",
+        "min_rank_correlation": 0.9,
+        "band_column": "headwind_band",
+        "max_band_moved_share": 0.10
       },
       "min_sample": 60,
       "min_positives": 20,

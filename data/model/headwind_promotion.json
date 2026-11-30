@@ -1,0 +1,170 @@
+{
+  "test_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "rule": {
+    "note": "The promotion rule (scripts/headwind_promotion.py, docs/model_program.md stage three): the registered pool plus one candidate, on the stage two test years. Candidates are the plug-in inputs in config/headwind_inputs.json that the pool does not list, then the variables named here. A pass opens an issue; the registration amendment comes in a pull request.",
+    "auc_gain_min": 0.01,
+    "years_needed": 3,
+    "calibration_stage": "pilot",
+    "shuffles": 10,
+    "seed": 0,
+    "candidates": []
+  },
+  "champion": [
+    "log_population",
+    "log_density",
+    "log_income",
+    "pct_bachelors_plus",
+    "margin",
+    "log1p_solar_mw",
+    "log1p_wind_mw",
+    "neighbor_severe_share",
+    "log1p_queue_mw",
+    "state_severe_share",
+    "in_income_pc",
+    "in_pop_growth_5y",
+    "in_hpi_growth_5y",
+    "in_poverty_pct",
+    "in_median_hh_income_yr",
+    "in_employment",
+    "in_construction_est_share",
+    "in_utilities_est_share",
+    "in_ag_support_est_share",
+    "in_local_govts"
+  ],
+  "champion_signs": {
+    "log_population": [
+      0.1225,
+      0.1299,
+      0.0831,
+      0.0811
+    ],
+    "log_density": [
+      0.106,
+      0.1275,
+      0.1399,
+      0.1103
+    ],
+    "log_income": [
+      -0.1577,
+      -0.247,
+      -0.2726,
+      -0.1772
+    ],
+    "pct_bachelors_plus": [
+      0.041,
+      -0.0894,
+      -0.0787,
+      -0.0546
+    ],
+    "margin": [
+      -0.0385,
+      -0.1309,
+      -0.1006,
+      -0.0874
+    ],
+    "log1p_solar_mw": [
+      0.0049,
+      -0.0431,
+      0.0124,
+      -0.005
+    ],
+    "log1p_wind_mw": [
+      -0.1466,
+      -0.1131,
+      -0.008,
+      -0.0096
+    ],
+    "neighbor_severe_share": [
+      0.1775,
+      0.1703,
+      0.1544,
+      0.1063
+    ],
+    "log1p_queue_mw": [
+      0.4823,
+      0.4929,
+      0.4274,
+      0.4261
+    ],
+    "state_severe_share": [
+      0.1901,
+      0.2201,
+      0.2055,
+      0.2344
+    ],
+    "in_income_pc": [
+      -0.0064,
+      0.1591,
+      0.0674,
+      -0.0097
+    ],
+    "in_pop_growth_5y": [
+      -0.1885,
+      -0.092,
+      -0.1487,
+      -0.1906
+    ],
+    "in_hpi_growth_5y": [
+      0.0322,
+      0.1191,
+      0.1558,
+      0.1768
+    ],
+    "in_poverty_pct": [
+      -0.2616,
+      -0.2608,
+      -0.2876,
+      -0.3622
+    ],
+    "in_median_hh_income_yr": [
+      -0.0714,
+      0.0612,
+      0.1813,
+      0.1878
+    ],
+    "in_employment": [
+      0.1531,
+      0.1426,
+      0.1341,
+      0.1043
+    ],
+    "in_construction_est_share": [
+      0.2322,
+      0.1683,
+      0.2094,
+      0.1672
+    ],
+    "in_utilities_est_share": [
+      -0.0219,
+      -0.0702,
+      -0.1177,
+      -0.2031
+    ],
+    "in_ag_support_est_share": [
+      -0.0721,
+      -0.0222,
+      -0.0041,
+      -0.0405
+    ],
+    "in_local_govts": [
+      0.2596,
+      0.2941,
+      0.2938,
+      0.2726
+    ]
+  },
+  "champion_unstable": [
+    "pct_bachelors_plus",
+    "log1p_solar_mw",
+    "in_income_pc",
+    "in_median_hh_income_yr"
+  ],
+  "trials": [],
+  "no_values": [],
+  "promote": []
+}
