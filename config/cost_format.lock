@@ -1,0 +1,12 @@
+{
+  "_comment": [
+    "Pins the shared cost core (docs/shared_cost_core_plan.md in data-centers). scripts/cost_core.py here and",
+    "cost_core.py in data-centers are the same bytes, and each repository's cost format lock carries the",
+    "same format_version and core_sha256. tests/test_cost_ledger.py (here) and the ledger's selftest",
+    "(data-centers) fail when the local core differs from this lock. A change to the core bumps the lock",
+    "here and there in the same week. Other repository: data-centers (configs/cost_format.lock)."
+  ],
+  "format_version": 1,
+  "core_sha256": "61d6e7735c316ef08c93dadc275ccd970bbb080c9cd88b9895af356f57616cb4",
+  "updated": "2026-11-13"
+}

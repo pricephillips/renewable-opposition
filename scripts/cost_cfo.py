@@ -46,6 +46,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cost_core as core  # noqa: E402
 import cost_ledger as cl  # noqa: E402
 from common import write_csv  # noqa: E402
 
@@ -106,8 +107,7 @@ def rate_card(anchors: dict, stale: set[str], credit_techs: frozenset = frozense
                                ("deferral_cost_per_mw_month", s["deferral"]),
                                ("delay_cost_per_mw_month", s["delay"]),
                                ("gross_revenue_deferred_per_mw_month", s["gross"]),
-                               ("capital_at_risk_per_mw", (s["capex"][0] * sh["value_low"],
-                                                           s["capex"][1] * sh["value_high"]))):
+                               ("capital_at_risk_per_mw", core.capital_at_risk(s["capex"], core.pair(sh)))):
             row[f"{name}_low"], row[f"{name}_high"] = f"{lo:.0f}", f"{hi:.0f}"
         used = tech_anchor_ids(anchors, tech)
         cr = credit_rate(anchors, tech)

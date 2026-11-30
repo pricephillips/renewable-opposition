@@ -14,6 +14,10 @@ name: Shared formats
 #   brief format     scripts/brief_core.py is a copy of data-centers'
 #                    brief_core.py, pinned by config/brief_format.lock here
 #                    and configs/brief_format.lock there.
+#   cost format      scripts/cost_core.py is a copy of data-centers'
+#                    cost_core.py, pinned by config/cost_format.lock here and
+#                    configs/cost_format.lock there
+#                    (docs/shared_cost_core_plan.md in data-centers).
 #
 # Weekly, and on a change to any pinned file, this compares each lock here with
 # the one on data-centers' main and fails when the format version or a hash
@@ -31,6 +35,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "config/cost_format.lock"
+      - "scripts/cost_core.py"
       - "config/variable_format.lock"
       - "config/variable_manifest.schema.json"
       - "scripts/variable_core.py"
@@ -39,6 +45,8 @@ on:
       - ".github/workflows/shared-formats.yml"
   pull_request:
     paths:
+      - "config/cost_format.lock"
+      - "scripts/cost_core.py"
       - "config/variable_format.lock"
       - "config/variable_manifest.schema.json"
       - "scripts/variable_core.py"
@@ -78,6 +86,7 @@ jobs:
           }
           fetch configs/variable_format.lock variable.lock variable
           fetch configs/brief_format.lock brief.lock brief
+          fetch configs/cost_format.lock cost.lock cost
 
       # Variable format.
       - name: Compare the variable format locks
@@ -101,3 +110,14 @@ jobs:
       - name: Check this repository's own brief format lock
         if: ${{ !cancelled() && steps.sibling.outputs.brief != 'true' }}
         run: python scripts/county_briefs.py compare-lock --lock config/brief_format.lock
+
+      # Cost format. Runs even when an earlier step fails.
+      - name: Compare the cost format locks
+        if: ${{ !cancelled() && steps.sibling.outputs.cost == 'true' }}
+        run: python scripts/cost_core.py --compare-lock config/cost_format.lock "$RUNNER_TEMP/cost.lock"
+      - name: Check this repository's own cost format lock
+        if: ${{ !cancelled() && steps.sibling.outputs.cost != 'true' }}
+        # Compared with itself, the lock is checked against the core here only.
+        run: |
+          python scripts/cost_core.py --selftest
+          python scripts/cost_core.py --compare-lock config/cost_format.lock config/cost_format.lock

@@ -52,7 +52,6 @@ Usage
 from __future__ import annotations
 
 import argparse
-import calendar
 import csv
 import json
 import re
@@ -62,6 +61,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cost_core as core  # noqa: E402
 from common import write_csv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,7 +72,7 @@ OUT_LEDGER = ROOT / "data" / "cost" / "cost_ledger.csv"
 OUT_ANCHORS = ROOT / "data" / "cost" / "cost_anchors.csv"
 OUT_METHOD = ROOT / "data" / "cost" / "cost_methodology.md"
 
-DAYS_PER_MONTH = 30.44
+DAYS_PER_MONTH = core.DAYS_PER_MONTH
 HOURS_PER_YEAR = 8760
 TECHNOLOGIES = ("solar", "wind", "battery_storage")
 # Technologies whose revenue is energy sold (MWh); storage earns a capacity
@@ -109,8 +109,7 @@ LEDGER_COLS = [
 ]
 DOLLAR_COLS = [c for c in LEDGER_COLS if c.endswith(("_low", "_high")) and not c.startswith("span_")]
 
-BANNED = re.compile(r"\b(win|wins|loss|losses|lost|caused by|attributable to|due to opposition)\b",
-                    re.IGNORECASE)
+BANNED = core.BANNED
 OFFSHORE = re.compile(r"\boff-?shore\b", re.IGNORECASE)
 
 
@@ -118,8 +117,7 @@ OFFSHORE = re.compile(r"\boff-?shore\b", re.IGNORECASE)
 # Anchor registry
 # ---------------------------------------------------------------------------
 
-class AnchorError(ValueError):
-    pass
+AnchorError = core.AnchorError
 
 
 def required_ids() -> list[str]:
@@ -129,37 +127,11 @@ def required_ids() -> list[str]:
 
 
 def validate_anchors(anchors: list[dict]) -> dict[str, dict]:
-    """Check every required field; return anchors by id."""
-    by_id: dict[str, dict] = {}
-    for a in anchors:
-        aid = a.get("anchor_id", "?")
-        for f in ("anchor_id", "description", "unit", "source", "source_date", "confidence",
-                  "reverify_by"):
-            if not str(a.get(f) or "").strip():
-                raise AnchorError(f"anchor {aid}: missing {f}")
-        if aid in by_id:
-            raise AnchorError(f"anchor {aid}: duplicate id")
-        if a["confidence"] not in ("published", "assumption"):
-            raise AnchorError(f"anchor {aid}: confidence must be published or assumption")
-        if a["confidence"] == "published" and not str(a.get("source_url") or "").startswith("http"):
-            raise AnchorError(f"anchor {aid}: published anchor needs a source_url")
-        lo, hi = a.get("value_low"), a.get("value_high")
-        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (lo, hi)) \
-                or not 0 <= lo <= hi:
-            raise AnchorError(f"anchor {aid}: needs 0 <= value_low <= value_high")
-        if not re.fullmatch(r"\d{4}-\d{2}", a["source_date"]):
-            raise AnchorError(f"anchor {aid}: source_date must be YYYY-MM")
-        try:
-            date.fromisoformat(a["reverify_by"])
-        except ValueError:
-            raise AnchorError(f"anchor {aid}: reverify_by must be YYYY-MM-DD") from None
-        tech = a.get("technology", "")
-        if tech and tech not in TECHNOLOGIES:
-            raise AnchorError(f"anchor {aid}: technology must be one of {', '.join(TECHNOLOGIES)}")
-        if tech and not aid.endswith("_" + tech):
-            raise AnchorError(f"anchor {aid}: a {tech} anchor's id ends in _{tech}")
-        by_id[aid] = a
-    missing = [i for i in required_ids() if i not in by_id]
+    """Check every anchor with the shared format (scripts/cost_core.py), then
+    that each technology has its own or the shared form of every anchor it
+    needs; return anchors by id."""
+    by_id = core.validate_anchors(anchors, required_ids(), technologies=TECHNOLOGIES)
+    missing = []
     for tech in TECHNOLOGIES:
         bases = TECH_ANCHORS + (ENERGY_ANCHORS if tech in ENERGY_TECHS else STORAGE_ANCHORS)
         missing += [f"{b}_{tech}" for b in bases if f"{b}_{tech}" not in by_id and b not in by_id]
@@ -173,13 +145,8 @@ def load_anchors(path: Path = ANCHORS_JSON) -> dict[str, dict]:
         return validate_anchors(json.load(fh)["anchors"])
 
 
-def anchor(anchors: dict, base: str, tech: str) -> dict:
-    """The technology's own anchor when there is one, else the shared one."""
-    return anchors.get(f"{base}_{tech}") or anchors[base]
-
-
-def stale_ids(anchors: dict[str, dict], as_of: date) -> set[str]:
-    return {i for i, a in anchors.items() if as_of > date.fromisoformat(a["reverify_by"])}
+anchor = core.anchor
+stale_ids = core.stale_ids
 
 
 # ---------------------------------------------------------------------------
@@ -211,8 +178,7 @@ def revenue_anchor_ids(tech: str) -> set[str]:
 def escalation(anchors: dict, tech: str, c: tuple[float, float],
                months: tuple[float, float]) -> tuple[float, float]:
     """capital basis x annual escalation x months / 12."""
-    e = anchor(anchors, "construction_escalation", tech)
-    return c[0] * e["value_low"] * months[0] / 12, c[1] * e["value_high"] * months[1] / 12
+    return core.escalation(c, core.pair(anchor(anchors, "construction_escalation", tech)), months)
 
 
 def deferral_npv(anchors: dict, tech: str, mw: float,
@@ -226,20 +192,9 @@ def deferral_npv(anchors: dict, tech: str, mw: float,
     the extreme over both ends of the r range."""
     rev = annual_revenue(anchors, tech, mw)
     om = anchor(anchors, "fixed_om_kw_year", tech)
-    life = anchor(anchors, "project_life_years", tech)
-    r = anchors["carrying_rate"]
-
-    def cost(revenue, om_kw, term, rate, mo):
-        net = max(0.0, revenue - mw * 1000 * om_kw)
-        if rate <= 0:
-            return 0.0
-        value = net * (1 - (1 + rate) ** -term) / rate
-        return value * (1 - (1 + rate) ** -(mo / 12))
-    lows = [cost(rev[0], om["value_high"], life["value_low"], rate, months[0])
-            for rate in (r["value_low"], r["value_high"])]
-    highs = [cost(rev[1], om["value_low"], life["value_high"], rate, months[1])
-             for rate in (r["value_low"], r["value_high"])]
-    return min(lows), max(highs)
+    net = (max(0.0, rev[0] - mw * 1000 * om["value_high"]), max(0.0, rev[1] - mw * 1000 * om["value_low"]))
+    return core.deferral_cost(net, core.pair(anchor(anchors, "project_life_years", tech)),
+                              core.pair(anchors["carrying_rate"]), months)
 
 
 def deferral_anchor_ids(tech: str, anchors: dict) -> set[str]:
@@ -252,34 +207,8 @@ def deferral_anchor_ids(tech: str, anchors: dict) -> set[str]:
 # Dates, technology and MW
 # ---------------------------------------------------------------------------
 
-def parse_partial(v: str) -> tuple[date | None, str]:
-    """(date, precision) for YYYY-MM-DD, YYYY-MM (floored to the 1st) or
-    YYYY; (None, "") for anything else."""
-    s = (v or "").strip()
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
-        try:
-            return date.fromisoformat(s), "day"
-        except ValueError:
-            return None, ""
-    if re.fullmatch(r"\d{4}-\d{2}", s):
-        y, m = int(s[:4]), int(s[5:])
-        return (date(y, m, 1), "month") if 1 <= m <= 12 else (None, "")
-    if re.fullmatch(r"\d{4}", s):
-        return date(int(s), 1, 1), "year"
-    return None, ""
-
-
-def _month_slack(d: date, precision: str) -> int:
-    return calendar.monthrange(d.year, d.month)[1] - 1 if precision == "month" else 0
-
-
-def span_range(start: date, start_prec: str, end: date, end_prec: str) -> tuple[int, int]:
-    """A month-precision date is stored as the 1st of its month, so the true
-    date is on or after it: a month-precision start can only shorten the span
-    (by up to the rest of the month), a month-precision end only lengthen it.
-    The low end is floored at 1 day."""
-    span = (end - start).days
-    return max(1, span - _month_slack(start, start_prec)), span + _month_slack(end, end_prec)
+parse_partial = core.parse_partial
+span_range = core.span_range
 
 
 def parse_mw(v) -> float | None:
@@ -426,7 +355,7 @@ def ledger_row(r: dict, qm: dict | None, anchors: dict, stale: set[str], as_of: 
     if DECIDED.get(outcome) == "blocked":
         sh = anchors["predevelopment_share"]
         used.add("predevelopment_share")
-        b = (c[0] * sh["value_low"], c[1] * sh["value_high"])
+        b = core.capital_at_risk(c, core.pair(sh))
         _rng(row, "block_sunk_cost", *b)
         total = b
         notes.append("blocked: never built and never earns, so escalation and deferral do not apply")
@@ -630,8 +559,7 @@ def methodology(anchors: dict, ledger: list[dict], stale: set[str], as_of: date)
 NAME_COLS = frozenset({"project_name", "state", "county"})
 
 
-def banned_hits(texts: dict[str, str]) -> list[str]:
-    return [f"{name}: '{m.group(0)}'" for name, t in texts.items() for m in [BANNED.search(t)] if m]
+banned_hits = core.banned_hits
 
 
 def generated_text(ledger: list[dict], method: str) -> dict[str, str]:
