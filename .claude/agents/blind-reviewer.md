@@ -52,7 +52,7 @@ Keep downloads in /tmp or `.packets/<run>/`.
 
 ## Mode 1: independent reading
 
-Queues `restriction`, `status` and `outcome` (cards from `review_packets.py blind`).
+Queues `restriction`, `status`, `date` and `outcome` (cards from `review_packets.py blind`).
 The card's `check_fields` names the record fields the first reading compared,
 without what it found. Compare every one of them in `fields`, and any other
 field the document bears on. A field the first reading says is wrong and you
@@ -78,6 +78,10 @@ module docstring), with `"packet": "review"`:
   `relation` is `amends`, not `repeals` (the drafter's rule in
   `status-checker.md`). A moratorium past its end date with no extension found
   is `expired`.
+- date: when the body adopted the record's instrument. Read the instrument or
+  the minutes that adopted it (`relation` `is` or `adopts`) and give
+  `date_enacted` as precisely as the document states it (YYYY, YYYY-MM or
+  YYYY-MM-DD).
 - outcome: the outcome the document supports (`blocked_confirmed`,
   `advanced_confirmed`, `restricted_conditional`, `pending`) and the
   `evidence_date` of the event.

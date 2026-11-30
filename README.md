@@ -208,6 +208,17 @@ lists the next unsettled instruments (`currency` `unknown` or
 located first, then a county's only severe restriction, then a county's only
 restriction, then by severity, highest first.
 
+**Date readings place undated rules in time.** On November 30, 2026, 1,051
+instruments (1,062 rows) carried no year in `date_enacted_iso` or
+`date_text`, most of them NREL ordinances.
+`data/review/date_resolutions.csv` holds the adoption dates two readings of
+the instrument, or of the minutes that adopted it, agree on. The build lays
+each one on the instrument's undated rows
+(`resolutions.apply_date_resolutions`), setting `date_enacted_iso`,
+`date_checked_on` and `date_evidence_url`. It never replaces a date the source
+gave, and a reading that contradicts one is an error. The Daily Check dates
+five a day (`docs/VERIFICATION_ROUTINE.md`, section 5d), severe rules first.
+
 **Re-verifying some instruments moves a county.** The restriction worklist
 also carries `county_impact`: `sole_severe` when the instrument is the only
 severe renewables-only restriction in one of its counties, so settling it
