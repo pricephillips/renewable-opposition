@@ -188,6 +188,14 @@ build lays it over the record: `active` or `extended` makes the instrument
 check confirms it, `pending` makes it `pending`, and `lifted` or `expired`
 takes it out of the published data.
 
+**Date** (Daily Check, section 5d): the same five steps for the `date`
+queue, with `verification_batch.py --dates N` picking instruments that carry
+no year, severe rules (severity 3 or 4) first. The `instrument-reader` reads the instrument or
+the minutes that adopted it, a `blind-reviewer` reads the same document, and
+the `record-editor` appends the agreed date to `date_resolutions.csv`. The
+next build lays it on the instrument's undated rows and never replaces a date
+the source gave.
+
 **Triage** (`/triage-leads`): `lead-triager` drafts decisions for a batch. A
 lead it read and filled gets a `blind-reviewer` triage from
 `blind-row lead`; agreement makes it `confirmed`, disagreement

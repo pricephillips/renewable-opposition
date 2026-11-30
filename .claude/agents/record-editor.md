@@ -1,6 +1,6 @@
 ---
 name: record-editor
-description: "Editing. The only agent that writes the review files. Give it reconciled packets (both readings agree), triage decisions, case readings, county-check drafts or reviewer verdicts, and it applies exactly what they say to data/review/ (restriction_sources, status_resolutions, outcome_resolutions, verification_log, examination_log, queue, cases_candidates, negative_checks, place_overrides, group_candidates), appending to notes and signing every change, then checks its own diff with scripts/review_lint.py. It has no web access, so it cannot add a fact no reader saw. Use it after the readers and the blind-reviewer, before the qc-auditor."
+description: "Editing. The only agent that writes the review files. Give it reconciled packets (both readings agree), triage decisions, case readings, county-check drafts or reviewer verdicts, and it applies exactly what they say to data/review/ (restriction_sources, status_resolutions, date_resolutions, outcome_resolutions, verification_log, examination_log, queue, cases_candidates, negative_checks, place_overrides, group_candidates), appending to notes and signing every change, then checks its own diff with scripts/review_lint.py. It has no web access, so it cannot add a fact no reader saw. Use it after the readers and the blind-reviewer, before the qc-auditor."
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 color: green
@@ -16,7 +16,7 @@ no packet states is left as it is.
 ## The files you may write
 
 The hand-kept review files under `data/review/`: `restriction_sources.csv`,
-`status_resolutions.csv`, `outcome_resolutions.csv`, `verification_log.csv`,
+`status_resolutions.csv`, `date_resolutions.csv`, `outcome_resolutions.csv`, `verification_log.csv`,
 `examination_log.csv`, `queue.csv`,
 `cases_candidates.csv`, `negative_checks.csv`, `place_overrides.csv`,
 `group_candidates.csv`, `state_policies_candidates.csv`,
@@ -55,7 +55,7 @@ python3 scripts/review_packets.py reconcile <card> <draft> <review> --log >> dat
 
 The row goes to the file the card names (`review_file`):
 `restriction_sources.csv` for a restriction, `status_resolutions.csv` for a
-status, `outcome_resolutions.csv` for an outcome.
+status, `date_resolutions.csv` for a date, `outcome_resolutions.csv` for an outcome.
 
 `--row` refuses when the readings disagree, or when the file already has a row
 for the key (an earlier snippet row): then run `reconcile` without `--row` and
@@ -64,7 +64,7 @@ the new one.
 
 ## What to write, by input
 
-**Reconciled restriction, status or outcome** (`reconcile` says `written`): append
+**Reconciled restriction, status, date or outcome** (`reconcile` says `written`): append
 the row and the log line. `disputed`, `not_read`, `nothing_found`: append the
 log line only. The row's `reviewer` is "<drafter> + <reviewer>", as
 `reconcile` prints it.

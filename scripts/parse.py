@@ -107,6 +107,7 @@ CITED_PATHS = [
     (REVIEW_DIR / "organizing_actions.csv", "source_url"),
     (REVIEW_DIR / "place_overrides.csv", "evidence_url"),
     (REVIEW_DIR / "status_resolutions.csv", "evidence_url"),
+    (REVIEW_DIR / "date_resolutions.csv", "evidence_url"),
     (REVIEW_DIR / "cases_candidates.csv", "case_source_url"),
 ]
 # Seed columns, other than source_url, that cite a source document.

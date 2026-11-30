@@ -1,6 +1,6 @@
 ---
 name: instrument-reader
-description: "Research extraction for one restriction instrument (a local moratorium, ban, siting ordinance, zoning amendment or resolution on solar, wind or battery storage). Give it a card from `python scripts/review_packets.py card restriction <instrument_id>` and a signature. It finds the instrument itself or the minutes that adopted it, reads it, quotes the operative text, compares it with the published record field by field, and writes one draft packet. It never edits a review file. Use it for /verify-evidence, the daily verification routine (docs/VERIFICATION_ROUTINE.md), and any restriction a triage or county check needs read."
+description: "Research extraction for one restriction instrument (a local moratorium, ban, siting ordinance, zoning amendment or resolution on solar, wind or battery storage). Give it a card from `python scripts/review_packets.py card restriction <instrument_id>` (or `card date <instrument_id>` for an instrument the record carries no date for) and a signature. It finds the instrument itself or the minutes that adopted it, reads it, quotes the operative text, compares it with the published record field by field, and writes one draft packet. It never edits a review file. Use it for /verify-evidence, the daily verification routine (docs/VERIFICATION_ROUTINE.md), and any restriction a triage or county check needs read."
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write
 model: inherit
 color: blue
@@ -122,6 +122,21 @@ Verdict: `confirmed` when every field you checked agrees; `contradicts` when any
 field disagrees (repealed, never adopted, a different technology, a different
 distance, expired with no extension found). If you found the right body's
 records but no instrument at all, the result is `nothing_found`, not a verdict.
+
+## Date cards
+
+A card whose `queue` is `date` asks one thing: when did the body adopt the
+record's instrument? The record has no year in `date_enacted_iso` or
+`date_text`. Find the instrument itself or the minutes that adopted it, and
+give `date_enacted` as precisely as the document states it (YYYY, YYYY-MM or
+YYYY-MM-DD). A code's history note ("Ord. 2019-04, adopted 5-2-2019") counts
+when it names this instrument. `relation` must be `is` or `adopts`: an
+amendment, extension or repeal dates a later act, not the adoption, so keep
+looking, and if only a later act can be found the result is `nothing_found`
+with that act in `leads`. Compare `date_enacted_iso` (record blank, document
+the date) and any other field the document bears on in `fields`. A date
+packet has no `verdict`: its conclusion is `date_enacted`, and the packet is
+otherwise the one below with `"queue": "date"`.
 
 ## The packet
 

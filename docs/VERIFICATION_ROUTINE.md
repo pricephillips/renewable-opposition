@@ -210,6 +210,43 @@ that no plant inventory holds. This section reads a few of them each day.
    candidate (written, disputed, not_read or nothing_found) to
    `data/review/verification_log.csv`, as its instructions say.
 
+## 5d. Undated rules
+
+On November 30, 2026, 1,051 published instruments (1,062 rows) carried no
+year: neither `date_enacted_iso` nor `date_text` names one, mostly NREL
+ordinances. The Renewable Headwind
+Model cannot place them in time, so a county with an undated severe rule
+(severity 3 or 4) is left out of the model's at-risk counties
+(`docs/model_program.md`, stage four). This section dates five a day, severe
+rules first and those that touch more counties before others.
+
+1. List them:
+
+   ```
+   python scripts/verification_batch.py --restrictions 0 --outcomes 0 --dates 5
+   ```
+
+   It skips any instrument logged in the last 14 days and any already in
+   `data/review/date_resolutions.csv`.
+2. For each one, write its card
+   (`python scripts/review_packets.py card date <instrument_id>`) and start an
+   `instrument-reader` with it. The reader looks for the instrument itself or
+   the minutes that adopted it (`relation` `is` or `adopts`: an amendment,
+   extension or repeal dates a later act, not the adoption) and returns
+   `date_enacted`, the date the body adopted it, as precise as the document
+   states it (YYYY, YYYY-MM or YYYY-MM-DD). The NREL row's `ordinance_url`
+   is usually the county's current code, whose history note often gives the
+   adoption date.
+3. Give each draft that read its document to a `blind-reviewer`, as in
+   section 3. `reconcile` writes the row when both dates agree as far as both
+   go (2019-05 and 2019-05-02 agree, and the row keeps the more precise one);
+   any other pair is disputed.
+4. The `record-editor` appends the row to `data/review/date_resolutions.csv`
+   and the log line (queue `date`) to `data/review/verification_log.csv`, as
+   in section 4. The build lays each date on the instrument's undated rows
+   (`resolutions.apply_date_resolutions`); it never replaces a date the
+   source gave.
+
 ## 6. Validate and open the pull request
 
 ```
@@ -223,7 +260,7 @@ python scripts/layer_audit.py
 
 Commit only `data/review/restriction_sources.csv`,
 `data/review/outcome_resolutions.csv`, `data/review/status_resolutions.csv`,
-`data/review/verification_log.csv` and `data/review/client_view_log.csv`.
+`data/review/date_resolutions.csv`, `data/review/verification_log.csv` and `data/review/client_view_log.csv`.
 Restore every generated file
 (`git checkout -- data/processed data/review/*_worklist.csv data/review/fips_misses.csv data/review/client_view_findings.csv`);
 the Build dashboard data workflow regenerates them after the merge.

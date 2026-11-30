@@ -135,6 +135,8 @@ DESCRIPTIONS = {
     "status_checked_on": "The date two reviewers settled the instrument's status from its code, the instrument or the minutes that acted on it (data/review/status_resolutions.csv); blank when no status reading has been made.",
     "status_note": "The agreed status reading's note: what the code or minutes say about the instrument today.",
     "status_evidence_url": "The document the status reading rests on; blank when no status reading has been made.",
+    "date_checked_on": "The date two reviewers dated an instrument the source left undated, from the instrument or the minutes that adopted it (data/review/date_resolutions.csv); blank otherwise.",
+    "date_evidence_url": "The document an agreed enactment date rests on; blank when the date came from the source.",
     "primary_source_archived_url": "The Internet Archive copy the reviewer read, when access is archived.",
     "queue_id": "The review-queue row a promoted record came from.",
     "source_kind": "What source_url is: instrument, minutes, official_copy, court_record, news, tracker or other.",

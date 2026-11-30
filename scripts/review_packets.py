@@ -27,7 +27,8 @@ from every *.draft.json.
 Packet fields (draft and review)
   packet         draft | review
   queue, key     restriction + instrument_id, outcome + source_record_id, or
-                 status + instrument_id (is the instrument still in force?)
+                 status + instrument_id (is the instrument still in force?), or
+                 date + instrument_id (when did the body adopt it?)
   agent          who read it: agent:<role>-<n> (Claude Code, YYYY-MM-DD)
   date           YYYY-MM-DD of the reading
   result         read | not_read (no copy could be opened) |
@@ -36,12 +37,12 @@ Packet fields (draft and review)
   access         opened | archived (with archived_url); a reading is never
                  snippet: search-index text is not a reading
   archived_url   the Internet Archive copy read, when access is archived
-  source_kind    restriction and status: instrument | minutes | official_copy (a news
+  source_kind    restriction, status and date: instrument | minutes | official_copy (a news
                  article locates an instrument and never verifies it);
                  outcome: those, court_record, news, or inventory (an
                  EIA-860M, USWTDB or USPVDB entry read in the file itself)
   document       what the document is, in words (title, body, date)
-  relation       restriction and status: how the document stands to the record's
+  relation       restriction, status and date: how the document stands to the record's
                  instrument: is (the instrument or an official copy),
                  adopts (the minutes that adopted it), amends, extends,
                  repeals, or other (a different instrument of the same body,
@@ -58,6 +59,9 @@ Packet fields (draft and review)
                  (required for lifted and expired, and not after the
                  reading), or a full YYYY-MM-DD current end date for an
                  active or extended instrument
+  date_enacted   date: YYYY[-MM[-DD]] the body adopted the record's
+                 instrument, as the instrument or the adopting minutes state it
+                 (relation is or adopts; never after the reading)
   evidence_date  outcome and status: YYYY[-MM[-DD]] of the event the document
                  records (for a status, the code's currency date, the meeting
                  or the repeal)
@@ -100,7 +104,8 @@ Subcommands
 Writes nothing. The record-editor appends what --row and --log print:
 
   python scripts/review_packets.py reconcile C D R --row >> data/review/restriction_sources.csv
-  (status_resolutions.csv for the status queue, outcome_resolutions.csv for outcome)
+  (status_resolutions.csv for the status queue, date_resolutions.csv for date,
+  outcome_resolutions.csv for outcome)
   python scripts/review_packets.py reconcile C D R --log >> data/review/verification_log.csv
 """
 from __future__ import annotations
@@ -122,8 +127,8 @@ from negative_checks import family_of  # noqa: E402
 from promote_reviewed import QUEUE_RESTRICTION_STATUS  # noqa: E402
 from common import PROCESSED_DIR, REVIEW_DIR, read_csv  # noqa: E402
 from resolutions import (  # noqa: E402
-    NOT_IN_FORCE, OUTCOME_FIELDS, OUTCOME_PATH, RESOLVED_STATUSES, RESTRICTION_FIELDS, RESTRICTION_PATH,
-    STATUS_FIELDS, STATUS_PATH, VERDICTS, access_error,
+    DATE_FIELDS, DATE_PATH, NOT_IN_FORCE, OUTCOME_FIELDS, OUTCOME_PATH, RESOLVED_STATUSES, RESTRICTION_FIELDS,
+    RESTRICTION_PATH, STATUS_FIELDS, STATUS_PATH, VERDICTS, access_error,
 )
 from verification_batch import LOG, LOG_FIELDS  # noqa: E402
 
@@ -178,6 +183,23 @@ QUEUES = {
         "work": ["tier", "flags", "county_impact", "located_url", "search_query"],
         "kinds": INSTRUMENT_KINDS,
     },
+    # When the body adopted an instrument the record carries no date for: the
+    # same records, read for the adoption date in the instrument itself or the
+    # minutes that adopted it.
+    "date": {
+        "key": "instrument_id",
+        "entity": "restrictions",
+        "records": PROCESSED_DIR / "restrictions.csv",
+        "worklist": REVIEW_DIR / "restriction_worklist.csv",
+        "review_file": DATE_PATH,
+        "review_fields": DATE_FIELDS,
+        "record": ["instrument_id", "state", "jurisdiction", "jurisdiction_type", "technology",
+                   "restriction_type", "status", "date_enacted_iso", "date_text", "mechanisms",
+                   "severity_score", "description", "legal_basis", "source", "source_url", "ordinance_url",
+                   "primary_source_url", "verification"],
+        "work": ["tier", "flags", "county_impact", "located_url", "search_query"],
+        "kinds": INSTRUMENT_KINDS,
+    },
     "outcome": {
         "key": "source_record_id",
         "entity": "contested_projects",
@@ -199,10 +221,13 @@ QUEUES = {
 
 
 # The field that carries each queue's conclusion.
-CONCLUSION = {"restriction": "verdict", "outcome": "outcome", "status": "status"}
+CONCLUSION = {"restriction": "verdict", "outcome": "outcome", "status": "status", "date": "date_enacted"}
 # Record fields that reconcile already compares through each reading's own conclusion and dates.
 # An end date is compared only when both readings give one (a blank agrees with any date).
-CONCLUSION_FIELDS = {"restriction": set(), "outcome": {"outcome", "event_date_text"}, "status": {"status"}}
+CONCLUSION_FIELDS = {"restriction": set(), "outcome": {"outcome", "event_date_text"}, "status": {"status"},
+                     "date": {"date_enacted_iso", "date_text", "date_enacted"}}
+# The relations that can date an instrument: the instrument itself, or the minutes that adopted it.
+DATING_RELATIONS = ("is", "adopts")
 END_DATE_FIELDS = {"end_date", "current_end_date_iso"}
 
 
@@ -691,7 +716,7 @@ def check_packet(p: dict, today: date | None = None) -> tuple[list[str], list[st
     kind_of = _s(p.get("source_kind"))
     if kind_of not in QUEUES[queue]["kinds"]:
         why = ("a news article or tracker locates an instrument but never verifies it"
-               if queue in ("restriction", "status") else
+               if queue in ("restriction", "status", "date") else
                "an outcome rests on an official record, a court record, news or a plant inventory")
         errors.append(f"source_kind {kind_of!r} must be one of {', '.join(QUEUES[queue]['kinds'])}: {why}")
     if len(_s(p.get("quote"))) < MIN_QUOTE:
@@ -706,7 +731,7 @@ def check_packet(p: dict, today: date | None = None) -> tuple[list[str], list[st
         fields = []
     disagreements = [_s(f.get("field")) for f in fields if f.get("agrees") is False]
 
-    if queue in ("restriction", "status"):
+    if queue in ("restriction", "status", "date"):
         relation = _s(p.get("relation"))
         if relation not in RELATIONS:
             errors.append(f"relation {relation!r} must be one of {', '.join(RELATIONS)}: is the document the "
@@ -716,7 +741,17 @@ def check_packet(p: dict, today: date | None = None) -> tuple[list[str], list[st
             errors.append("relation other: a different instrument neither confirms nor contradicts the record; "
                           "put it in leads, keep looking for the record's own instrument, and if it cannot be "
                           "found return nothing_found")
-    if queue == "status":
+    if queue == "date":
+        when_enacted = _s(p.get("date_enacted"))
+        if _s(p.get("relation")) in RELATIONS and _s(p.get("relation")) not in DATING_RELATIONS + ("other",):
+            errors.append(f"relation {p.get('relation')}: a document that amends, extends or repeals the instrument "
+                          "dates that later act, not the adoption; find the instrument or the minutes that adopted it")
+        if not _PARTIAL.match(when_enacted):
+            errors.append(f"date_enacted {when_enacted!r} must be YYYY[-MM[-DD]]: the date the body adopted the "
+                          "instrument, as the document states it")
+        elif _DAY.match(when) and when_enacted > when[: len(when_enacted)]:
+            errors.append(f"date_enacted {when_enacted} is after the reading ({when})")
+    elif queue == "status":
         status, end, ev = _s(p.get("status")), _s(p.get("end_date")), _s(p.get("evidence_date"))
         if status not in RESOLVED_STATUSES:
             errors.append(f"status {status!r} must be one of {', '.join(RESOLVED_STATUSES)}")
@@ -861,9 +896,12 @@ def reconcile(card: dict, draft: dict, review: dict, existing: list[dict] | None
                 f"({review['agent']}) could not. Tried: {_attempts(review) or 'none listed'}.")
     else:
         diffs = []
-        if _s(draft.get(conclusion)) != _s(review.get(conclusion)):
+        if queue == "date":
+            if not _dates_agree(_s(draft.get("date_enacted")), _s(review.get("date_enacted"))):
+                diffs.append(f"date_enacted: draft {draft.get('date_enacted')}, review {review.get('date_enacted')}")
+        elif _s(draft.get(conclusion)) != _s(review.get(conclusion)):
             diffs.append(f"{conclusion}: draft {draft.get(conclusion)}, review {review.get(conclusion)}")
-        if queue in ("restriction", "status") and _s(draft.get("relation")) != _s(review.get("relation")):
+        if queue in ("restriction", "status", "date") and _s(draft.get("relation")) != _s(review.get("relation")):
             diffs.append(f"relation: draft {draft.get('relation')}, review {review.get('relation')}")
         if queue == "status" and not _dates_agree(_s(draft.get("end_date")), _s(review.get("end_date"))):
             diffs.append(f"end_date: draft {draft.get('end_date')}, review {review.get('end_date')}")
@@ -936,6 +974,14 @@ def reconcile(card: dict, draft: dict, review: dict, existing: list[dict] | None
                        "state": record.get("state", ""), "primary_source_url": draft["source_url"],
                        "verdict": draft["verdict"], "checked_on": checked_on, "note": text, "reviewer": signed,
                        "access": draft["access"], "archived_url": _s(draft.get("archived_url"))}
+            elif queue == "date":
+                # Of two dates that agree, the more precise one.
+                when = max(_s(draft.get("date_enacted")), _s(review.get("date_enacted")), key=len)
+                row = {"instrument_id": key, "jurisdiction": record.get("jurisdiction", ""),
+                       "state": record.get("state", ""), "date_enacted": when,
+                       "evidence_url": draft["source_url"], "checked_on": checked_on, "note": text,
+                       "reviewer": signed, "access": draft["access"],
+                       "archived_url": _s(draft.get("archived_url"))}
             elif queue == "status":
                 # Of two end dates that agree, the more precise one.
                 end = max(_s(draft.get("end_date")), _s(review.get("end_date")), key=len)

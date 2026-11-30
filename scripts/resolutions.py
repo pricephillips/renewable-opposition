@@ -47,6 +47,20 @@ data/review/restriction_sources.csv      restrictions, keyed on instrument_id
      confirmed one whose access is opened or archived; with snippet the
      source is "located, not yet read" and the level does not change.
 
+data/review/date_resolutions.csv         restrictions, keyed on instrument_id
+  date_enacted     required: YYYY[-MM[-DD]] the body adopted the instrument, as
+                   the instrument itself or the minutes that adopted it state
+  evidence_url     required: that document
+  checked_on, note, reviewer
+  access, archived_url  how the document was seen (above); only opened or
+                   archived dates a record
+  -> date_enacted_iso, date_checked_on, date_evidence_url on every row of the
+     instrument that has no date_enacted_iso. A row that already has one must
+     agree with the reading (the same year, month and day as far as both go):
+     a published date the instrument contradicts is a restriction_sources.csv
+     verdict, not a dating. Written for the rules the Renewable Headwind Model
+     cannot place in time (docs/model_program.md, stage four).
+
 data/review/place_overrides.csv          restrictions and contested projects, keyed on instrument_id
   county_fips      required: the 2024 county the evidence places the record in,
                    or a semicolon list of them for an instrument that covers
@@ -81,6 +95,7 @@ RESTRICTION_PATH = REVIEW_DIR / "restriction_sources.csv"
 PLACE_OVERRIDE_PATH = REVIEW_DIR / "place_overrides.csv"
 QUEUE_PATH = REVIEW_DIR / "queue.csv"
 STATUS_PATH = REVIEW_DIR / "status_resolutions.csv"
+DATE_PATH = REVIEW_DIR / "date_resolutions.csv"
 NREL_CONFLICTS_PATH = REVIEW_DIR / "nrel_restriction_conflicts.csv"
 
 OUTCOME_FIELDS = ["source_record_id", "project_name", "outcome", "evidence_url",
@@ -91,6 +106,8 @@ PLACE_OVERRIDE_FIELDS = ["instrument_id", "county_fips", "evidence_url", "eviden
                          "reviewer", "checked_on", "access", "archived_url"]
 STATUS_FIELDS = ["instrument_id", "jurisdiction", "state", "status", "end_date", "evidence_url",
                  "evidence_date", "checked_on", "note", "reviewer", "access", "archived_url"]
+DATE_FIELDS = ["instrument_id", "jurisdiction", "state", "date_enacted", "evidence_url", "checked_on", "note",
+               "reviewer", "access", "archived_url"]
 # What a status reading can settle. lifted and expired are not in force: the
 # build drops the instrument from the published data (docs/COUNTY_CHECK.md,
 # section 3: lapsed or repealed instruments are recorded, not published).
@@ -314,6 +331,67 @@ def apply_status_resolutions(rows: list[dict], path: Path | None = None,
             row["status_note"] = _s(res.get("note"))
             if end and status not in NOT_IN_FORCE:
                 row["current_end_date_iso"] = end
+    return errors
+
+
+def _dates_agree(a: str, b: str) -> bool:
+    return a.startswith(b) or b.startswith(a)
+
+
+def apply_date_resolutions(rows: list[dict], path: Path | None = None,
+                           retired: set[str] | None = None) -> list[str]:
+    """Lay agreed enactment dates (data/review/date_resolutions.csv) on the
+    rows of an instrument that carry none: two readers of the instrument or
+    the minutes that adopted it agree when the body adopted it. Sets
+    `date_enacted_iso`, `date_checked_on` and `date_evidence_url`. Only a read
+    source (opened or archived) dates a record, and a reading never
+    overwrites a published date it disagrees with."""
+    path = path or DATE_PATH
+    retired = retired or set()
+    errors: list[str] = []
+    by_iid: dict[str, list[dict]] = {}
+    for r in rows:
+        by_iid.setdefault(_s(r.get("instrument_id")), []).append(r)
+    seen: set[str] = set()
+    for i, res in _load(path):
+        where = f"{path.name}: row {i}"
+        iid, when, url = _s(res.get("instrument_id")), _s(res.get("date_enacted")), _s(res.get("evidence_url"))
+        if iid in seen:
+            errors.append(f"{where}: {iid} is listed twice")
+            continue
+        seen.add(iid)
+        if (iid not in by_iid and iid not in retired) or not iid:
+            errors.append(f"{where}: no restriction has instrument_id {iid!r}")
+            continue
+        if not _ISO.match(when):
+            errors.append(f"{where}: date_enacted {when!r} must be YYYY[-MM[-DD]]")
+            continue
+        checked = _s(res.get("checked_on"))
+        if _ISO.match(checked) and when > checked[: len(when)]:
+            errors.append(f"{where}: date_enacted {when} is after the reading ({checked})")
+            continue
+        if not _URL.match(url):
+            errors.append(f"{where}: evidence_url is required and must be http(s)")
+            continue
+        bad = access_error(res)
+        if bad:
+            errors.append(f"{where}: {bad}")
+            continue
+        if not is_read(res.get("access")):
+            errors.append(f"{where}: access snippet never dates a record; read the source")
+            continue
+        clash = sorted({_s(r.get("date_enacted_iso")) for r in by_iid.get(iid, [])
+                        if _s(r.get("date_enacted_iso")) and not _dates_agree(_s(r.get("date_enacted_iso")), when)})
+        if clash:
+            errors.append(f"{where}: {iid} is already dated {', '.join(clash)}, which the reading "
+                          f"({when}) contradicts; record that as a restriction_sources.csv verdict")
+            continue
+        for row in by_iid.get(iid, []):
+            if _s(row.get("date_enacted_iso")):
+                continue
+            row["date_enacted_iso"] = when
+            row["date_checked_on"] = checked
+            row["date_evidence_url"] = url
     return errors
 
 
