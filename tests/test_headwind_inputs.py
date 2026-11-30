@@ -35,9 +35,10 @@ def test_fetcher_selftests():
     import fetch_headwind_cbp
     import fetch_headwind_fhfa_hpi
     import fetch_headwind_saipe
+    import fetch_headwind_nass_census
     import build_headwind_local_govts
     for mod in (fetch_headwind_bea_income, fetch_headwind_fhfa_hpi, fetch_headwind_saipe, fetch_headwind_cbp,
-                build_headwind_local_govts):
+                fetch_headwind_nass_census, build_headwind_local_govts):
         assert mod._selftest() == 0
 
 

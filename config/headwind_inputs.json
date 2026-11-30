@@ -163,6 +163,38 @@
       "added": "2026-11-21",
       "registry_id": "census-gazetteer-governments",
       "fetcher": "scripts/build_headwind_local_govts.py"
+    },
+    {
+      "id": "cropland_share",
+      "file": "nass_census.csv",
+      "key": "county_fips",
+      "year_column": "year",
+      "value_column": "cropland_share",
+      "lag_years": 2,
+      "transform": "identity",
+      "label": "cropland share of the county's land, from the latest Census of Agriculture published before the request year",
+      "source_url": "https://www.nass.usda.gov/AgCensus/",
+      "license": "public domain (USDA NASS); cite USDA National Agricultural Statistics Service, Census of Agriculture",
+      "added": "2026-11-30",
+      "registry_id": "usda-nass-census-of-agriculture",
+      "fetcher": "scripts/fetch_headwind_nass_census.py",
+      "fills": "land_use"
+    },
+    {
+      "id": "land_value_acre",
+      "file": "nass_census.csv",
+      "key": "county_fips",
+      "year_column": "year",
+      "value_column": "land_value_per_acre",
+      "lag_years": 2,
+      "transform": "log1p",
+      "label": "log of farm land and buildings value per acre (dollars, nominal), from the latest Census of Agriculture published before the request year",
+      "source_url": "https://www.nass.usda.gov/AgCensus/",
+      "license": "public domain (USDA NASS); cite USDA National Agricultural Statistics Service, Census of Agriculture",
+      "added": "2026-11-30",
+      "registry_id": "usda-nass-census-of-agriculture",
+      "fetcher": "scripts/fetch_headwind_nass_census.py",
+      "fills": "land_use"
     }
   ],
   "wanted": [

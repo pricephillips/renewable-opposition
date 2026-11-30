@@ -127,8 +127,11 @@ def test_exposure_counts_plants_operating_at_the_cut(monkeypatch):
 def test_pool_and_runs_are_the_registered_ones():
     pool = ["log_population", "log_density", "log_income", "pct_bachelors_plus", "margin",
             "log1p_solar_mw", "log1p_wind_mw", "neighbor_severe_share", "log1p_queue_mw",
-            "state_severe_share"] + crm.headwind_inputs.configured()
+            "state_severe_share"] + [n for n in crm.headwind_inputs.configured() if n in crm.REG["variables"]]
     assert crm.POOL == pool
+    # A configured input outside the registration waits for the promotion rule
+    # (scripts/headwind_promotion.py); every registered input is configured.
+    assert all(n in crm.headwind_inputs.configured() for n in crm.POOL if n.startswith("in_"))
     assert crm.RUNS == {"facilities": [v for v in pool if v != "log1p_queue_mw"], "queue": pool}
 
 
@@ -166,4 +169,4 @@ def test_state_severe_share_leaves_the_county_out(monkeypatch):
     assert v["90001"]["state_severe_share"] == 0.0, "the county's own restriction never counts"
     assert v["90003"]["state_severe_share"] == 0.5
     assert v["91001"]["state_severe_share"] == 0.0, "a county alone in its state has no others"
-    assert all(v["90001"][n] is None for n in crm.headwind_inputs.configured()), "unknown counties have no input"
+    assert all(v["90001"][n] is None for n in crm.POOL if n.startswith("in_")), "unknown counties have no input"

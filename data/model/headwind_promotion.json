@@ -164,7 +164,132 @@
     "in_income_pc",
     "in_median_hh_income_yr"
   ],
-  "trials": [],
+  "trials": [
+    {
+      "candidate": "in_cropland_share",
+      "years": {
+        "2022": {
+          "n": 2759,
+          "events": 65,
+          "auc_champion": 0.768,
+          "auc_challenger": 0.7743,
+          "auc_gain": 0.0063,
+          "ece_champion": 0.014280076408523124,
+          "ece_challenger": 0.014021317043117555,
+          "coef_candidate": 0.0764
+        },
+        "2023": {
+          "n": 2694,
+          "events": 60,
+          "auc_champion": 0.7225,
+          "auc_challenger": 0.734,
+          "auc_gain": 0.0115,
+          "ece_champion": 0.0041117868344653485,
+          "ece_challenger": 0.004137340642956637,
+          "coef_candidate": 0.1902
+        },
+        "2024": {
+          "n": 2634,
+          "events": 54,
+          "auc_champion": 0.7512,
+          "auc_challenger": 0.7563,
+          "auc_gain": 0.0051,
+          "ece_champion": 0.0061747660679548275,
+          "ece_challenger": 0.0059618870540924735,
+          "coef_candidate": 0.2343
+        },
+        "2025": {
+          "n": 2580,
+          "events": 47,
+          "auc_champion": 0.7464,
+          "auc_challenger": 0.7541,
+          "auc_gain": 0.0078,
+          "ece_champion": 0.008267918085359614,
+          "ece_challenger": 0.008329734878580968,
+          "coef_candidate": 0.2061
+        }
+      },
+      "years_with_gain": 1,
+      "median_auc_gain": 0.007,
+      "best_control_gain": 0.0014,
+      "years_calibrated": {
+        "champion": 4,
+        "challenger": 4
+      },
+      "candidate_sign_stable": true,
+      "pool_signs_lost": [
+        "in_ag_support_est_share"
+      ],
+      "checks": {
+        "gain": false,
+        "calibration": true,
+        "controls": true,
+        "signs": false
+      },
+      "promote": false
+    },
+    {
+      "candidate": "in_land_value_acre",
+      "years": {
+        "2022": {
+          "n": 2759,
+          "events": 65,
+          "auc_champion": 0.768,
+          "auc_challenger": 0.7662,
+          "auc_gain": -0.0019,
+          "ece_champion": 0.014280076408523124,
+          "ece_challenger": 0.014193448474639875,
+          "coef_candidate": -0.0489
+        },
+        "2023": {
+          "n": 2694,
+          "events": 60,
+          "auc_champion": 0.7225,
+          "auc_challenger": 0.7227,
+          "auc_gain": 0.0002,
+          "ece_champion": 0.0041117868344653485,
+          "ece_challenger": 0.004091166480098121,
+          "coef_candidate": -0.018
+        },
+        "2024": {
+          "n": 2634,
+          "events": 54,
+          "auc_champion": 0.7512,
+          "auc_challenger": 0.7515,
+          "auc_gain": 0.0004,
+          "ece_champion": 0.0061747660679548275,
+          "ece_challenger": 0.006267285305609398,
+          "coef_candidate": 0.0141
+        },
+        "2025": {
+          "n": 2580,
+          "events": 47,
+          "auc_champion": 0.7464,
+          "auc_challenger": 0.7481,
+          "auc_gain": 0.0017,
+          "ece_champion": 0.008267918085359614,
+          "ece_challenger": 0.008354745008892163,
+          "coef_candidate": 0.0367
+        }
+      },
+      "years_with_gain": 0,
+      "median_auc_gain": 0.0003,
+      "best_control_gain": 0.0012,
+      "years_calibrated": {
+        "champion": 4,
+        "challenger": 4
+      },
+      "candidate_sign_stable": false,
+      "pool_signs_lost": [],
+      "checks": {
+        "gain": false,
+        "calibration": true,
+        "controls": false,
+        "signs": false
+      },
+      "promote": false
+    }
+  ],
   "no_values": [],
   "promote": []
 }

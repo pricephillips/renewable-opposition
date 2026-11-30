@@ -9,7 +9,10 @@ Built by `scripts/headwind_promotion.py`. Internal. Each candidate is added to t
 
 A pass changes nothing by itself: the monthly job opens an issue, and the registration amendment comes in a pull request.
 
-No candidate is waiting: every configured input is already in the pool, and `stage_three.candidates` in `config/model_program.json` is empty.
+| Candidate | Years with gain | Median AUC gain | Best control gain | Years calibrated (pool, with candidate) | Sign stable | Pool signs lost | Promote |
+|---|---:|---:|---:|---|---|---|---|
+| in_cropland_share | 1 | 0.007 | 0.0014 | 4, 4 | yes | in_ag_support_est_share | no |
+| in_land_value_acre | 0 | 0.0003 | 0.0012 | 4, 4 | no | none | no |
 
 ## The pool's coefficients by test year
 

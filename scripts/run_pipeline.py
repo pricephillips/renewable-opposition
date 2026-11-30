@@ -58,6 +58,8 @@ REFRESH = [
      "Census SAIPE county poverty and income into data/reference/headwind_inputs/", True),
     ("fetch_headwind_cbp", ["scripts/fetch_headwind_cbp.py"],
      "Census County Business Patterns into data/reference/headwind_inputs/", True),
+    ("fetch_headwind_nass_census", ["scripts/fetch_headwind_nass_census.py"],
+     "USDA Census of Agriculture county cropland and land value into data/reference/headwind_inputs/", True),
     ("build_headwind_local_govts", ["scripts/build_headwind_local_govts.py"],
      "local governments per county into data/reference/headwind_inputs/", True),
     ("county_labels", ["scripts/county_labels.py"],
