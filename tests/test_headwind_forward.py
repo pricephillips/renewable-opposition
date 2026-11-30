@@ -40,7 +40,8 @@ def test_run_scores_every_challenger_on_every_test_year_and_applies_the_gate():
                           "gate": {"brier_skill_min": 0.05, "years_needed": 2,
                                    "auc_reference": "window_annualized", "auc_tolerance": 0.0}}}
     out = hf.run(synthetic_panel(), spec)
-    assert set(out["results"]) == {"window_annualized", "yearly", "yearly_recal", "yearly_level", "yearly_recent"}
+    assert set(out["results"]) == {"window_annualized", "yearly", "yearly_recal", "yearly_level", "yearly_recent",
+                                   "yearly_sparse"}
     for by_year in out["results"].values():
         assert list(by_year) == ["2023", "2024", "2025"]
     # A strong single signal: the yearly model ranks and calibrates well enough to pass.
@@ -55,3 +56,14 @@ def test_the_real_config_names_a_reference_challenger():
     s2 = json.loads((ROOT / "config" / "model_program.json").read_text())["models"]["headwind_county"]["stage_two"]
     assert s2["gate"]["auc_reference"] == "window_annualized"
     assert s2["first_train_year"] < min(s2["test_years"])
+
+
+def test_the_sparse_challenger_keeps_the_signal_and_names_what_it_keeps():
+    spec = {"stage_two": {"first_train_year": 2010, "test_years": [2024, 2025], "C": 1.0,
+                          "gate": {"brier_skill_min": 0.05, "years_needed": 1,
+                                   "auc_reference": "window_annualized", "auc_tolerance": 0.0}}}
+    out = hf.run(synthetic_panel(), spec, ["signal", "noise_a", "noise_b"])
+    assert list(out["sparse_kept"]) == ["2024", "2025"]
+    for kept in out["sparse_kept"].values():
+        assert "signal" in kept
+    assert "Variables yearly_sparse keeps" in hf.report(out)

@@ -30,6 +30,11 @@ Challengers
   yearly_level       yearly, with its intercept shifted so the mean chance
                      equals the last training year's event rate
   yearly_recent      the yearly model fit on the last four training years only
+  yearly_sparse      the yearly model with an L1 penalty, so weak variables
+                     drop out. Its strength is chosen on the last training
+                     year (fit on the years before it): the sparsest setting
+                     whose AUC there is within SPARSE_TOLERANCE of the best.
+                     The variables it keeps are listed for each test year.
 
 Gate (config/model_program.json, stage_two.gate): Brier skill at or above the
 pilot target on at least `years_needed` test years, and a median AUC no lower
@@ -67,6 +72,8 @@ PROGRAM_PATH = ROOT / "config" / "model_program.json"
 JSON_PATH = ROOT / "data" / "model" / "headwind_forward.json"
 REPORT_PATH = ROOT / "data" / "model" / "headwind_forward.md"
 ELECTIONS = (2000, 2004, 2008, 2012, 2016, 2020, 2024)
+SPARSE_C = (0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.3, 1.0)
+SPARSE_TOLERANCE = 0.002
 
 
 # ── The county-year panel ───────────────────────────────────────────────────
@@ -150,6 +157,30 @@ def logit(q: np.ndarray) -> np.ndarray:
     return np.log(q / (1 - q))
 
 
+def _sparse(c: float):
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    return make_pipeline(StandardScaler(), LogisticRegression(l1_ratio=1.0, solver="liblinear", C=c, max_iter=5000))
+
+
+def sparse(p: dict, t: int, train: list[int]) -> tuple[np.ndarray | None, list[int]]:
+    """The L1 challenger's chance for year t, and the column positions it keeps."""
+    last, before = train[-1], train[:-1]
+    if not before:
+        return None, []
+    xb, yb, _ = _stack(p, before)
+    yl = p[last]["y"]
+    if not (0 < yb.sum() < len(yb) and 0 < yl.sum() < len(yl)):
+        return None, []
+    inner = {c: float(roc_auc_score(yl, _sparse(c).fit(xb, yb).predict_proba(p[last]["x"])[:, 1]))
+             for c in SPARSE_C}
+    best = max(inner.values())
+    c = min(k for k, v in inner.items() if v >= best - SPARSE_TOLERANCE)
+    x, y, _ = _stack(p, train)
+    m = _sparse(c).fit(x, y)
+    return m.predict_proba(p[t]["x"])[:, 1], [j for j, b in enumerate(m[-1].coef_[0]) if b != 0]
+
+
 def predict(p: dict, t: int, train: list[int], c: float) -> dict[str, np.ndarray]:
     """Each challenger's 12-month chance for the counties at risk in year t."""
     out = {}
@@ -185,6 +216,10 @@ def predict(p: dict, t: int, train: list[int], c: float) -> dict[str, np.ndarray
     xr, yr, _ = _stack(p, recent)
     if 0 < yr.sum() < len(yr):
         out["yearly_recent"] = _fit(xr, yr, c).predict_proba(p[t]["x"])[:, 1]
+    sp, kept = sparse(p, t, train)
+    if sp is not None:
+        out["yearly_sparse"] = sp
+        out["_kept"] = kept
     return out
 
 
@@ -207,12 +242,16 @@ def measures(pred: np.ndarray, y: np.ndarray) -> dict:
             "brier_skill": g["brier_skill_score"], "ece": g["ece"], "mean_chance": round(float(pred.mean()), 4)}
 
 
-def run(p: dict, spec: dict) -> dict:
+def run(p: dict, spec: dict, names: list[str] | None = None) -> dict:
     s2 = spec["stage_two"]
     results: dict[str, dict] = {}
+    sparse_kept: dict[str, list] = {}
     for t in s2["test_years"]:
         train = [y for y in range(s2["first_train_year"], t)]
         preds = predict(p, t, train, s2["C"])
+        kept = preds.pop("_kept", None)
+        if kept is not None:
+            sparse_kept[str(t)] = [names[j] for j in kept] if names else kept
         for name, pr in preds.items():
             m = measures(pr, p[t]["y"])
             m["brier_skill_ceiling"] = ceiling(pr, p[t]["y"])
@@ -234,7 +273,8 @@ def run(p: dict, spec: dict) -> dict:
     best = max(passing, key=lambda n: (verdicts[n]["median_brier_skill"], verdicts[n]["median_auc"] or 0)) \
         if passing else None
     return {"test_years": s2["test_years"], "gate": gate, "reference_median_auc": None if ref_auc is None else
-            round(ref_auc, 4), "results": results, "verdicts": verdicts, "chosen": best}
+            round(ref_auc, 4), "results": results, "verdicts": verdicts, "chosen": best,
+            "sparse_kept": sparse_kept}
 
 
 def report(out: dict) -> str:
@@ -261,6 +301,10 @@ def report(out: dict) -> str:
     for name, v in out["verdicts"].items():
         lines.append(f"| {name} | {v['years_at_target']} | {v['median_auc']} | {v['median_brier_skill']} "
                      f"| {'yes' if v['passes'] else 'no'} |")
+    if out.get("sparse_kept"):
+        lines += ["", "Variables yearly_sparse keeps, by test year:", ""]
+        for t, kept in out["sparse_kept"].items():
+            lines.append(f"- {t} ({len(kept)}): {', '.join(str(k) for k in kept) or 'none'}")
     lines += ["", f"Chosen: {out['chosen'] or 'none; the current forward score stays'}.", ""]
     return "\n".join(lines)
 
@@ -271,7 +315,7 @@ def main() -> int:
     covariates = read_csv(crm.COVARIATES_PATH)
     years = range(s2["first_train_year"], max(s2["test_years"]) + 1)
     p = panel(covariates, read_csv(crm.RESTRICTIONS_PATH), years, crm.POOL)
-    out = run(p, spec)
+    out = run(p, spec, crm.POOL)
     JSON_PATH.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     REPORT_PATH.write_text(report(out), encoding="utf-8")
     for name, v in out["verdicts"].items():

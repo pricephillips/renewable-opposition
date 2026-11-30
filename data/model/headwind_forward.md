@@ -28,6 +28,10 @@ The ceiling column is the Brier skill a perfectly calibrated version of the same
 | yearly_recent | 2023 | 2694 | 60 | 0.7208 | -0.0158 | 0.0233 | 0.0041 | 0.0264 |
 | yearly_recent | 2024 | 2634 | 54 | 0.7572 | 0.0157 | 0.035 | 0.0067 | 0.0272 |
 | yearly_recent | 2025 | 2580 | 47 | 0.7406 | -0.0002 | 0.0217 | 0.0059 | 0.0241 |
+| yearly_sparse | 2022 | 2759 | 65 | 0.773 | 0.0087 | 0.0385 | 0.014 | 0.0098 |
+| yearly_sparse | 2023 | 2694 | 60 | 0.7275 | -0.0115 | 0.022 | 0.0052 | 0.0196 |
+| yearly_sparse | 2024 | 2634 | 54 | 0.7494 | 0.0048 | 0.033 | 0.0014 | 0.0219 |
+| yearly_sparse | 2025 | 2580 | 47 | 0.7484 | -0.0029 | 0.0186 | 0.0033 | 0.0215 |
 
 | Challenger | Years at target | Median AUC | Median Brier skill | Passes |
 |---|---:|---:|---:|---|
@@ -36,5 +40,13 @@ The ceiling column is the Brier skill a perfectly calibrated version of the same
 | yearly_recal | 0 | 0.7488 | 0.0129 | no |
 | yearly_level | 0 | 0.7488 | -0.0016 | no |
 | yearly_recent | 0 | 0.7489 | 0.0042 | no |
+| yearly_sparse | 0 | 0.7489 | 0.0009 | no |
+
+Variables yearly_sparse keeps, by test year:
+
+- 2022 (13): log_population, log_density, log_income, log1p_wind_mw, neighbor_severe_share, log1p_queue_mw, state_severe_share, in_pop_growth_5y, in_poverty_pct, in_employment, in_construction_est_share, in_ag_support_est_share, in_local_govts
+- 2023 (14): log_density, pct_bachelors_plus, margin, log1p_wind_mw, neighbor_severe_share, log1p_queue_mw, state_severe_share, in_income_pc, in_hpi_growth_5y, in_poverty_pct, in_employment, in_construction_est_share, in_utilities_est_share, in_local_govts
+- 2024 (6): neighbor_severe_share, log1p_queue_mw, state_severe_share, in_hpi_growth_5y, in_median_hh_income_yr, in_local_govts
+- 2025 (5): neighbor_severe_share, log1p_queue_mw, state_severe_share, in_median_hh_income_yr, in_local_govts
 
 Chosen: none; the current forward score stays.

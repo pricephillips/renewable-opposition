@@ -202,6 +202,44 @@
         "mean_chance": 0.0241,
         "brier_skill_ceiling": 0.0217
       }
+    },
+    "yearly_sparse": {
+      "2022": {
+        "n": 2759,
+        "events": 65,
+        "auc": 0.773,
+        "brier_skill": 0.0087,
+        "ece": 0.014,
+        "mean_chance": 0.0098,
+        "brier_skill_ceiling": 0.0385
+      },
+      "2023": {
+        "n": 2694,
+        "events": 60,
+        "auc": 0.7275,
+        "brier_skill": -0.0115,
+        "ece": 0.0052,
+        "mean_chance": 0.0196,
+        "brier_skill_ceiling": 0.022
+      },
+      "2024": {
+        "n": 2634,
+        "events": 54,
+        "auc": 0.7494,
+        "brier_skill": 0.0048,
+        "ece": 0.0014,
+        "mean_chance": 0.0219,
+        "brier_skill_ceiling": 0.033
+      },
+      "2025": {
+        "n": 2580,
+        "events": 47,
+        "auc": 0.7484,
+        "brier_skill": -0.0029,
+        "ece": 0.0033,
+        "mean_chance": 0.0215,
+        "brier_skill_ceiling": 0.0186
+      }
     }
   },
   "verdicts": {
@@ -234,7 +272,61 @@
       "median_auc": 0.7489,
       "median_brier_skill": 0.0042,
       "passes": false
+    },
+    "yearly_sparse": {
+      "years_at_target": 0,
+      "median_auc": 0.7489,
+      "median_brier_skill": 0.0009,
+      "passes": false
     }
   },
-  "chosen": null
+  "chosen": null,
+  "sparse_kept": {
+    "2022": [
+      "log_population",
+      "log_density",
+      "log_income",
+      "log1p_wind_mw",
+      "neighbor_severe_share",
+      "log1p_queue_mw",
+      "state_severe_share",
+      "in_pop_growth_5y",
+      "in_poverty_pct",
+      "in_employment",
+      "in_construction_est_share",
+      "in_ag_support_est_share",
+      "in_local_govts"
+    ],
+    "2023": [
+      "log_density",
+      "pct_bachelors_plus",
+      "margin",
+      "log1p_wind_mw",
+      "neighbor_severe_share",
+      "log1p_queue_mw",
+      "state_severe_share",
+      "in_income_pc",
+      "in_hpi_growth_5y",
+      "in_poverty_pct",
+      "in_employment",
+      "in_construction_est_share",
+      "in_utilities_est_share",
+      "in_local_govts"
+    ],
+    "2024": [
+      "neighbor_severe_share",
+      "log1p_queue_mw",
+      "state_severe_share",
+      "in_hpi_growth_5y",
+      "in_median_hh_income_yr",
+      "in_local_govts"
+    ],
+    "2025": [
+      "neighbor_severe_share",
+      "log1p_queue_mw",
+      "state_severe_share",
+      "in_median_hh_income_yr",
+      "in_local_govts"
+    ]
+  }
 }
