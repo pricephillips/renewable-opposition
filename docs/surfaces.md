@@ -107,6 +107,8 @@ published as a download, or internal with a reason.
 | `data/processed/cases.json` | processed-data.js |
 | `data/processed/contested_projects.csv` | downloads: the contested projects table |
 | `data/processed/contested_projects.json` | processed-data.js |
+| `data/processed/county_briefs.csv` | downloads: plain-English county briefs, one row per bullet or section line (scripts/county_briefs.py publish); the client builder reads it |
+| `data/processed/county_briefs.json` | downloads: the same, one brief per county, with the briefs held back and why |
 | `data/processed/county_summary.csv` | downloads: one row per county; the dashboard reads data/db/county_summary.json instead |
 | `data/processed/county_summary.json` | downloads: the same, one record per line |
 | `data/processed/county_typology.csv` | internal: one category per county read off the published data (scripts/county_typology.py); the county-analyst agent and /analyze-counties read it, no page does yet |
@@ -119,6 +121,7 @@ published as a download, or internal with a reason.
 | `data/processed/negative_checks.csv` | internal: the negative checks the last build validated, which build_database.py reads; pages read data/db/ instead |
 | `data/processed/operations_summary.json` | internal: what the pipeline did and holds; a page may read it later |
 | `data/processed/operations_summary.md` | internal: the same, for a reader |
+| `data/processed/plants.csv` | downloads: EIA-860M solar, wind and storage plants with a place; the client portal's renewables project map reads it through the data-centers builder |
 | `data/processed/qc_report.md` | internal: QC findings by code and the quarantine table with release actions |
 | `data/processed/quarantine.json` | internal: held rows with their issues |
 | `data/processed/restrictions.csv` | downloads: the restrictions table; the JSON twin feeds map-audit |
@@ -133,6 +136,4 @@ published as a download, or internal with a reason.
 | `data/snapshots/headline_history.csv` | downloads: the headline figures by day; the dashboard reads data/db/history.json, built from it |
 | `data/snapshots/manifest.csv` | national-dashboard.js |
 
-123 outputs; 1 finding(s).
-
-- stale entry: downloads lists data/processed/county_briefs.json, which is not in the repository
+126 outputs; 0 finding(s).

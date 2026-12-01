@@ -36,6 +36,7 @@
     "data/processed/cases.csv": "the cases table",
     "data/processed/siting_standards.csv": "NREL ordinance features; the Parquet copy feeds the SQL console",
     "data/processed/siting_standards.json": "the same, one record per line",
+    "data/processed/plants.csv": "EIA-860M solar, wind and storage plants with a place; the client portal's renewables project map reads it through the data-centers builder",
     "data/processed/state_policies.csv": "state siting law; the Parquet copy feeds the SQL console",
     "data/processed/state_policies.json": "the same, as JSON",
     "data/processed/county_summary.csv": "one row per county; the dashboard reads data/db/county_summary.json instead",

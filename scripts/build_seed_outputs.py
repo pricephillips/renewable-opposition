@@ -67,6 +67,7 @@ import geo  # noqa: E402
 import group_registry  # noqa: E402
 import headline_metrics  # noqa: E402
 import negative_checks  # noqa: E402
+import plants  # noqa: E402
 import qc_gate  # noqa: E402
 import resolutions  # noqa: E402
 import siting_standards  # noqa: E402
@@ -424,6 +425,9 @@ def main() -> int:
     placed = sum(1 for r in standards if r["county_fips_all"])
     print(f"Wrote data/processed/siting_standards.csv/.json ({len(standards)} rows, {placed} placed in a county, "
           f"{sum(1 for r in standards if r['verification'] == 'verified')} verified)")
+    plant_rows = plants.build(plants.load())
+    write_csv(PROCESSED_DIR / "plants.csv", plant_rows, plants.OUT_FIELDS)
+    print(f"Wrote data/processed/plants.csv ({len(plant_rows)} EIA-860M plants with a place)")
     write_csv(PROCESSED_DIR / "state_policies.csv", policies, state_policies.OUT_FIELDS)
     write_json(PROCESSED_DIR / "state_policies.json", policies)
     write_csv(state_policies.HELD_PATH, held_policies, state_policies.HELD_FIELDS)
