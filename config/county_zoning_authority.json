@@ -420,7 +420,28 @@
           "url": "https://law.onecle.com/illinois/55ilcs5/5-12020.html",
           "opened": true
         }
-      ]
+      ],
+      "township_land_use": {
+        "role": "where_county_unzoned",
+        "basis": "statute",
+        "confidence": "high",
+        "statement": "An Illinois township may zone only when its electors authorize it and only where the county has no zoning ordinance in effect. A county zoning ordinance adopted later supersedes the township's, and township rules do not reach land under municipal zoning.",
+        "state_siting_override": "55 ILCS 5/5-12020 (P.A. 102-1123) caps how strict county standards for commercial wind and solar may be, and since 2026-06-01 the Illinois Commerce Commission may issue a siting certificate for a facility of 50 MW or more when a local government violates the state siting law (220 ILCS 5/23-105 to 23-125); both are recorded as verified state policies (IL-local_preemption-1 and -3).",
+        "citations": [
+          {
+            "cite": "60 ILCS 1/110-5",
+            "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=006000010K110-5",
+            "opened": true
+          },
+          {
+            "cite": "60 ILCS 1/110-5 (via law.onecle.com)",
+            "url": "https://law.onecle.com/illinois/60ilcs1/110-5.html",
+            "opened": true
+          }
+        ],
+        "as_of": "2026-12-01",
+        "checked_by": "agent:township-drafter-1 (Claude Code, 2026-11-24) and a second reading of the ilga.gov text (Claude Code, 2026-12-01)"
+      }
     },
     "IN": {
       "county_zoning_power": "optional",
