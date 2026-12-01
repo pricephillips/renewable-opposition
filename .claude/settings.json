@@ -1,4 +1,19 @@
 {
+  "env": {
+    "SECURITY_REVIEW_MODEL": "sonnet"
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "security-guidance@claude-plugins-official": true,
+    "claude-security@claude-plugins-official": true
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -21,15 +36,5 @@
         ]
       }
     ]
-  },
-  "enabledPlugins": {
-    "security-guidance@claude-plugins-official": true,
-    "claude-security@claude-plugins-official": true
-  },
-  "env": {
-    "ENABLE_STOP_REVIEW": "0",
-    "SG_AGENTIC_MODEL": "sonnet",
-    "MAX_COMMIT_REVIEWS_PER_HOUR": "6",
-    "CLAUDE_SECURITY_SCAN_TIP": "off"
   }
 }

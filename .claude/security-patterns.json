@@ -1,0 +1,35 @@
+{
+  "patterns": [
+    {
+      "rule_name": "tls_verification_off",
+      "substrings": [
+        "verify=False",
+        "_create_unverified_context"
+      ],
+      "reminder": "TLS verification turned off. Keep it on; if a source's certificate chain fails, fix the CA bundle instead (see the proxy notes)."
+    },
+    {
+      "rule_name": "shell_true",
+      "substrings": [
+        "shell=True"
+      ],
+      "exclude_paths": [
+        "**/tests/**"
+      ],
+      "reminder": "subprocess with shell=True. Pass an argument list instead, above all when any part comes from a downloaded source."
+    },
+    {
+      "rule_name": "yaml_unsafe_load",
+      "regex": "yaml\\.(unsafe_)?load\\((?![^)\\n]*Loader=)",
+      "reminder": "yaml.load without an explicit loader. Use yaml.safe_load (or a SafeLoader subclass) on any file a source supplied."
+    },
+    {
+      "rule_name": "secret_echoed_in_workflow",
+      "regex": "(echo|printf)[^\\n]*\\$\\{\\{\\s*secrets\\.",
+      "paths": [
+        "**/.github/workflows/**"
+      ],
+      "reminder": "Never print a secret. Pass it to the step through env and keep it out of output."
+    }
+  ]
+}
