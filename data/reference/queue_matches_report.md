@@ -8,6 +8,7 @@ Written by `scripts/queue_matches.py`. Do not edit by hand.
 - Possible matches only: 25 projects.
 - No match: 419 solar, wind or storage projects.
 - Conflicts with the published outcome (strong matches only): 7.
+- Agreed readings in data/review/queue_match_resolutions.csv: 0 (0 the same project); waiting for a reading: 32.
 
 | Outcome | Strong matches | With a request date | With a withdrawal date | With an operation date |
 |---|---:|---:|---:|---:|

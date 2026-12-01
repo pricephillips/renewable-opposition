@@ -83,11 +83,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from classify import latest_date  # noqa: E402
 from common import (  # noqa: E402
-    PROCESSED_DIR, REVIEW_DIR, STATE_NAMES, jurisdiction_key, jurisdiction_kind, read_csv, write_csv,
+    PROCESSED_DIR, REVIEW_DIR, ROOT, STATE_NAMES, jurisdiction_key, jurisdiction_kind, read_csv, write_csv,
 )
 
 OUTCOME_WORKLIST = REVIEW_DIR / "outcome_worklist.csv"
 RESTRICTION_WORKLIST = REVIEW_DIR / "restriction_worklist.csv"
+QUEUE_MATCHES = ROOT / "data" / "reference" / "queue_matches.csv"
 
 OUTCOME_TIERS = ("blocked_unverified", "advanced_unverified", "needs_review", "pending")
 WHAT_CONFIRMS = {
@@ -127,7 +128,7 @@ OUTCOME_FIELDS = ["priority", "tier", "source_record_id", "state", "county", "mu
                   "project_name", "technology", "outcome", "event_date_text", "age_days", "recheck",
                   "decision_language", "has_litigation",
                   "what_would_confirm", "located_url", "search_query", "facility_status",
-                  "facility_conflict"]
+                  "facility_conflict", "queue_conflict"]
 RESTRICTION_FIELDS = ["priority", "tier", "instrument_id", "state", "jurisdiction",
                       "jurisdiction_type", "scope", "county_impact", "technologies", "status", "currency",
                       "status_as_of",
@@ -172,8 +173,11 @@ def _row_text(row: dict) -> str:
 
 
 def outcome_rows(projects: list[dict], resolved: set[str], located: dict[str, str] | None = None,
-                 today: date | None = None) -> list[dict]:
+                 today: date | None = None, queue_conflicts: dict[str, str] | None = None) -> list[dict]:
+    """queue_conflicts: source_record_id -> the conflict scripts/queue_matches.py
+    found between a strong queue match and the published outcome."""
     today = today or date.today()
+    queue_conflicts = queue_conflicts or {}
     seen, rows = set(), []
     for p in projects:
         rid, outcome = _s(p.get("source_record_id")), _s(p.get("outcome"))
@@ -200,10 +204,13 @@ def outcome_rows(projects: list[dict], resolved: set[str], located: dict[str, st
             "search_query": query,
             "facility_status": p.get("facility_status") or "",
             "facility_conflict": p.get("facility_conflict") or "",
+            "queue_conflict": queue_conflicts.get(rid, ""),
         })
     # A plant inventory that contradicts the outcome goes first: its drafted
-    # evidence note is in data/review/facility_matches.csv.
-    rows.sort(key=lambda r: (not r["facility_conflict"], OUTCOME_TIERS.index(r["tier"]),
+    # evidence note is in data/review/facility_matches.csv. Then a queue match
+    # that does (data/reference/queue_matches.csv): every request withdrawn,
+    # or one operating.
+    rows.sort(key=lambda r: (not r["facility_conflict"], not r["queue_conflict"], OUTCOME_TIERS.index(r["tier"]),
                              not r["decision_language"], _s(r["has_litigation"]) != "yes",
                              _year(_s(r["event_date_text"])), r["state"], r["project_name"]))
     for i, r in enumerate(rows, 1):
@@ -363,7 +370,9 @@ def main() -> int:
         if r.get("verdict") in ("contradicts", "unverifiable"):
             sample.setdefault(_s(r.get("instrument_id")), []).append(
                 f"NREL sample: {r['feature']} {r['verdict']}")
-    outcomes = outcome_rows(projects, resolved, lead_outcomes)
+    queue_conflicts = {_s(m.get("source_record_id")): _s(m.get("conflict"))
+                       for m in read_csv(QUEUE_MATCHES) if m.get("match") == "strong" and _s(m.get("conflict"))}
+    outcomes = outcome_rows(projects, resolved, lead_outcomes, queue_conflicts=queue_conflicts)
     restr = restriction_rows(restrictions, checked, lead_sources, sample)
     write_csv(OUTCOME_WORKLIST, outcomes, OUTCOME_FIELDS)
     write_csv(RESTRICTION_WORKLIST, restr, RESTRICTION_FIELDS)

@@ -21,7 +21,7 @@ The hand-kept review files under `data/review/`: `restriction_sources.csv`,
 `cases_candidates.csv`, `negative_checks.csv`, `place_overrides.csv`,
 `group_candidates.csv`, `state_policies_candidates.csv`,
 `state_bill_leads.csv` (its review columns only),
-`nrel_sample_review.csv`, `development_resolutions.csv`, and packets under `.packets/`. Never a worklist,
+`nrel_sample_review.csv`, `development_resolutions.csv`, `queue_match_resolutions.csv`, and packets under `.packets/`. Never a worklist,
 `data/processed/`, a seed, code, config or docs (the lane hook refuses them).
 Never stage, commit or push: the session that started you does.
 
@@ -82,6 +82,16 @@ readings' differences. When the agreed row has an `opposition_url`, also add a
 `source_url` the opposition URL, and `reviewer_notes` "Found <date> by
 <drafter signature> while reading <signal_id>." The lead-triager reads it
 like any other lead.
+
+**Queue match readings** (queue-match-reader packet and a blind review):
+run `python3 scripts/queue_matches.py reconcile <draft> <review>`. When it
+prints a row, append that row to `data/review/queue_match_resolutions.csv`
+and the log line `<date>,queue_match,<key>,written,"<verdict> <queue_project_ids>:
+<evidence_url> (<access>); signed <drafter> + <reviewer>."` to
+`verification_log.csv`. When it prints `disputed`, append the log line only,
+with outcome `disputed` and both readings' differences; for `not_read` or
+`nothing_found`, the log line with that outcome. Never change a contested
+project's outcome from a queue match reading.
 
 **Triage decisions** (lead-triager packet, plus a blind review where one was
 done): for each lead, append to `reviewer_notes`
