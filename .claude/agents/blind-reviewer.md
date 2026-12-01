@@ -97,6 +97,15 @@ in the card's `expect` shape, with your own `verdict`, `technology`, `stage`,
 reading it". Run `python scripts/development_scout.py check <packet>` and fix
 every error.
 
+Queue `queue_match` (a card from `python scripts/queue_matches.py card <key>`;
+it holds the contested project as published and the candidate Queued Up
+requests, never the matcher's level): find and read a document that ties the
+project to its requests or rules them out yourself, and write a packet in the
+card's `expect` shape, with your own `verdict` and `same_ids` under the rules
+in `.claude/agents/queue-match-reader.md`, sections "Verdicts" and "Finding
+and reading it". Copy `candidate_ids` from the card. Run
+`python scripts/queue_matches.py check <packet>` and fix every error.
+
 Queues `lead` and `case`: the card holds the lead's or candidate's own columns
 and the source URL. Write your own triage (on topic, placed, the values the
 source states) or your own court-record reading (case name, court, level,

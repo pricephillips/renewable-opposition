@@ -97,6 +97,7 @@ FILES = {
     "data/review/status_resolutions.csv": (("instrument_id",), ("reviewer", "checked_on")),
     "data/review/date_resolutions.csv": (("instrument_id",), ("reviewer", "checked_on")),
     "data/review/development_resolutions.csv": (("signal_id",), ("reviewer", "checked_on")),
+    "data/review/queue_match_resolutions.csv": (("key",), ("reviewer", "checked_on")),
     "data/review/outcome_resolutions.csv": (("source_record_id",), ("reviewer",)),
     "data/review/place_overrides.csv": (("instrument_id",), ("reviewer", "checked_on")),
     "data/review/nrel_sample_review.csv": (("standard_id",), ("reviewer", "checked_on")),
@@ -115,6 +116,7 @@ FILES = {
 }
 ACCESS_REQUIRED = ("data/review/restriction_sources.csv", "data/review/outcome_resolutions.csv",
                    "data/review/development_resolutions.csv",
+                   "data/review/queue_match_resolutions.csv",
                    "data/review/place_overrides.csv", "data/review/status_resolutions.csv",
                    "data/review/date_resolutions.csv")
 # A queue row with no queue_id yet (hand-added before one was assigned).

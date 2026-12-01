@@ -77,6 +77,8 @@ FILES: dict[str, dict] = {
                                          "queue": "date", "date": "checked_on"},
     "data/review/development_resolutions.csv": {"key": ["signal_id"], "decides": ["verdict", "matched_id"],
                                                 "queue": "development", "date": "checked_on"},
+    "data/review/queue_match_resolutions.csv": {"key": ["key"], "decides": ["verdict", "queue_project_ids"],
+                                                "queue": "queue_match", "date": "checked_on"},
     "data/review/place_overrides.csv": {"key": ["instrument_id"]},
     "data/review/negative_checks.csv": {"key": ["county_fips", "scope"]},
 }

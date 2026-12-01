@@ -247,6 +247,39 @@ rules first and those that touch more counties before others.
    (`resolutions.apply_date_resolutions`); it never replaces a date the
    source gave.
 
+## 5e. Queue matches
+
+`scripts/queue_matches.py` matches contested projects to their
+interconnection requests in LBNL Queued Up. A match gives a project the dates
+its requests entered the queue, were withdrawn or began operating, and those
+dates bound when the project was proposed and decided (goal R3). The name,
+county and capacity settle most matches. The rest go to
+`data/review/queue_match_worklist.csv`: possible matches, and strong matches
+whose requests contradict the published outcome. This section reads three a
+day (`per_run` in `config/queue_matches.json`).
+
+1. List them: `python scripts/queue_matches.py batch`. It skips any project
+   logged in the last `skip_days`. Skip this section when it prints nothing.
+2. For each one, write its card: `python scripts/queue_matches.py card <key>
+   > .packets/<run>/queue_match/<slug>.card.json`. Start a
+   `queue-match-reader` with the card and the signature
+   `agent:queue-match-reader-N`. It writes `<slug>.draft.json`.
+3. When the draft read a document, start a `blind-reviewer` on the same card
+   with the signature `agent:blind-reviewer-N` (a different number from the
+   drafter's). It writes `<slug>.review.json`.
+4. The `record-editor` runs `python scripts/queue_matches.py reconcile
+   <draft> <review>`. It appends an agreed row to
+   `data/review/queue_match_resolutions.csv`, and a log line for every
+   project (written, disputed, not_read or nothing_found) to
+   `data/review/verification_log.csv`, as its instructions say.
+
+The next build reruns the matcher. The requests both readings tied to the
+project become a strong match, and the requests they ruled out are not
+matched to that project again. A reading never changes an outcome. A strong
+match that still contradicts the outcome puts the project near the top of
+`data/review/outcome_worklist.csv` (`queue_conflict`), and the outcome half
+of this routine reads it.
+
 ## 6. Validate and open the pull request
 
 ```

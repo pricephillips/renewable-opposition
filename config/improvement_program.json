@@ -40,7 +40,10 @@
          "target": 20, "by": "2027-06-30", "moved_by": "Renewable Daily Check, outcome half (outcome-reader)"},
         {"id": "development_resolved", "goal": "R3", "label": "Development scout candidates resolved by a reading",
          "kind": "csv_count", "file": "data/review/development_resolutions.csv",
-         "target": 300, "by": "2027-06-30", "moved_by": "Renewable Daily Check, development candidates (docs/development_scout.md)"}
+         "target": 300, "by": "2027-06-30", "moved_by": "Renewable Daily Check, development candidates (docs/development_scout.md)"},
+        {"id": "queue_matches_unsettled", "goal": "R3", "label": "Uncertain queue matches waiting for a reading",
+         "kind": "csv_count", "file": "data/review/queue_match_worklist.csv", "lower_is_better": true,
+         "target": 0, "by": "2027-03-31", "moved_by": "Renewable Daily Check, queue matches (docs/VERIFICATION_ROUTINE.md, section 5e)"}
       ]
     },
     "breadth": {

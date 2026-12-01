@@ -1,0 +1,15 @@
+{
+  "_comment": [
+    "The review of uncertain queue matches (scripts/queue_matches.py, docs/VERIFICATION_ROUTINE.md section 5e).",
+    "queue_matches.py matches contested projects to their Queued Up interconnection requests by name, county,",
+    "technology and capacity. A possible match, or a strong match that contradicts the published outcome, goes",
+    "to a worklist. Each day the Renewable Daily Check reads per_run of them: a queue-match-reader and a",
+    "blind-reviewer each read a document, and the record-editor writes data/review/queue_match_resolutions.csv",
+    "only where both agree. The matcher then uses the agreed requests and drops the ones the reading ruled out.",
+    "Nothing here names a place or a technology: a new state or technology needs no change here."
+  ],
+  "per_run": 3,
+  "skip_days": 14,
+  "verdicts": ["same_project", "different_project"],
+  "source_kinds": ["official", "filing", "developer", "news", "queue"]
+}
