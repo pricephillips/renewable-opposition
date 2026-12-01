@@ -40,6 +40,7 @@ dataset, Price approves it, and the agent builds it (`docs/SCOUT_BUILDS.md`).
 | `county-examiner` | `reader` | extraction | a county | a draft packet: governments covered, sources searched, restrictions read or a negative check |
 | `client-view-reviewer` | `reader` | quality control | a county FIPS code | a findings packet: each reader question (`config/reader_questions.json`) the county's renewables profile leaves open, with its route (a status or restriction card, or an issue) and the exact fix |
 | `development-reader` | `reader` | extraction | a development card (`development_scout.py card`) | a draft packet: what a candidate the development scout found is (a new development, a known plant or queue request, or not a development), with its technology, stage, name and county |
+| `queue-match-reader` | `reader` | extraction | a queue match card (`queue_matches.py card`) | a draft packet: which of a contested project's candidate Queued Up requests a document ties to the project, or that none is |
 | `brief-drafter` | `reader` | extraction | a county brief card (`county_briefs.py card`) | a draft packet: 3 to 5 headline bullets and a line for each section, each citing the fact ids it rests on |
 | `blind-reviewer` | `blind` | quality control | a blind card | a review packet: its own reading, or a verdict on each claimed value |
 | `record-editor` | `editor` | editing | agreed packets and verdicts | rows in the review files, signed, appended to notes |

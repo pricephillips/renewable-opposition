@@ -211,7 +211,8 @@ QUEUES = {
                    "capacity_mw", "outcome", "finality_evidence", "status", "has_litigation",
                    "opposition_type", "event_date_text", "description", "long_description", "source",
                    "source_url", "facility_name", "facility_status", "facility_note", "facility_conflict"],
-        "work": ["tier", "what_would_confirm", "decision_language", "recheck", "located_url", "search_query"],
+        "work": ["tier", "what_would_confirm", "decision_language", "recheck", "located_url", "search_query",
+                 "queue_conflict"],
         # A federal plant inventory entry (EIA-860M, USWTDB, USPVDB) read in the
         # file itself shows what became of a plant (README, "Federal plant
         # inventories"); outcome_resolutions.csv has no source_kind column.
