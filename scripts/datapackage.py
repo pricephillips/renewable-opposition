@@ -46,6 +46,8 @@ RESOURCES = {
     "cases": ("Litigation and formal proceedings with a court record.", ["sabin", "review"]),
     "siting_standards": ("Every feature of a local wind or solar siting ordinance in NREL's 2025 databases.",
                          ["nrel"]),
+    "plants": ("Solar, wind and storage plants from EIA-860M (operating, under construction, planned, or "
+               "canceled or postponed), each with its county and place.", ["facilities"]),
     "state_policies": ("State siting law, verified against the statute.", ["review"]),
     "state_policies_held": ("State siting law rows held for review, with the reason.", ["review"]),
     "county_summary": ("One row per county: published records counted by instrument, and how the "
@@ -105,7 +107,14 @@ DESCRIPTIONS = {
     "description": "What the source says the record is, in one or two sentences, as the source wrote it.",
     "long_description": "The source's fuller account, or a queue row's mechanism values.",
     "status": "Restrictions: active, extended, pending or unknown. Projects: the source's status label, which the "
-              "outcome ladder maps (build_sabin_seeds.OUTCOME).",
+              "outcome ladder maps (build_sabin_seeds.OUTCOME). Plants: operating, under_construction, planned "
+              "or canceled_or_postponed, as EIA-860M reports it.",
+    "plant_id": "EIA's plant code (plants).",
+    "name": "The plant's name in EIA-860M (plants).",
+    "operator": "The plant's operator in EIA-860M (plants).",
+    "year": "Plants: the year the first unit began operating or, for a plant not yet running, the year EIA "
+            "expects its last unit; blank when EIA gives none.",
+    "release": "The EIA-860M monthly release the row comes from.",
     "jurisdiction": "The government that adopted the instrument, as the source names it.",
     "jurisdiction_type": "County, Parish, Borough, Town, City, Township, State and the like, as the source gives it.",
     "date_enacted_iso": "Adoption date, YYYY, YYYY-MM or YYYY-MM-DD, when the source gives one.",

@@ -79,7 +79,7 @@
           {
             "name": "status",
             "type": "string",
-            "description": "Restrictions: active, extended, pending or unknown. Projects: the source's status label, which the outcome ladder maps (build_sabin_seeds.OUTCOME)."
+            "description": "Restrictions: active, extended, pending or unknown. Projects: the source's status label, which the outcome ladder maps (build_sabin_seeds.OUTCOME). Plants: operating, under_construction, planned or canceled_or_postponed, as EIA-860M reports it."
           },
           {
             "name": "jurisdiction",
@@ -460,7 +460,7 @@
           {
             "name": "status",
             "type": "string",
-            "description": "Restrictions: active, extended, pending or unknown. Projects: the source's status label, which the outcome ladder maps (build_sabin_seeds.OUTCOME)."
+            "description": "Restrictions: active, extended, pending or unknown. Projects: the source's status label, which the outcome ladder maps (build_sabin_seeds.OUTCOME). Plants: operating, under_construction, planned or canceled_or_postponed, as EIA-860M reports it."
           },
           {
             "name": "has_litigation",
@@ -999,6 +999,101 @@
         }
       ],
       "json_path": "siting_standards.json"
+    },
+    {
+      "name": "plants",
+      "path": "plants.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "Solar, wind and storage plants from EIA-860M (operating, under construction, planned, or canceled or postponed), each with its county and place.",
+      "rows": 11779,
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable record id; never renumbered between builds."
+          },
+          {
+            "name": "plant_id",
+            "type": "integer",
+            "description": "EIA's plant code (plants)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "The plant's name in EIA-860M (plants)."
+          },
+          {
+            "name": "operator",
+            "type": "string",
+            "description": "The plant's operator in EIA-860M (plants)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Two-letter state code."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "The county the project sits in, as the source names it."
+          },
+          {
+            "name": "county_fips",
+            "type": "integer",
+            "description": "The one county a county-level record covers; the county the map paints."
+          },
+          {
+            "name": "technology",
+            "type": "string",
+            "description": "solar, wind, battery_storage, transmission, hydro or geothermal; one per row (restrictions, siting standards) or a semicolon list (projects, policies)."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Restrictions: active, extended, pending or unknown. Projects: the source's status label, which the outcome ladder maps (build_sabin_seeds.OUTCOME). Plants: operating, under_construction, planned or canceled_or_postponed, as EIA-860M reports it."
+          },
+          {
+            "name": "capacity_mw",
+            "type": "number",
+            "description": "Project capacity in MW, as the source gives it."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Plants: the year the first unit began operating or, for a plant not yet running, the year EIA expects its last unit; blank when EIA gives none."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Coordinates the source gives, checked against the state's bounding box."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Coordinates the source gives, checked against the state's bounding box."
+          },
+          {
+            "name": "release",
+            "type": "string",
+            "description": "The EIA-860M monthly release the row comes from."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "The source document's address. Required on every row."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "EIA-860M; U.S. Wind Turbine Database (USGS, LBNL, ACP); U.S. Large-Scale Solar Photovoltaic Database (USGS, LBNL)",
+          "path": "https://www.eia.gov/electricity/data/eia860m/",
+          "license": "U.S. government work, public domain"
+        }
+      ]
     },
     {
       "name": "state-policies",

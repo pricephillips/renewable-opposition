@@ -91,8 +91,11 @@ The zoning transition rule applies where three things hold: counties may stay un
   - Pennsylvania (`own_rules_else_county`): county zoning applies only in municipalities, townships included, that have no zoning ordinance (MPC 602).
   - Ohio (`own_rules_else_county`, medium confidence): township zoning approved before county rural zoning takes precedence (ORC 519.02, 303.22). Under ORC 303.58 the county commissioners, not the township, may bar large wind and solar.
 
-  Five states are left out for now:
-  - Illinois, Wisconsin and Indiana: the second reading could not open the state statute sites, so the first reading is unchecked. The first reading found that an Illinois township may zone only where the county has no zoning (60 ILCS 1/110-5).
+  - Illinois (`where_county_unzoned`, recorded 2026-12-01): a township may zone only where the county has no zoning ordinance in effect, and a county ordinance adopted later supersedes the township's (60 ILCS 1/110-5). The second reading read the ilga.gov text, which the 2026-11-24 reading could not open.
+
+  Four states are left out for now:
+  - Wisconsin: the 2026-12-01 reading of Wis. Stat. 60.62 found that a town with village powers may zone, but in a county with county zoning the town meeting or a referendum must approve its zoning and, in counties under 485,000 people, so must the county board. The county decides only part of the time, so none of the four roles fits.
+  - Indiana: the second reading could not open the state statute site, so the first reading is unchecked.
   - Minnesota: towns may zone, but once a county adopts controls a town may only be stricter, so none of the four roles fits.
   - North Dakota: the statute that set the township and county order (NDCC 11-33-20) was repealed in 2015, and no current statute replaces it.
 
