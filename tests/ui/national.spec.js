@@ -89,7 +89,7 @@ test('county view: records listed equal the county summary', async ({ page }) =>
   await open(page, `#/county/${c.county_fips}`, 'county');
   await expect(page.locator('#countyRestrictions')).toHaveText(fmt(c.restrictions));
   await expect(page.locator('#inCountyHeading ~ h3').first()).toHaveText(`Restrictions (${fmt(c.restrictions)})`);
-  await expect(page.locator('#coverageBanner')).toContainText('Published records');
+  await expect(page.locator('#coverageBanner')).toContainText('has published records');
   await expect(page.locator('#neighborMap path.county.focus')).toHaveCount(1);
   expect(page.consoleErrors, 'console errors').toEqual([]);
   await noCritical(page);

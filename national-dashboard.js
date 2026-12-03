@@ -160,6 +160,14 @@
   function n(v) { return fmt.format(v || 0); }
   function plural(count, one, many) { return n(count) + ' ' + (count === 1 ? one : (many || one + 's')); }
   function words(code) { return String(code || '').replace(/_/g, ' '); }
+  // State siting law codes in the words a first-time reader needs.
+  var POLICY_WORDS = {
+    siting_authority: 'Who decides', state_setback_standard: 'State setback', local_preemption: 'Limits on local rules',
+    local_opt_out: 'Local opt-out', state_moratorium: 'State moratorium', other: 'Other state rule'
+  };
+  var WHO_WORDS = { state_board: 'a state board', local_government: 'local governments', hybrid: 'the state and local governments together' };
+  // ' · 3 more also cover data centers', or nothing when there are none
+  function alsoDC(k) { return k ? ' · ' + n(k) + ' more also cover data centers' : ''; }
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? u : null; }
   function link(href, text) { return el('a', { href: href, text: text }); }
 
@@ -847,8 +855,8 @@
     view.appendChild(el('div', { class: 'tiles' },
       tile('headlineRestrictions', 'Restrictions on renewables', n(ren.instruments),
         n((ren.by_verification || {}).verified) + ' verified against the instrument · ' +
-        n((ren.by_currency || {}).in_force) + ' known to be in force, ' + n((ren.by_currency || {}).unknown) + ' with no recorded status · ' +
-        n(multi.instruments) + ' more also cover data centers',
+        n((ren.by_currency || {}).in_force) + ' known to be in force, ' + n((ren.by_currency || {}).unknown) + ' with no recorded status' +
+        alsoDC(multi.instruments),
         { part: (ren.by_verification || {}).verified || 0, whole: ren.instruments }),
       tile('headlineSevere', 'Severe restrictions', n(ren.severe_instruments),
         'severity 3 or 4: a ban or moratorium, or a rule rated a likely ban (such as any wind height limit) · ' +
@@ -1127,14 +1135,14 @@
 
     view.appendChild(el('div', { class: 'tiles' },
       tile('stateRestrictions', 'Restrictions on renewables', n(s.restrictions),
-        n(s.verified_restrictions) + ' verified · ' + n(s.multi_sector_restrictions) + ' more also cover data centers',
+        n(s.verified_restrictions) + ' verified' + alsoDC(s.multi_sector_restrictions),
         { part: s.verified_restrictions, whole: s.restrictions }),
       tile('stateSevere', 'Severe restrictions', n(s.severe_restrictions), 'severity 3 or 4'),
       tile('stateProjects', 'Contested projects', n(s.contested_projects),
         n(s.blocked_projects) + ' blocked · ' + n(s.confirmed_outcomes) + ' outcomes confirmed'),
       tile('stateCases', 'Court cases', n(s.cases)),
-      tile('stateCoverage', 'Counties examined', [n(s.counties - s.counties_not_examined), n(s.counties)],
-        n(s.counties_not_examined) + ' not examined', { part: s.counties - s.counties_not_examined, whole: s.counties })));
+      tile('stateCoverage', 'Counties with a record or a checked search', [n(s.counties - s.counties_not_examined), n(s.counties)],
+        n(s.counties_not_examined) + ' with neither: nothing known either way', { part: s.counties - s.counties_not_examined, whole: s.counties })));
 
     var feats = base.features.filter(function (f) { return f.id.slice(0, 2) === stateFips(st); });
     view.appendChild(mapCard('Counties of ' + s.state_name, feats, route, { label: s.state_name + ' counties' }));
@@ -1212,11 +1220,11 @@
         var u = safeUrl(p.statute_url);
         return el('li', null, el('article', { class: 'rec' },
           el('div', { class: 'rec-top' },
-            el('h3', { text: words(p.policy_type) + (p.technology ? ' (' + words(p.technology).replace(/;/g, ', ') + ')' : '') }),
+            el('h3', { text: (POLICY_WORDS[p.policy_type] || words(p.policy_type)) + (p.technology ? ' (' + words(p.technology).replace(/;/g, ', ') + ')' : '') }),
             el('span', { class: 'rec-tags' }, el('span', { class: p.verification === 'verified' ? 'pill ok' : 'pill',
               text: p.verification === 'verified' ? 'verified against the statute' : 'not verified' }))),
           p.summary ? el('p', { class: 'rec-text', text: p.summary }) : null,
-          el('p', { class: 'rec-meta' }, p.who_decides ? 'Who decides: ' + words(p.who_decides) + '. ' : '',
+          el('p', { class: 'rec-meta' }, p.who_decides ? 'Who decides: ' + (WHO_WORDS[p.who_decides] || words(p.who_decides)) + '. ' : '',
             u ? el('a', { href: u, rel: 'noopener', text: p.statute_citation || 'statute' }) : (p.statute_citation || ''))));
       })) : el('p', { class: 'muted', text: 'Not yet researched: no state siting law for ' + name + ' has been verified against the statute.' }));
   }
@@ -1262,23 +1270,23 @@
         (k.recheck_by && k.recheck_by < today() ? 'due to be checked again since ' : 'check again by ') + k.recheck_by + '.'
         : 'Checked, none found.';
     } else {
-      bannerText = 'Published records are placed in this county.' + (checks.length ? ' Last negative check: ' + checks[checks.length - 1].checked_on + '.' : '');
+      bannerText = 'This county has published records.' + (checks.length ? ' Last negative check: ' + checks[checks.length - 1].checked_on + '.' : '');
     }
     view.appendChild(el('p', { id: 'coverageBanner', class: 'callout' + (c.coverage_status === 'has_records' ? '' : ' none'), text: bannerText }));
 
     view.appendChild(el('div', { class: 'tiles' },
       tile('countyRestrictions', 'Restrictions on renewables', n(c.restrictions),
-        n(c.verified_restrictions) + ' verified · ' + n(c.multi_sector_restrictions) + ' more also cover data centers',
+        n(c.verified_restrictions) + ' verified' + alsoDC(c.multi_sector_restrictions),
         c.restrictions ? { part: c.verified_restrictions, whole: c.restrictions } : null),
-      tile('countySevere', 'Severe restrictions', n(c.severe_restrictions), n(c.active_moratoria) + ' active moratoria'),
+      tile('countySevere', 'Severe restrictions', n(c.severe_restrictions), n(c.active_moratoria) + (c.active_moratoria === 1 ? ' active moratorium' : ' active moratoria')),
       tile('countyProjects', 'Contested projects', n(c.contested_projects),
         n(c.blocked_projects) + ' blocked · ' + n(c.verified_projects) + ' verified',
         c.contested_projects ? { part: c.verified_projects, whole: c.contested_projects } : null),
-      tile('countyStandards', 'NREL siting standards', n(c.siting_standard_rows), 'ordinance features, NREL\'s reading')));
+      tile('countyStandards', 'Local siting standards', n(c.siting_standard_rows), 'distances, heights and other limits, as NREL compiled them')));
 
     view.appendChild(el('section', { class: 'card', 'aria-labelledby': 'inCountyHeading' },
       el('h2', { id: 'inCountyHeading', text: 'In the county' }),
-      el('p', { class: 'muted small', text: 'Listed by severity, highest first, then verified before not verified.' }),
+      el('p', { class: 'muted small', text: 'Listed by severity, highest first, then verified before not verified. Severity runs from 1 (a procedural step) to 4 (a ban or moratorium).' }),
       el('h3', { text: 'Restrictions (' + n(ren.length) + ')' }),
       ren.length ? recList(ren.slice().sort(bySeverity).map(restrictionRecord), 8, 'restrictions')
         : el('p', { class: 'muted', text: c.coverage_status === 'not_examined' ? 'Nothing published; the county has not been examined.' : 'No restriction on renewables is published for this county.' }),
