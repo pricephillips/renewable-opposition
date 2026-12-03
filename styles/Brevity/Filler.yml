@@ -1,0 +1,24 @@
+# Brevity: filler that adds words and no meaning; delete it. Phrases in the
+# spirit of write-good's Weasel and TooWordy rules (MIT, errata-ai/write-good)
+# and proselint's Needless list; see README.md. Hedges that carry a caveat
+# ("about", "may", "likely", "estimated") are never listed here, nor are
+# intensifiers such as "very": in a rating scale ("very clear" against
+# "clear") they carry meaning.
+extends: existence
+message: "Filler: cut '%s'."
+level: warning
+ignorecase: true
+tokens:
+  - "it is important to note(?: that)?"
+  - "it should be noted(?: that)?"
+  - "it is worth noting(?: that)?"
+  - "it is worth mentioning(?: that)?"
+  - "it goes without saying(?: that)?"
+  - needless to say
+  - for all intents and purposes
+  - at the end of the day
+  - "the fact of the matter is(?: that)?"
+  - for what it's worth
+  - all things considered
+  - actually
+  - literally

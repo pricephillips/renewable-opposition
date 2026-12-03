@@ -15,6 +15,9 @@ const db = name => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'db', name
 const rowsOf = t => t.rows.map(r => Object.fromEntries(t.columns.map((c, i) => [c, r[i]])));
 const STATES = rowsOf(db('state_summary.json'));
 const fmt = n => new Intl.NumberFormat('en-US').format(n);
+// The page writes ISO dates out for a reader ("2026-05-12" -> "May 12, 2026").
+const longDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US',
+  { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const EXT = path.join(__dirname, '.cache', 'duckdb-extensions', 'v1.1.1', 'wasm_eh', 'parquet.duckdb_extension.wasm');
 
 async function open(page, hash, view) {
@@ -215,7 +218,7 @@ test('coverage: states with every county examined, and each negative check with 
   if (none) {
     await open(page, '#/county/' + none.county_fips, 'county');
     await expect(page.locator('#coverageBanner')).toContainText(`Evidence grade ${none.negative_check_grade}`);
-    await expect(page.locator('#coverageBanner')).toContainText(none.negative_check_recheck_by);
+    await expect(page.locator('#coverageBanner')).toContainText(longDate(none.negative_check_recheck_by));
   }
 });
 

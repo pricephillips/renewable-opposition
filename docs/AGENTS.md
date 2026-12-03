@@ -45,6 +45,7 @@ dataset, Price approves it, and the agent builds it (`docs/SCOUT_BUILDS.md`).
 | `blind-reviewer` | `blind` | quality control | a blind card | a review packet: its own reading, or a verdict on each claimed value |
 | `record-editor` | `editor` | editing | agreed packets and verdicts | rows in the review files, signed, appended to notes |
 | `copy-editor` | `copy` | editing | hand-written markdown | the same, to the house style, every number traced |
+| `plain-reader` | `copy` | quality control | client-facing or public text, one line per string or variant (the `reader-check` skill) | a findings table: every place the logic trips a busy non-expert reader, each with a rewrite that adds no new fact; it edits nothing |
 | `county-analyst` | `copy` | analysis | a scope: states, a region or the nation | a pattern brief under `deliverables/state_briefs/`, every number traced to `data/processed/` |
 | `qc-auditor` | `qc` | quality control | a committed branch | a report: PASS, PASS WITH WARNINGS or FAIL, with every finding |
 | `renewables-integrator` | `build` | building | one tool Price approved in his weekly tool picks, with its registry entry | the tool built by this repository's own path, its row in `config/adopted_tools.json`, and the workflow that proves it live |

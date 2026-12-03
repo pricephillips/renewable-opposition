@@ -160,6 +160,16 @@
   function n(v) { return fmt.format(v || 0); }
   function plural(count, one, many) { return n(count) + ' ' + (count === 1 ? one : (many || one + 's')); }
   function words(code) { return String(code || '').replace(/_/g, ' '); }
+  // An ISO date written out for a reader ("2026-05-12" -> "May 12, 2026",
+  // "2026-05" -> "May 2026"). Anything else (a source's own date text) is
+  // returned as it is. Sorting and the CSV keep the ISO value.
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  function longDate(v) {
+    var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(v || '').trim());
+    if (!m || +m[2] < 1 || +m[2] > 12) return v;
+    return MONTHS[+m[2] - 1] + (m[3] ? ' ' + (+m[3]) + ',' : '') + ' ' + m[1];
+  }
   // State siting law codes in the words a first-time reader needs.
   var POLICY_WORDS = {
     siting_authority: 'Who decides', state_setback_standard: 'State setback', local_preemption: 'Limits on local rules',
@@ -726,7 +736,7 @@
   }
   function asOfChip() {
     return base.asOf ? el('div', { class: 'chips' }, el('span', { class: 'chip' },
-      el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Data as of ' + base.asOf)) : null;
+      el('span', { class: 'dot', 'aria-hidden': 'true' }), 'Data as of ' + longDate(base.asOf))) : null;
   }
   // Severity 1 to 4 as four rising pips beside its words.
   // The same in a table cell: pips and the number.
@@ -780,14 +790,14 @@
           r.scope === 'multi_sector_data_centers' ? el('span', { class: 'pill warn', text: 'also covers data centers' }) : null)),
       r.description ? el('p', { class: 'rec-desc', text: r.description }) : null,
       el('p', { class: 'rec-meta', text: [(r.technologies || []).map(words).join(', '), words(r.status || 'status not recorded'),
-        r.date_enacted_iso || r.date_text ? 'enacted ' + (r.date_enacted_iso || r.date_text) : 'date not recorded'].filter(Boolean).join(' · ') }),
+        r.date_enacted_iso || r.date_text ? 'enacted ' + longDate(r.date_enacted_iso || r.date_text) : 'date not recorded'].filter(Boolean).join(' · ') }),
       el('details', { class: 'rec-more' }, el('summary', { text: 'Facts and sources' }),
         el('dl', { class: 'facts' },
           el('dt', { text: 'Technologies' }), el('dd', { text: (r.technologies || []).map(words).join(', ') }),
           el('dt', { text: 'Status' }), el('dd', { text: words(r.status || 'not recorded') }),
           el('dt', { text: 'Severity' }), el('dd', { text: r.severity_score ? r.severity_score + ' of 4: ' +
             SEVERITY_WORDS[r.severity_score] + (r.severity_basis ? ' (' + r.severity_basis + ')' : '') : 'not scored' }),
-          el('dt', { text: 'Enacted' }), el('dd', { text: r.date_enacted_iso || r.date_text || 'date not recorded' }),
+          el('dt', { text: 'Enacted' }), el('dd', { text: longDate(r.date_enacted_iso || r.date_text) || 'date not recorded' }),
           el('dt', { text: 'Evidence' }), el('dd', { text: VERIFICATION_WORDS.restriction[r.verification] ||
             VERIFICATION_WORDS.restriction.unverified }),
           el('dt', { text: 'Sources' }), el('dd', null, evidenceList(r.evidence))))));
@@ -931,8 +941,8 @@
           var d = last[f.key] - prev[f.key];
           return (d > 0 ? '+' : '−') + n(Math.abs(d)) + ' ' + f.label.toLowerCase();
         });
-      change.textContent = 'Since the build of ' + prev.date + ': ' + (parts.length ? parts.join(', ') : 'none of these changed') +
-        ' (as of ' + last.date + ').';
+      change.textContent = 'Since the build of ' + longDate(prev.date) + ': ' + (parts.length ? parts.join(', ') : 'none of these changed') +
+        ' (as of ' + longDate(last.date) + ').';
     }
     HISTORY_FIGURES.forEach(function (f) {
       var pts = rows.filter(function (r) { return r[f.key] !== null && r[f.key] !== undefined; });
@@ -940,10 +950,10 @@
         el('div', { class: 'value', text: last[f.key] === null ? 'not recorded' : n(last[f.key]) }));
       if (pts.length) {
         var box = el('div', { class: 'chart-box spark', role: 'img', 'aria-label': f.label + ': ' + n(pts[0][f.key]) + ' on ' +
-          pts[0].date + ' to ' + n(last[f.key]) + ' on ' + last.date + '. Every value is in the table below.' });
+          longDate(pts[0].date) + ' to ' + n(last[f.key]) + ' on ' + longDate(last.date) + '. Every value is in the table below.' });
         cell.appendChild(box);
         cell.appendChild(el('div', { class: 'sub', text: (pts[0].date === rows[0].date ? 'since ' : 'recorded since ') +
-          pts[0].date + ': ' + n(pts[0][f.key]) }));
+          longDate(pts[0].date) + ': ' + n(pts[0][f.key]) }));
         var values = pts.map(function (r) { return { date: r.date, value: r[f.key], latest: r === pts[pts.length - 1] }; });
         chart(box, function () {
           var color = cssVar('--series-1');
@@ -974,7 +984,7 @@
         el('thead', null, el('tr', null, el('th', { scope: 'col', text: 'Date' }),
           HISTORY_FIGURES.map(function (f) { return el('th', { scope: 'col', class: 'num', text: f.label }); }))),
         el('tbody', null, rows.map(function (r) {
-          return el('tr', null, el('td', { text: r.date }), HISTORY_FIGURES.map(function (f) {
+          return el('tr', null, el('td', { text: longDate(r.date) }), HISTORY_FIGURES.map(function (f) {
             return el('td', { class: 'num', text: r[f.key] === null ? '' : n(r[f.key]) });
           }));
         }))))));
@@ -1287,13 +1297,13 @@
       bannerText = 'Not examined. No record is published for this county and no checked search of its own records is on file, so an empty profile means nothing is known, not that nothing happened.';
     } else if (c.coverage_status === 'checked_none') {
       var k = checks[checks.length - 1];
-      bannerText = k ? 'Checked on ' + k.checked_on + ', none found' +
+      bannerText = k ? 'Checked on ' + longDate(k.checked_on) + ', none found' +
         (k.governments_checked ? ', covering ' + k.governments_checked : '') + '. Searched: ' +
         (k.sources_checked || []).join('; ') + '. Evidence grade ' + k.grade + ' (' + (GRADE_WORDS[k.grade] || '') + '); ' +
-        (k.recheck_by && k.recheck_by < today() ? 'due to be checked again since ' : 'check again by ') + k.recheck_by + '.'
+        (k.recheck_by && k.recheck_by < today() ? 'due to be checked again since ' : 'check again by ') + longDate(k.recheck_by) + '.'
         : 'Checked, none found.';
     } else {
-      bannerText = 'This county has published records.' + (checks.length ? ' Last negative check: ' + checks[checks.length - 1].checked_on + '.' : '');
+      bannerText = 'This county has published records.' + (checks.length ? ' Last negative check: ' + longDate(checks[checks.length - 1].checked_on) + '.' : '');
     }
     view.appendChild(el('p', { id: 'coverageBanner', class: 'callout' + (c.coverage_status === 'has_records' ? '' : ' none'), text: bannerText }));
 
@@ -1378,7 +1388,7 @@
       el('p', { class: 'muted small', text: 'Context only, from pricephillips/data-center-map (Data Center Tracker, CC BY 4.0). Never part of the renewable counts.' }),
       events.length ? el('ul', { class: 'rec-list' }, events.map(function (e) {
         var u = safeUrl(e.source_url);
-        return el('li', null, el('p', { class: 'rec-meta', text: (e.event_date || 'undated') + ' · ' + words(e.event_type || 'event') +
+        return el('li', null, el('p', { class: 'rec-meta', text: (longDate(e.event_date) || 'undated') + ' · ' + words(e.event_type || 'event') +
           (e.status ? ' (' + words(e.status) + ')' : '') }),
           el('p', { class: 'rec-text' }, (e.summary || ''), ' ', u ? el('a', { href: u, rel: 'noopener', text: 'source' }) : null));
       })) : el('p', { class: 'muted', text: 'No data center event is recorded for this county.' }));
@@ -1447,7 +1457,8 @@
         { label: 'Evidence', value: function (r) { return r.verification; },
           cell: function (r) { return verificationPill('restriction', r.verification); } },
         { label: 'Source', value: function (r) { return r.source_family; } },
-        { label: 'Enacted', value: function (r) { return r.date_enacted_iso || r.date_text || ''; } }
+        { label: 'Enacted', value: function (r) { return r.date_enacted_iso || r.date_text || ''; },
+          cell: function (r) { return longDate(r.date_enacted_iso || r.date_text) || ''; } }
       ],
       csvExtra: function (r) { return { instrument_id: r.instrument_id, scope: r.scope, description: r.description || '' }; }
     },
@@ -1677,8 +1688,8 @@
           dlRow('Technologies', (r.technologies || []).map(words).join(', ')),
           dlRow('Status', words(r.status || 'not recorded')),
           dlRow('Severity', r.severity_score ? r.severity_score + ' of 4: ' + SEVERITY_WORDS[r.severity_score] : 'not scored'),
-          dlRow('Enacted', r.date_enacted_iso || r.date_text || 'date not recorded'),
-          r.current_end_date ? dlRow('Ends', r.current_end_date) : null,
+          dlRow('Enacted', longDate(r.date_enacted_iso || r.date_text) || 'date not recorded'),
+          r.current_end_date ? dlRow('Ends', longDate(r.current_end_date)) : null,
           dlRow('Scope', r.scope === 'multi_sector_data_centers' ? 'also covers data centers (counted separately)' : 'renewables only'),
           dlRow('Evidence', VERIFICATION_WORDS.restriction[r.verification] || VERIFICATION_WORDS.restriction.unverified),
           dlRow('Compiled from', r.source_family + (r.sabin_edition ? ' (edition ' + r.sabin_edition + ')' : '')),
@@ -2112,7 +2123,7 @@
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     loadBase().then(function () {
-      document.getElementById('asOf').textContent = base.asOf ? 'Data as of ' + base.asOf + '.' : '';
+      document.getElementById('asOf').textContent = base.asOf ? 'Data as of ' + longDate(base.asOf) + '.' : '';
       if (route.view === 'national') return renderNational(route);
       if (route.view === 'explore') return loadAllRecords().then(function (all) { return renderExplore(route, all); });
       if (route.view === 'record') return loadRecord(route).then(function (rec) { return renderRecord(route, rec); });
