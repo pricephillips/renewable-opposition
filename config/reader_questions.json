@@ -8,7 +8,7 @@
     "Questions after 'record_behind_points' come from a staff audit of the pilot across many counties on 2026-11-19.",
     "Questions after 'no_walls_of_text' come from the client-view review of 2026-12-03."
   ],
-  "version": "2026-11-20",
+  "version": "2026-12-03",
   "questions": [
     {"id": "headline_matches_rows", "ask": "Does the headline match the rules listed below it? A county with a moratorium or ban in force must not read as having no restrictions, and a ban or moratorium on another use (data centers) must not read as one on renewables.", "check": "HEADLINE_RECORD_MISMATCH"},
     {"id": "how_long", "ask": "How long has the moratorium been in force, and when does it end?", "check": "PAUSE_NO_END_DATE"},
