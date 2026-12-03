@@ -59,6 +59,5 @@ restrictions,res_a51903991c,sabin:S26R-6259,AK,Anchorage Municipality,not_in_loo
 restrictions,res_3eafc600af,sabin:REC-0083,IL,"Effingham County, Village of Teutopolis",several_counties,17049
 restrictions,res_809734d122,sabin:REC-0135,KS,Prairie,not_in_lookup,
 restrictions,res_6eb78f3c5c,sabin:S26R-5811,MT,Lewis and Clark County,several_counties,30049
-restrictions,res_634e7b90cf,sabin:REC-0311,NC,Herndon,not_in_lookup,37091
 restrictions,res_f749f7a0be,sabin:S26R-5478,VT,Caledonia County; Essex County; Orleans County,several_counties,50005;50009;50019
 restrictions,res_b982467594,sabin:REC-0439,VT,"Caledonia, Essex, Orleans Counties",several_counties,50005;50009;50019

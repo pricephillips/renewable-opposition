@@ -1212,6 +1212,28 @@
     return view;
   }
 
+  // Abbreviations the state law summaries use, spelled out once under the
+  // list when a shown summary contains one.
+  var STATE_LAW_ABBR = [
+    ['MW', 'megawatts, a plant\'s power at full output'],
+    ['MWh', 'megawatt-hours, the energy a battery can store'],
+    ['dBA', 'decibels, a measure of loudness as the ear hears it'],
+    ['ORES', 'New York\'s Office of Renewable Energy Siting'],
+    ['FAA', 'the Federal Aviation Administration'],
+    ['PSC', 'the state Public Service Commission'],
+    ['PUC', 'the state Public Utility Commission'],
+    ['NFPA', 'the National Fire Protection Association, which writes fire safety codes'],
+    ['PV', 'photovoltaic (solar panels)'],
+    ['kV', 'kilovolts']
+  ];
+  function abbrNote(texts) {
+    var terms = STATE_LAW_ABBR.filter(function (a) {
+      var re = new RegExp('\\b' + a[0] + '\\b');
+      return texts.some(function (t) { return re.test(t || ''); });
+    }).map(function (a) { return a[0] + ' is ' + a[1] + '.'; });
+    return terms.length ? el('p', { class: 'muted', text: terms.join(' ') }) : null;
+  }
+
   function frameworkCard(detail, name) {
     var policies = detail.policies || [];
     return el('section', { class: 'card', 'aria-labelledby': 'frameworkHeading' },
@@ -1226,7 +1248,8 @@
           p.summary ? el('p', { class: 'rec-text', text: p.summary }) : null,
           el('p', { class: 'rec-meta' }, p.who_decides ? 'Who decides: ' + (WHO_WORDS[p.who_decides] || words(p.who_decides)) + '. ' : '',
             u ? el('a', { href: u, rel: 'noopener', text: p.statute_citation || 'statute' }) : (p.statute_citation || ''))));
-      })) : el('p', { class: 'muted', text: 'Not yet researched: no state siting law for ' + name + ' has been verified against the statute.' }));
+      })) : el('p', { class: 'muted', text: 'Not yet researched: no state siting law for ' + name + ' has been verified against the statute.' }),
+      abbrNote(policies.map(function (p) { return p.summary; })));
   }
 
   function stateFips(st) {
