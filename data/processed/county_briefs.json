@@ -13,74 +13,6 @@
  "briefs": [
   {
    "as_of": "2026-11-24",
-   "facts_digest": "2f7b1f28d5e6cb91200d8f522931073e68a456d52de235a7ff5723d1b53812aa",
-   "fips": "17173",
-   "format": "county_brief",
-   "format_version": 1,
-   "headline": [
-    {
-     "facts": [
-      "queue:q_93d5a7953c"
-     ],
-     "text": "Shelby County's solar, wind and energy storage standards are in force: the County Board amended them by Resolution 2026-15 on May 14, 2026 (13 ayes, 3 nays). Commercial solar, wind and storage need a special use permit from the County Board on the Zoning Board of Appeals' recommendation."
-    },
-    {
-     "facts": [
-      "IL-siting_authority-1",
-      "IL-local_preemption-1"
-     ],
-     "text": "Under Illinois law, counties grant siting approval within state limits and must approve compliant applications. Since June 1, 2026 the Illinois Commerce Commission may issue a siting certificate for a facility of 50 MW or more in unincorporated areas when a county denies or fails to act in violation of the state siting law."
-    },
-    {
-     "facts": [
-      "con_3b25daf340"
-     ],
-     "text": "Grain Belt Express (Unverified lead), a high-voltage direct current power line of which Clean Line Energy proposed in 2015 to build 207 miles between the Mississippi River and the Indiana border, is pending."
-    },
-    {
-     "facts": [
-      "queue:q_961a84dda5"
-     ],
-     "text": "A self-executing moratorium on solar and wind, which the County Board added to the zoning ordinance by Resolution 2025-19 on April 10, 2025 (21 yes, 0 no), is pending and not in force. The record shows it not in effect as of October 29, 2026."
-    }
-   ],
-   "made_by": {
-    "commit": "0f1b13a",
-    "config_version": "2026-11-24",
-    "drafted_on": "2026-11-24",
-    "drafter": "agent:brief-drafter-3 (Claude Code, 2026-11-24)",
-    "reviewed_on": "2026-11-24",
-    "reviewer": "agent:blind-reviewer-8 (Claude Code, 2026-11-24)"
-   },
-   "product": "renewables",
-   "sections": {
-    "renewable_projects": {
-     "facts": [
-      "con_3b25daf340"
-     ],
-     "text": "One contested project is on record: Grain Belt Express (Unverified lead), a high-voltage direct current power line with 207 miles proposed in 2015 between the Mississippi River and the Indiana border, is pending."
-    },
-    "renewables": {
-     "facts": [
-      "queue:q_93d5a7953c",
-      "nrel:wind:17173",
-      "queue:q_961a84dda5"
-     ],
-     "text": "Three county rules are on record: the zoning ordinance's solar, wind and storage standards, amended May 14, 2026 and in force; NREL's compilation of the wind ordinance (a setback of 2.1 times tip height), whose record does not say whether it is in force; and an April 10, 2025 moratorium, which is pending and not in force."
-    },
-    "state_rules": {
-     "facts": [
-      "IL-siting_authority-1",
-      "IL-local_preemption-1",
-      "IL-state_setback_standard-1",
-      "IL-local_preemption-3"
-     ],
-     "text": "Illinois counties approve wind, solar and storage projects within state limits, with setbacks of at most 2.1 times blade-tip height from nonparticipating homes for wind and 150 feet for solar. Since June 1, 2026 the Illinois Commerce Commission may certify a facility of 50 MW or more in unincorporated areas when a county violates the state siting law."
-    }
-   }
-  },
-  {
-   "as_of": "2026-11-24",
    "facts_digest": "d5f2c4d964fc7c0b1ebd4f53e965aec32a488a6980e3bfd96dc268f48d10a64a",
    "fips": "19113",
    "format": "county_brief",
@@ -396,5 +328,9 @@
    }
   }
  ],
- "held": {}
+ "held": {
+  "17173": [
+   "stale: the fact sheet changed after the brief was drafted"
+  ]
+ }
 }

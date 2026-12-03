@@ -1,4 +1,8 @@
 county_fips,state,county,trigger_instrument_id,trigger_jurisdiction,trigger_state,trigger_type,trigger_status,trigger_date,trigger_technologies,suggested_query
+49041,UT,Sevier,queue:q_583c67bf9e,Emery County,UT,height_limit,active,2026-11-17,solar,"""Sevier County"" Utah moratorium OR ordinance solar OR wind OR ""battery storage"""
+49039,UT,Sanpete,queue:q_583c67bf9e,Emery County,UT,height_limit,active,2026-11-17,solar,"""Sanpete County"" Utah moratorium OR ordinance solar OR wind OR ""battery storage"""
+49019,UT,Grand,queue:q_583c67bf9e,Emery County,UT,height_limit,active,2026-11-17,solar,"""Grand County"" Utah moratorium OR ordinance solar OR wind OR ""battery storage"""
+49007,UT,Carbon,queue:q_583c67bf9e,Emery County,UT,height_limit,active,2026-11-17,solar,"""Carbon County"" Utah moratorium OR ordinance solar OR wind OR ""battery storage"""
 19089,IA,Howard,queue:q_36bf377222,Mitchell County,IA,moratorium,active,2026-09-29,solar,"""Howard County"" Iowa moratorium OR ordinance solar OR wind OR ""battery storage"""
 21201,KY,Robertson,queue:q_ef439d5e2f-2,Nicholas County,KY,moratorium,active,2026-09-18,solar,"""Robertson County"" Kentucky moratorium OR ordinance solar OR wind OR ""battery storage"""
 21069,KY,Fleming,queue:q_ef439d5e2f-2,Nicholas County,KY,moratorium,active,2026-09-18,solar,"""Fleming County"" Kentucky moratorium OR ordinance solar OR wind OR ""battery storage"""
@@ -245,8 +249,6 @@ county_fips,state,county,trigger_instrument_id,trigger_jurisdiction,trigger_stat
 19079,IA,Hamilton,mn:ia-story-county-2025,Story County,IA,moratorium,active,2025-06-17,battery_storage,"""Hamilton County"" Iowa moratorium OR ordinance solar OR wind OR ""battery storage"""
 53045,WA,Mason,mn:wa-kitsap-county-2025,Kitsap County,WA,moratorium,extended,2025-06-11,battery_storage,"""Mason County"" Washington moratorium OR ordinance solar OR wind OR ""battery storage"""
 42123,PA,Warren,mn:ny-village-of-mayville-2025,Village of Mayville,NY,moratorium,extended,2025-06,battery_storage,"""Warren County"" Pennsylvania moratorium OR ordinance solar OR wind OR ""battery storage"""
-53061,WA,Snohomish,mn:wa-mount-vernon-2025,Mount Vernon,WA,moratorium,extended,2025-05-28,battery_storage,"""Snohomish County"" Washington moratorium OR ordinance solar OR wind OR ""battery storage"""
-53007,WA,Chelan,mn:wa-mount-vernon-2025,Mount Vernon,WA,moratorium,extended,2025-05-28,battery_storage,"""Chelan County"" Washington moratorium OR ordinance solar OR wind OR ""battery storage"""
 42123,PA,Warren,mn:ny-north-harmony-2025,North Harmony,NY,moratorium,extended,2025,battery_storage;solar,"""Warren County"" Pennsylvania moratorium OR ordinance solar OR wind OR ""battery storage"""
 34037,NJ,Sussex,mn:ny-chester-orange-county-2025,Chester (Orange County),NY,moratorium,extended,2025,battery_storage,"""Sussex County"" New Jersey moratorium OR ordinance solar OR wind OR ""battery storage"""
 34031,NJ,Passaic,mn:ny-chester-orange-county-2025,Chester (Orange County),NY,moratorium,extended,2025,battery_storage,"""Passaic County"" New Jersey moratorium OR ordinance solar OR wind OR ""battery storage"""
