@@ -1,0 +1,57 @@
+# Brevity: pairs that say the same thing twice. Curated from proselint's
+# Redundancy list (BSD-3-Clause, errata-ai/proselint); see README.md. Pairs that
+# carry meaning in planning and legal text ("proposed plan", "enter into",
+# "consult with", "estimated at about") were left out on purpose.
+extends: substitution
+message: "Redundant: use '%s' instead of '%s'."
+level: warning
+ignorecase: true
+swap:
+  absolutely essential: essential
+  absolutely necessary: necessary
+  added bonus: bonus
+  advance planning: planning
+  advance warning: warning
+  basic fundamentals: fundamentals
+  brief moment: moment
+  collaborate together: collaborate
+  combine together: combine
+  completely eliminate: eliminate
+  consensus of opinion: consensus
+  continue to remain: remain
+  cooperate together: cooperate
+  could possibly: could
+  each and every: each
+  end result: result
+  exact same: same
+  few in number: few
+  final conclusion: conclusion
+  final outcome: outcome
+  first time ever: first time
+  future plans: plans
+  general consensus: consensus
+  grow in size: grow
+  joint collaboration: collaboration
+  may possibly: may
+  merge together: merge
+  mutual cooperation: cooperation
+  new innovation: innovation
+  now currently: now
+  now pending: pending
+  number of different: number of
+  past history: history
+  plan ahead: plan
+  plan in advance: plan
+  point in time: point
+  postpone until later: postpone
+  reason is because: reason is that
+  refer back: refer
+  repeat again: repeat
+  revert back: revert
+  specific details: details
+  still persists: persists
+  still remains: remains
+  sufficient enough: enough
+  true facts: facts
+  ultimate goal: goal
+  unexpected surprise: surprise

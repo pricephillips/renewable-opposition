@@ -1,0 +1,9 @@
+# Brevity: a long sentence is a note, not a failure (a sentence that carries a
+# source, a date and a caveat can need the words). From the Microsoft Vale
+# style's SentenceLength rule (MIT, errata-ai/Microsoft), limit raised to 35.
+extends: occurrence
+message: "Long sentence (over 35 words); consider splitting it."
+scope: sentence
+level: suggestion
+max: 35
+token: \b(\w+)\b

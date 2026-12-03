@@ -91,7 +91,7 @@ A record whose text names data centers and no renewable technology
 `primary_source`, `confirmed`, `court_record`, `compiled_record`,
 `compiled_flagged`, `report_citation`. The headline metrics break every count
 down by it. `primary_source` and an outcome's `confirmed` both need a source
-someone actually read; see "How the evidence was seen" below.
+someone read; see "How the evidence was seen" below.
 
 **The evidence standard.** Anything on the books (an ordinance, resolution, moratorium, zoning amendment or state law) counts as verified only against the instrument itself, or the minutes or official record that adopted it. A news article or a compiled tracker locates it but does not verify it. Opposition activity (groups, petitions, hearings, campaigns, project fights) may rest on a news article. Every published row carries a derived `verification` field (`scripts/classify.py`) that applies it:
 

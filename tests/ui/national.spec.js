@@ -15,6 +15,9 @@ const rowsOf = t => t.rows.map(r => Object.fromEntries(t.columns.map((c, i) => [
 const STATES = rowsOf(db('state_summary.json'));
 const COUNTIES = rowsOf(db('county_summary.json'));
 const fmt = n => new Intl.NumberFormat('en-US').format(n);
+// The page writes ISO dates out for a reader ("2026-05-12" -> "May 12, 2026").
+const longDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US',
+  { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 async function open(page, hash, view) {
   await page.goto(FILE + hash);
@@ -174,8 +177,8 @@ test('history: the tiles show the latest build and the change line names the one
   const rows = rowsOf(db('history.json'));
   const last = rows[rows.length - 1], prev = rows[rows.length - 2];
   await open(page, '#/', 'national');
-  await expect(page.locator('#historyChange')).toContainText(`Since the build of ${prev.date}`, { timeout: 30000 });
-  await expect(page.locator('#historyChange')).toContainText(`as of ${last.date}`);
+  await expect(page.locator('#historyChange')).toContainText(`Since the build of ${longDate(prev.date)}`, { timeout: 30000 });
+  await expect(page.locator('#historyChange')).toContainText(`as of ${longDate(last.date)}`);
   await expect(page.locator('#history .tile').first().locator('.value')).toHaveText(fmt(last.restrictions));
   await expect(page.locator('#historyTable tbody tr')).toHaveCount(rows.length);
   // The tiles follow the published history, not headline_metrics.json: CI

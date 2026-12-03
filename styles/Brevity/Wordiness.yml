@@ -1,0 +1,88 @@
+# Brevity: wordy phrases with a shorter phrase that means the same thing.
+# Curated from the Microsoft Vale style's Wordiness rule (MIT, errata-ai/Microsoft)
+# and proselint's Redundancy list (BSD-3-Clause, errata-ai/proselint); see
+# README.md. Swaps that could change a number, a hedge or a claim ("an
+# estimated", "almost all", "a number of", "in most cases", "plays a key role")
+# were left out on purpose: brevity never drops a caveat, a source or a number.
+extends: substitution
+message: "Shorter: use '%s' instead of '%s'."
+level: warning
+ignorecase: true
+swap:
+  a myriad of: myriad
+  a sufficient number of: enough
+  all across: across
+  all of a sudden: suddenly
+  an adequate number of: enough
+  any and all: all
+  are in agreement: agree
+  as a matter of fact: in fact
+  "as a means (?:of|to)": to
+  as of yet: yet
+  as per: per
+  at a later date: later
+  at all times: always
+  at the present time: now
+  at this point in time: now
+  based on the fact that: because
+  because of the fact that: because
+  carry out an evaluation of: evaluate
+  concerning the matter of: about
+  conduct a review of: review
+  "conduct an investigation(?: of| into)?": investigate
+  despite the fact that: although
+  due to the fact that: because
+  during the course of: during
+  during the period of: during
+  during the time that: while
+  extend an invitation to: invite
+  first of all: first
+  for the duration of: during
+  for the purpose of: for
+  has the ability to: can
+  has the capacity to: can
+  have the ability to: can
+  hold a meeting: meet
+  in a timely manner: promptly
+  in an effort to: to
+  in lieu of: instead of
+  in order for: for
+  in order to: to
+  in spite of the fact that: although
+  in the event that: if
+  in the near future: soon
+  in the vicinity of: near
+  is able to: can
+  are able to: can
+  is unable to: cannot
+  are unable to: cannot
+  is in the process of: is
+  are in the process of: are
+  made reference to: referred to
+  make reference to: refer to
+  not in a position to: unable to
+  on a daily basis: daily
+  on a weekly basis: weekly
+  on a monthly basis: monthly
+  on a regular basis: regularly
+  on an annual basis: yearly
+  period of time: period
+  perform an assessment of: assess
+  pertaining to: about
+  previous to: before
+  prior to: before
+  subsequent to: after
+  take into account: consider
+  take into consideration: consider
+  the question as to whether: whether
+  until such time as: until
+  utilize: use
+  utilizes: uses
+  utilized: used
+  utilizing: using
+  make use of: use
+  whether or not: whether
+  with reference to: about
+  with regard to: about
+  with respect to: about
+  with the exception of: except
