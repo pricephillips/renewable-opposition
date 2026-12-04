@@ -50,9 +50,9 @@ Currency: in_force means the status is active or extended and no end date has pa
 | Plant status | Projects |
 |---|---:|
 | canceled_or_postponed | 18 |
-| operating | 72 |
+| operating | 76 |
 | planned | 29 |
-| under_construction | 13 |
+| under_construction | 9 |
 
 8 of them carry an outcome the plant's status contradicts (see `data/review/facility_matches.csv`). A plant's status says what became of it, not whether opposition had anything to do with it; no outcome is changed by a match.
 

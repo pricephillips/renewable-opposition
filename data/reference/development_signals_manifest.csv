@@ -1,7 +1,59 @@
 source,url,sha256,bytes,fetched_at,data_as_of,rows_read,rows_kept,result
-faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTE2024List.gzip,3505905daf4015f1584fdc01c04f233e9dc45e3550c6e5e0ae2853fa3ed3c88a,3301691,2026-11-26T05:13:38+00:00,11/21/2026 04:35 AM,7648,7624,read
-faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTE2025List.gzip,0840f63851e13b14b631322dda6f78a8a91650ccfed80cb005efefa24187672c,2970324,2026-11-26T05:13:38+00:00,11/21/2026 04:35 AM,7092,6957,read
-faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTE2026List.gzip,a969f13b9e6e1bd1c731adce7267099217a4e62598cd401245d65b27e56c1bb5,2155717,2026-11-26T05:13:38+00:00,11/21/2026 04:34 AM,5503,5216,read
-faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTW2024List.gzip,5d116d23d2aee5f990ddcd37b2a19c7cb322d4958f7fcdc878af876b2a7b805f,4378245,2026-11-26T05:13:38+00:00,11/21/2026 04:47 AM,11636,11523,read
-faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTW2025List.gzip,1874fcbeb73e06acd2f2c0d44e9c3975ad660b80abbae4ed0c64c1c653f3828d,5266612,2026-11-26T05:13:38+00:00,11/21/2026 04:46 AM,13705,13577,read
-faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTW2026List.gzip,053b96612afc29af658a34fff1f050b5a93de4b48be64db50b052790e1a71766,4487997,2026-11-26T05:13:38+00:00,11/21/2026 04:45 AM,11878,11866,read
+faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTE2024List.gzip,,,2026-12-04T06:42:34+00:00,,,,failed: 503 Server Error: Service Unavailable for url: https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fnam...
+faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTE2025List.gzip,,,2026-12-04T06:42:34+00:00,,,,failed: 503 Server Error: Service Unavailable for url: https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fnam...
+faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTE2026List.gzip,,,2026-12-04T06:42:34+00:00,,,,failed: 503 Server Error: Service Unavailable for url: https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fnam...
+faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTW2024List.gzip,,,2026-12-04T06:42:34+00:00,,,,failed: 503 Server Error: Service Unavailable for url: https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fnam...
+faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTW2025List.gzip,,,2026-12-04T06:42:34+00:00,,,,failed: 503 Server Error: Service Unavailable for url: https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fnam...
+faa_oeaaa,https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fname=Part77WTW2026List.gzip,,,2026-12-04T06:42:34+00:00,,,,failed: 503 Server Error: Service Unavailable for url: https://oeaaa.faa.gov/oeaaa/oe3a-external-api/downloadArchives.do?fnam...
+osm_overpass,https://overpass-api.de/api/interpreter (US-AK),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-AL),24cc61434e0bc9ae7bfdf31ba36d4d853371f6dacbca520da7b8d79c9053a421,339,2026-12-04T06:42:34+00:00,2026-12-04T06:42:16Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-AR),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-AZ),24cc61434e0bc9ae7bfdf31ba36d4d853371f6dacbca520da7b8d79c9053a421,339,2026-12-04T06:42:34+00:00,2026-12-04T06:42:16Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-CA),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-CO),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-CT),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-DC),93b221f112c05362eba0d412bfeba576f142a88da64a42ad1a3a2752c005cc27,339,2026-12-04T06:42:34+00:00,2026-12-04T06:43:18Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-DE),93b221f112c05362eba0d412bfeba576f142a88da64a42ad1a3a2752c005cc27,339,2026-12-04T06:42:34+00:00,2026-12-04T06:43:18Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-FL),16b6c9a71e07945544d6eecd5f82b231541cfe89d71ec29ef61d6077969e4f68,339,2026-12-04T06:42:34+00:00,2026-12-04T06:44:20Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-GA),62b6e9a09fbf02da2c69b17a0a8f1a796042790f38636d483d215323b5e6783c,339,2026-12-04T06:42:34+00:00,2026-12-04T06:45:20Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-HI),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-IA),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-ID),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-IL),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-IN),3dea2503517671870f4facf199604ac18e31735269e4a41190f1e33fcc6db61d,339,2026-12-04T06:42:34+00:00,2026-12-04T06:46:19Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-KS),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-KY),3dea2503517671870f4facf199604ac18e31735269e4a41190f1e33fcc6db61d,339,2026-12-04T06:42:34+00:00,2026-12-04T06:46:19Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-LA),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-MA),11d0dad3a6033f21d3d32b744fda64bf218370cdb36bbd04b7ad884d69a954bd,339,2026-12-04T06:42:34+00:00,2026-12-04T06:47:21Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-MD),,,2026-12-04T06:42:34+00:00,,,,failed: 504 Server Error: Gateway Timeout for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-ME),0f6e94d9a516ed063f22449e2a3a7705f3cf0b6017042863096c19ef66ae5d79,339,2026-12-04T06:42:34+00:00,2026-12-04T06:48:22Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-MI),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-MN),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-MO),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-MS),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-MT),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-NC),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-ND),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-NE),,,2026-12-04T06:42:34+00:00,,,,failed: 429 Client Error: Too Many Requests for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-NH),,,2026-12-04T06:42:34+00:00,,,,failed: 429 Client Error: Too Many Requests for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-NJ),,,2026-12-04T06:42:34+00:00,,,,failed: 429 Client Error: Too Many Requests for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-NM),,,2026-12-04T06:42:34+00:00,,,,failed: 429 Client Error: Too Many Requests for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-NV),,,2026-12-04T06:42:34+00:00,,,,failed: 429 Client Error: Too Many Requests for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-NY),,,2026-12-04T06:42:34+00:00,,,,failed: 429 Client Error: Too Many Requests for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-OH),,,2026-12-04T06:42:34+00:00,,,,"failed: HTTPSConnectionPool(host='overpass-api.de', port=443): Read timed out. (read timeout=210)"
+osm_overpass,https://overpass-api.de/api/interpreter (US-OK),c9dfa97dcf35d33206b606bb28ab08070b5362ecf25b9a15902dcde0ff1c8303,339,2026-12-04T06:42:34+00:00,2026-12-04T06:53:35Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-OR),692672eb1e118954129df6fa5ce86f98776843c37a101cfef35f48d44b6cd796,2172,2026-12-04T06:42:34+00:00,2026-12-04T06:53:35Z,4,4,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-PA),e5078df8a4f4afac97b656440ad14cbc40706abf7ee067f998f7d8550b094146,339,2026-12-04T06:42:34+00:00,2026-12-04T06:54:34Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-PR),e5078df8a4f4afac97b656440ad14cbc40706abf7ee067f998f7d8550b094146,339,2026-12-04T06:42:34+00:00,2026-12-04T06:54:34Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-RI),6611fcc723ab49eaecef328c724e6395461380462c78604be2cf2fc069199396,339,2026-12-04T06:42:34+00:00,2026-12-04T06:55:34Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-SC),6611fcc723ab49eaecef328c724e6395461380462c78604be2cf2fc069199396,339,2026-12-04T06:42:34+00:00,2026-12-04T06:55:34Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-SD),09f9d92dfeefe49c2882ce32863ebff30b745bb9f568dc5c0a2f08ad0c9d43ae,339,2026-12-04T06:42:34+00:00,2026-12-04T06:56:35Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-TN),09f9d92dfeefe49c2882ce32863ebff30b745bb9f568dc5c0a2f08ad0c9d43ae,339,2026-12-04T06:42:34+00:00,2026-12-04T06:56:35Z,0,0,read
+osm_overpass,https://overpass-api.de/api/interpreter (US-TX),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-UT),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-VA),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-VT),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-WA),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-WI),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-WV),,,2026-12-04T06:42:34+00:00,,,,failed: 502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter
+osm_overpass,https://overpass-api.de/api/interpreter (US-WY),,,2026-12-04T06:42:34+00:00,,,,failed: 429 Client Error: Too Many Requests for url: https://overpass-api.de/api/interpreter

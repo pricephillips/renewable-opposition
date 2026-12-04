@@ -1017,7 +1017,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "Solar, wind and storage plants from EIA-860M (operating, under construction, planned, or canceled or postponed), each with its county and place.",
-      "rows": 11779,
+      "rows": 11929,
       "schema": {
         "fields": [
           {
