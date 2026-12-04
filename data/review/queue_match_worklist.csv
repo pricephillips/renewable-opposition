@@ -1,33 +1,30 @@
 rank,key,state,county,project_name,technology,capacity_mw,outcome,match,conflict,queue_project_ids,queue_names,matched_on,why
-1,S26P-4048,ME,Franklin County,Kibby Expansion Wind Power Project,wind,45,advanced_confirmed,strong,"outcome advanced_confirmed, but every matched queue request was withdrawn",iso-ne:310,Kibby Wind Expansion,name and county,strong match that contradicts the outcome
-2,S26P-4184,NY,Otsego County,Monticello Hills Wind Project,wind,18.4,advanced_confirmed,strong,"outcome advanced_confirmed, but every matched queue request was withdrawn",nyiso:1265;nyiso:362,Monticello Hills Wind,name and county and capacity,strong match that contradicts the outcome
-3,S26P-4188,NY,Wyoming County,Orangeville Wind Farm,wind,75,advanced_confirmed,strong,"outcome advanced_confirmed, but every matched queue request was withdrawn",nyiso:188,Orangeville Wind,name and county,strong match that contradicts the outcome
-4,S26P-3905,CA,San Bernardino County,Soda Mountain Solar Project,solar,300,pending,strong,"outcome pending, but every matched queue request was withdrawn",caiso:359,SODA MOUNTAIN SOLAR PROJECT,name and county and capacity,strong match that contradicts the outcome
-5,S26P-4193,NY,Niagara County,Ridge View Solar Center,solar,350,pending,strong,"outcome pending, but every matched queue request was withdrawn",nyiso:859,Ridge View Solar Energy Center,name and county and capacity,strong match that contradicts the outcome
-6,S26P-4210,OH,Erie County; Huron County,Emerson Creek Wind Farm,wind,300,pending,strong,"outcome pending, but every matched queue request was withdrawn",pjm:x1-027a-at12,Emerson Creek Wind Farm,name and county,strong match that contradicts the outcome
-7,REC-0387,PA,Lawrence,Firefly Solar Project,solar,200,pending,strong,"outcome pending, but every matched queue request was withdrawn",pjm:af1-146;pjm:af2-322,Firefly Solar,name and county and capacity,strong match that contradicts the outcome
-8,S26P-3885,CA,San Bernardino County,Calico Solar Project,solar,663.5,blocked_confirmed,possible,,caiso:68,K ROAD CALICO SOLAR LLC (KRCS) (FKA CALICO SOLAR 1; SES SOLAR ONE),part of the name and county,possible match
-9,S26P-3888,CA,Riverside County,Genesis Solar Energy Project,solar,250,advanced_confirmed,possible,,caiso:193,GENESIS MCCOY,part of the name and county,possible match
-10,S26P-4377,CT,Hartford County,Gravel Pit Solar Project,solar,150,advanced_unverified,possible,,iso-ne:1030;iso-ne:892;iso-ne:940,Gravel Pit Solar; Gravel Pit Solar Increase; Gravel Pit Solar increase,name and part of the name and a different capacity,possible match
-11,REC-0044,DE,Kent County,Cedar Creek Solar,solar,100,advanced_confirmed,possible,,pjm:ac1-091;pjm:ac1-092;pjm:ac1-093;pjm:ac1-094;pjm:ac2-184;pjm:ac2-185,Cedar Creek Solar,name and county and a different capacity,possible match
-12,REC-0149,KY,Mercer County,Savion’s Mercer County Solar Farm,solar,,blocked_unverified,possible,,pjm:ad2-072,Mercer County Solar Project,part of the name and county,possible match
-13,REC-0181,MD,Charles County,Georgetown University’s Charles County Solar Project,solar,32.5,blocked_confirmed,possible,,pjm:af1-003;pjm:af1-005,Charles County Solar I; Charles County Solar II,part of the name and county,possible match
-14,S26P-4154,NV,Clark County,Searchlight Wind Project,wind,200,blocked_confirmed,possible,,caiso:126,SEARCHLIGHT 1,name and county and a different capacity,possible match
-15,S26P-4173,NY,Jefferson County,Galloo Island Wind Project,wind,108,blocked_unverified,possible,,nyiso:468,Galloo Island Wind,name and capacity,possible match
-16,S26P-4185,NY,St. Lawrence County,North Side Energy Center,solar,180,blocked_unverified,possible,,nyiso:1634,North Farm Solar LLC,part of the name and a different capacity,possible match
-17,S26P-4371,NY,Richmond County,Staten Island Battery Storage Project,battery_storage,5.5,advanced_confirmed,possible,,nyiso:915,Staten Island 1 Battery Storage,name and county and a different capacity,possible match
-18,REC-0383,PA,Lancaster County,Brookview Solar 1,solar,,blocked_confirmed,possible,,pjm:ac1-048;pjm:ac2-053;pjm:ae1-006,Brookview Solar I,name,possible match
-19,S26P-4316,VA,Culpeper County,North Ridge Solar,solar,26,blocked_unverified,possible,,pjm:ag2-395,CO-Ridge,part of the name and a different capacity,possible match
-20,S26P-4331,VT,Rutland County,Grandpa’s Knob Wind Project,wind,1.5,blocked_unverified,possible,,iso-ne:361,Grandpas Knob Wind,name and county and a different capacity,possible match
-21,REC-0474,WV,Grant County,Mount Storm Wind Project,wind,264,advanced_confirmed,possible,,pjm:ah1-254,Mount Storm Repower,name,possible match
-22,S26P-4391,CA,Sacramento County,Coyote Creek Agrivoltaics Farm,solar;battery_storage,300,pending,possible,,caiso:1007,COYOTE CREEK ENERGY STORAGE,part of the name and a different capacity,possible match
-23,S26P-3895,CA,Kern County,Jawbone Wind Energy,wind,339,needs_review,possible,,caiso:1421,JAWBONE WIND ENERGY PROJECT,name and county and a different capacity,possible match
-24,S26P-3904,CA,San Bernardino County,Silurian Valley Solar Development,solar,200,pending,possible,,caiso:944,VALLEY CENTER SOLAR,part of the name and a different capacity,possible match
-25,S26P-3985,IN,Pulaski County; Starke County,Mammoth Solar Project,solar,1300,needs_review,possible,,pjm:af1-215;pjm:af2-132;pjm:af2-133;pjm:af2-134;pjm:ag1-302,Mammoth Central Energy Center; Mammoth Central II Energy Center; Mammoth North Solar Project; Mammoth South Energy Center,part of the name and county and a different capacity,possible match
-26,S26P-4025,MA,Franklin County,Shutesbury Solar Project,solar,6.2,pending,possible,,iso-ne:860,Shutesbury substation - NG Western MA Area Cluster Study,part of the name and a different capacity,possible match
-27,S26P-4043,ME,Piscataquis County,Bingham Wind,wind,185,needs_review,possible,,iso-ne:333,Bingham Wind,name and capacity,possible match
-28,S26P-4151,NV,Clark County,Rough Hat Clark Solar Project,solar,,pending,possible,,caiso:1799,ROUGH HAT 2,part of the name and county,possible match
-29,S26P-4197,NY,Tompkins County,SUN8 PDC Dryden Solar Project,solar,,pending,possible,,nyiso:460,Dryden Solar,part of the name and county,possible match
-30,S26P-4211,OH,Logan County,Fountain Point Solar Farm,solar,,pending,possible,,pjm:ae1-092,Fountain Point Solar,name,possible match
-31,S26P-4285,TX,Hopkins County,Hopkins Energy LLC’s Solar Project,solar,,pending,possible,,ercot:20inr0210,Hopkins Solar,part of the name and county,possible match
-32,S26P-4320,VA,Charlotte County,Randolph Solar Project,solar,800,pending,possible,,pjm:af2-042,Randolph Solar,name,possible match
+1,S26P-3905,CA,San Bernardino County,Soda Mountain Solar Project,solar,300,advanced_confirmed,strong,"outcome advanced_confirmed, but every matched queue request was withdrawn",caiso:359,SODA MOUNTAIN SOLAR PROJECT,name and county and capacity,strong match that contradicts the outcome
+2,S26P-4210,OH,Erie County; Huron County,Emerson Creek Wind Farm,wind,300,advanced_confirmed,strong,"outcome advanced_confirmed, but every matched queue request was withdrawn",pjm:x1-027a-at12,Emerson Creek Wind Farm,name and county,strong match that contradicts the outcome
+3,S26P-4193,NY,Niagara County,Ridge View Solar Center,solar,350,pending,strong,"outcome pending, but every matched queue request was withdrawn",nyiso:859,Ridge View Solar Energy Center,name and county and capacity,strong match that contradicts the outcome
+4,REC-0387,PA,Lawrence,Firefly Solar Project,solar,200,pending,strong,"outcome pending, but every matched queue request was withdrawn",pjm:af1-146;pjm:af2-322,Firefly Solar,name and county and capacity,strong match that contradicts the outcome
+5,S26P-3885,CA,San Bernardino County,Calico Solar Project,solar,663.5,blocked_confirmed,possible,,caiso:68,K ROAD CALICO SOLAR LLC (KRCS) (FKA CALICO SOLAR 1; SES SOLAR ONE),part of the name and county,possible match
+6,S26P-3888,CA,Riverside County,Genesis Solar Energy Project,solar,250,advanced_confirmed,possible,,caiso:193,GENESIS MCCOY,part of the name and county,possible match
+7,S26P-4377,CT,Hartford County,Gravel Pit Solar Project,solar,150,advanced_unverified,possible,,iso-ne:1030;iso-ne:892;iso-ne:940,Gravel Pit Solar; Gravel Pit Solar Increase; Gravel Pit Solar increase,name and part of the name and a different capacity,possible match
+8,REC-0044,DE,Kent County,Cedar Creek Solar,solar,100,advanced_confirmed,possible,,pjm:ac1-091;pjm:ac1-092;pjm:ac1-093;pjm:ac1-094;pjm:ac2-184;pjm:ac2-185,Cedar Creek Solar,name and county and a different capacity,possible match
+9,REC-0149,KY,Mercer County,Savion’s Mercer County Solar Farm,solar,,blocked_unverified,possible,,pjm:ad2-072,Mercer County Solar Project,part of the name and county,possible match
+10,REC-0181,MD,Charles County,Georgetown University’s Charles County Solar Project,solar,32.5,blocked_confirmed,possible,,pjm:af1-003;pjm:af1-005,Charles County Solar I; Charles County Solar II,part of the name and county,possible match
+11,S26P-4154,NV,Clark County,Searchlight Wind Project,wind,200,blocked_confirmed,possible,,caiso:126,SEARCHLIGHT 1,name and county and a different capacity,possible match
+12,S26P-4173,NY,Jefferson County,Galloo Island Wind Project,wind,108,blocked_unverified,possible,,nyiso:468,Galloo Island Wind,name and capacity,possible match
+13,S26P-4185,NY,St. Lawrence County,North Side Energy Center,solar,180,blocked_unverified,possible,,nyiso:1634,North Farm Solar LLC,part of the name and a different capacity,possible match
+14,S26P-4371,NY,Richmond County,Staten Island Battery Storage Project,battery_storage,5.5,advanced_confirmed,possible,,nyiso:915,Staten Island 1 Battery Storage,name and county and a different capacity,possible match
+15,REC-0383,PA,Lancaster County,Brookview Solar 1,solar,,blocked_confirmed,possible,,pjm:ac1-048;pjm:ac2-053;pjm:ae1-006,Brookview Solar I,name,possible match
+16,S26P-4316,VA,Culpeper County,North Ridge Solar,solar,26,blocked_unverified,possible,,pjm:ag2-395,CO-Ridge,part of the name and a different capacity,possible match
+17,S26P-4331,VT,Rutland County,Grandpa’s Knob Wind Project,wind,1.5,blocked_unverified,possible,,iso-ne:361,Grandpas Knob Wind,name and county and a different capacity,possible match
+18,REC-0474,WV,Grant County,Mount Storm Wind Project,wind,264,advanced_confirmed,possible,,pjm:ah1-254,Mount Storm Repower,name,possible match
+19,S26P-4391,CA,Sacramento County,Coyote Creek Agrivoltaics Farm,solar;battery_storage,300,pending,possible,,caiso:1007,COYOTE CREEK ENERGY STORAGE,part of the name and a different capacity,possible match
+20,S26P-3895,CA,Kern County,Jawbone Wind Energy,wind,339,needs_review,possible,,caiso:1421,JAWBONE WIND ENERGY PROJECT,name and county and a different capacity,possible match
+21,S26P-3904,CA,San Bernardino County,Silurian Valley Solar Development,solar,200,pending,possible,,caiso:944,VALLEY CENTER SOLAR,part of the name and a different capacity,possible match
+22,S26P-3985,IN,Pulaski County; Starke County,Mammoth Solar Project,solar,1300,needs_review,possible,,pjm:af1-215;pjm:af2-132;pjm:af2-133;pjm:af2-134;pjm:ag1-302,Mammoth Central Energy Center; Mammoth Central II Energy Center; Mammoth North Solar Project; Mammoth South Energy Center,part of the name and county and a different capacity,possible match
+23,S26P-4025,MA,Franklin County,Shutesbury Solar Project,solar,6.2,pending,possible,,iso-ne:860,Shutesbury substation - NG Western MA Area Cluster Study,part of the name and a different capacity,possible match
+24,S26P-4043,ME,Piscataquis County,Bingham Wind,wind,185,needs_review,possible,,iso-ne:333,Bingham Wind,name and capacity,possible match
+25,S26P-4151,NV,Clark County,Rough Hat Clark Solar Project,solar,,pending,possible,,caiso:1799,ROUGH HAT 2,part of the name and county,possible match
+26,S26P-4197,NY,Tompkins County,SUN8 PDC Dryden Solar Project,solar,,pending,possible,,nyiso:460,Dryden Solar,part of the name and county,possible match
+27,S26P-4211,OH,Logan County,Fountain Point Solar Farm,solar,,pending,possible,,pjm:ae1-092,Fountain Point Solar,name,possible match
+28,S26P-4285,TX,Hopkins County,Hopkins Energy LLC’s Solar Project,solar,,pending,possible,,ercot:20inr0210,Hopkins Solar,part of the name and county,possible match
+29,S26P-4320,VA,Charlotte County,Randolph Solar Project,solar,800,pending,possible,,pjm:af2-042,Randolph Solar,name,possible match

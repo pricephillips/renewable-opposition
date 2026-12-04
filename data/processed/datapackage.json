@@ -43,7 +43,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "Local and state laws that constrain renewable deployment, one row per technology of one instrument.",
-      "rows": 3502,
+      "rows": 3483,
       "schema": {
         "fields": [
           {
@@ -370,6 +370,16 @@
             "name": "status_note",
             "type": "string",
             "description": "The agreed status reading's note: what the code or minutes say about the instrument today."
+          },
+          {
+            "name": "date_checked_on",
+            "type": "string",
+            "description": "The date two reviewers dated an instrument the source left undated, from the instrument or the minutes that adopted it (data/review/date_resolutions.csv); blank otherwise."
+          },
+          {
+            "name": "date_evidence_url",
+            "type": "string",
+            "description": "The document an agreed enactment date rests on; blank when the date came from the source."
           },
           {
             "name": "placement_url",
@@ -1228,7 +1238,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "State siting law rows held for review, with the reason.",
-      "rows": 3,
+      "rows": 4,
       "schema": {
         "fields": [
           {
@@ -1485,7 +1495,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "One row per cited source document, with its Internet Archive snapshot.",
-      "rows": 91,
+      "rows": 96,
       "schema": {
         "fields": [
           {

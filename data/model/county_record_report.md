@@ -8,10 +8,10 @@ Written by `scripts/county_record_score.py` from `config/county_record_score.jso
 
 | Tier | Counties | Meaning |
 |---|---:|---|
-| closed | 56 | Closed: a moratorium or ban in force, or rules that act as one, county-wide |
-| severe | 274 | Severe: rules likely to block most projects |
+| closed | 57 | Closed: a moratorium or ban in force, or rules that act as one, county-wide |
+| severe | 270 | Severe: rules likely to block most projects |
 | restrictive | 331 | Restrictive: material rules, or blocked projects |
-| regulated | 745 | Regulated but open: rules in force, projects approved under them |
+| regulated | 748 | Regulated but open: rules in force, projects approved under them |
 | open | 481 | Open: nothing restrictive on record |
 | no_record | 1257 | No record and no negative check: scored on the profile prior alone |
 
@@ -19,10 +19,10 @@ Written by `scripts/county_record_score.py` from `config/county_record_score.jso
 
 | County | Tier | Combined (U.S. percentile) | Record points | Instruments | Zoning | Blocked | Approval credit | Headwind score (decile) | Top instrument |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| Nicholas, KY | closed | 43.18 (99.2) | 43.18 | 43.18 | 0.0 | 0 | 0.0 | 0.033 (1) | queue:q_ef439d5e2f (setback, severity 3, in_force, Nicholas County) |
+| Nicholas, KY | closed | 43.19 (99.1) | 43.19 | 43.19 | 0.0 | 0 | 0.0 | 0.033 (1) | queue:q_ef439d5e2f (setback, severity 3, in_force, Nicholas County) |
 | Cherokee, KS | closed | 57.3 (100.0) | 57.3 | 48.3 | 9.0 | 0 | 0.0 | 0.2505 (7) | queue:q_011039b3ee (moratorium, severity 4, in_force, Cherokee County) |
-| Harris, TX | restrictive | 16.5 (83.6) | 16.5 | 15.0 | 0.0 | 5 | 7.5 | 0.2187 (7) | queue:q_bbb012a590-2 (setback, severity 3, in_force, Pasadena) |
-| Linn, IA | restrictive | 14.88 (82.2) | 14.88 | 15.75 | 0.0 | 0 | 7.88 | 0.6005 (10) | queue:q_82dfad9133 (setback, severity 2, in_force, Linn County) |
+| Harris, TX | restrictive | 16.5 (83.7) | 16.5 | 15.0 | 0.0 | 5 | 7.5 | 0.2187 (7) | queue:q_bbb012a590-2 (setback, severity 3, in_force, Pasadena) |
+| Linn, IA | restrictive | 14.88 (82.4) | 14.88 | 15.75 | 0.0 | 0 | 7.88 | 0.6005 (10) | queue:q_82dfad9133 (setback, severity 2, in_force, Linn County) |
 
 ## State preemption
 
@@ -30,9 +30,9 @@ Each rule in `state_preemption` caps the severity a local instrument counts at (
 
 | Rule | Mechanism | Ceiling | Binds | Technology: threshold, state reference size | Counties capped | Points removed |
 |---|---|---:|---|---|---:|---:|
-| IL-local_preemption-1 | statutory_ceiling | 2 | county | solar: any size, 100.0 MW; wind: any size, 192.5 MW | 22 | 562.65 |
+| IL-local_preemption-1 | statutory_ceiling | 2 | county | solar: any size, 100.0 MW; wind: any size, 192.5 MW | 21 | 546.21 |
 | IL-local_preemption-2 | statutory_ceiling | 2 | county | battery_storage: any size, 100 (fallback) MW | 2 | 48.87 |
-| IL-local_preemption-3 | discretionary_override | 2 | county | solar: 50 MW, 100.0 MW; wind: 50 MW, 192.5 MW; battery_storage: 50 MW, 100 (fallback) MW | 23 | 586.38 |
+| IL-local_preemption-3 | discretionary_override | 2 | county | solar: 50 MW, 100.0 MW; wind: 50 MW, 192.5 MW; battery_storage: 50 MW, 100 (fallback) MW | 22 | 569.94 |
 | MD-local_preemption-1 | statutory_ceiling | 2 | all_local | solar: 1 MW, 45.0 MW | 5 | 69.5 |
 | MD-local_preemption-2 | statutory_ceiling | 2 | all_local | battery_storage: any size, 100 (fallback) MW | 0 | 0 |
 | WI-local_preemption-1 | replaces_local | 1 | all_local | solar: 100 MW, 100.0 MW; wind: 100 MW, 100 (fallback) MW | 27 | 362.71 |
@@ -43,28 +43,28 @@ Each rule in `state_preemption` caps the severity a local instrument counts at (
 | FL-local_preemption-1 | replaces_local | 1 | all_local | solar: 75 MW, 74.5 MW | 0 | 0 |
 | FL-local_preemption-2 | statutory_ceiling | 2 | county | solar: any size, 74.5 MW | 0 | 0 |
 | MN-local_preemption-1 | replaces_local | 1 | all_local | solar: 50 MW, 50.0 MW; wind: 5 MW, 155.0 MW; battery_storage: 10 MW, 100 (fallback) MW | 57 | 1291.92 |
-| IA-local_preemption-1 | discretionary_override | 2 | all_local | solar: 25 MW, 100.0 MW; battery_storage: 25 MWh, 100 (fallback) MW | 27 | 385.18 |
-| MI-local_preemption-1 | replaces_local | 1 | all_local | solar: 50 MW, 100.0 MW; wind: 100 MW, 159.3 MW; battery_storage: 50 MW, 100 (fallback) MW | 65 | 1199.87 |
+| IA-local_preemption-1 | discretionary_override | 2 | all_local | solar: 25 MW, 100.0 MW; battery_storage: 25 MWh, 100 (fallback) MW | 27 | 385.27 |
+| MI-local_preemption-1 | replaces_local | 1 | all_local | solar: 50 MW, 100.0 MW; wind: 100 MW, 159.3 MW; battery_storage: 50 MW, 100 (fallback) MW | 65 | 1185.86 |
 | OH-local_preemption-1 | replaces_local | 1 | non_county | solar: 50 MW, 120.0 MW; wind: 5 MW, 100 (fallback) MW | 2 | 21.26 |
 | RI-local_preemption-1 | replaces_local | 1 | all_local | solar: 40 MW, 100 (fallback) MW; wind: 40 MW, 100 (fallback) MW | 4 | 51.82 |
 | CT-local_preemption-1 | replaces_local | 1 | all_local | solar: 1 MW, 100 (fallback) MW; wind: 1 MW, 100 (fallback) MW; battery_storage: any size, 100 (fallback) MW | 6 | 101.62 |
 | VT-local_preemption-1 | replaces_local | 1 | all_local | solar: any size, 100 (fallback) MW; wind: any size, 100 (fallback) MW; battery_storage: any size, 100 (fallback) MW | 12 | 291.0 |
 | CA-local_preemption-1 | replaces_local | 1 | all_local | solar: 50 MW, 153.5 MW; wind: 50 MW, 58.85 MW; battery_storage: 200 MWh, 115.8 MW | 30 | 606.48 |
-| WA-local_preemption-1 | discretionary_override | 2 | all_local | solar: any size, 100 (fallback) MW; wind: any size, 100 (fallback) MW; battery_storage: any size, 100 (fallback) MW | 9 | 170.35 |
-| NY-local_preemption-1 | discretionary_override | 2 | all_local | solar: 25 MW, 20.0 MW; wind: 25 MW, 118.6 MW | 47 | 252.46 |
+| WA-local_preemption-1 | discretionary_override | 2 | all_local | solar: any size, 100 (fallback) MW; wind: any size, 100 (fallback) MW; battery_storage: any size, 100 (fallback) MW | 8 | 170.38 |
+| NY-local_preemption-1 | discretionary_override | 2 | all_local | solar: 25 MW, 20.0 MW; wind: 25 MW, 118.6 MW | 46 | 245.4 |
 | NM-local_preemption-1 | discretionary_override | 2 | all_local | solar: 300 MW, 170.0 MW; wind: 300 MW, 315.6 MW | 2 | 19.8 |
 | SC-local_preemption-1 | discretionary_override | 2 | all_local | solar: 75 MW, 74.95 MW; wind: 75 MW, 100 (fallback) MW | 3 | 48.6 |
 | OR-local_preemption-1 | replaces_local | 1 | all_local | wind: 300 MW, 100 (fallback) MW | 0 | 0 |
 
-345 counties have record points removed and 69 without a record have their prior lowered by the cap; 272 change tier.
+344 counties have record points removed and 69 without a record have their prior lowered by the cap; 272 change tier.
 
 | Tier with no cap | closed | severe | restrictive | regulated | open | no_record |
 |---|---:|---:|---:|---:|---:|---:|
-| closed | 56 | 10 | 9 | 16 | 2 | 0 |
-| severe | 0 | 264 | 43 | 69 | 4 | 0 |
-| restrictive | 0 | 0 | 279 | 66 | 14 | 0 |
-| regulated | 0 | 0 | 0 | 594 | 39 | 0 |
-| open | 0 | 0 | 0 | 0 | 422 | 0 |
+| closed | 57 | 10 | 10 | 16 | 2 | 0 |
+| severe | 0 | 260 | 43 | 69 | 4 | 0 |
+| restrictive | 0 | 0 | 278 | 64 | 14 | 0 |
+| regulated | 0 | 0 | 0 | 599 | 40 | 0 |
+| open | 0 | 0 | 0 | 0 | 421 | 0 |
 | no_record | 0 | 0 | 0 | 0 | 0 | 1257 |
 
 Rows are the tier with no cap, columns the tier scored.
@@ -73,26 +73,26 @@ Rows are the tier with no cap, columns the tier scored.
 
 | County | Tier (no cap to scored) | Combined (no cap to scored) | Record points removed | Rules |
 |---|---|---|---:|---|
-| Monroe, MI | closed to regulated | 52.55 to 5.13 | 58.76 | MI-local_preemption-1 |
+| Monroe, MI | closed to regulated | 52.53 to 5.13 | 58.76 | MI-local_preemption-1 |
 | Pine, MN | closed to regulated | 48.92 to 4.4 | 44.52 | MN-local_preemption-1 |
-| Aitkin, MN | closed to regulated | 48.74 to 4.5 | 54.52 | MN-local_preemption-1 |
-| Yolo, CA | closed to regulated | 46.66 to 4.5 | 54.52 | CA-local_preemption-1 |
-| Freeborn, MN | closed to regulated | 45.58 to 4.5 | 50.3 | MN-local_preemption-1 |
+| Aitkin, MN | closed to regulated | 48.72 to 4.5 | 54.52 | MN-local_preemption-1 |
+| Yolo, CA | closed to regulated | 46.64 to 4.5 | 54.52 | CA-local_preemption-1 |
+| Freeborn, MN | closed to regulated | 45.56 to 4.5 | 50.3 | MN-local_preemption-1 |
 | Berrien, MI | closed to regulated | 46.38 to 6.7 | 39.68 | MI-local_preemption-1 |
-| Pope, MN | closed to regulated | 44.1 to 4.5 | 49.65 | MN-local_preemption-1 |
+| Pope, MN | closed to regulated | 44.06 to 4.5 | 49.65 | MN-local_preemption-1 |
 | Genesee, MI | closed to regulated | 47.42 to 7.92 | 39.5 | MI-local_preemption-1 |
-| Chisago, MN | closed to open | 41.99 to 2.85 | 47.72 | MN-local_preemption-1 |
-| Marathon, WI | closed to regulated | 48.57 to 9.94 | 51.5 | WI-local_preemption-1 |
-| Wabasha, MN | closed to regulated | 42.51 to 4.5 | 47.52 | MN-local_preemption-1 |
-| Kalamazoo, MI | closed to regulated | 41.83 to 4.18 | 44.01 | MI-local_preemption-1 |
-| Mower, MN | closed to open | 40.09 to 2.85 | 45.18 | MN-local_preemption-1 |
+| Chisago, MN | closed to open | 41.97 to 2.85 | 47.72 | MN-local_preemption-1 |
+| Marathon, WI | closed to regulated | 48.53 to 9.9 | 51.5 | WI-local_preemption-1 |
+| Wabasha, MN | closed to regulated | 42.47 to 4.5 | 47.52 | MN-local_preemption-1 |
+| Kalamazoo, MI | closed to regulated | 41.81 to 4.18 | 44.02 | MI-local_preemption-1 |
+| Mower, MN | closed to open | 40.07 to 2.85 | 45.18 | MN-local_preemption-1 |
 | Chautauqua, NY | closed to severe | 65.0 to 28.0 | 37.0 | NY-local_preemption-1 |
 | Orleans, VT | closed to restrictive | 59.4 to 22.43 | 36.97 | VT-local_preemption-1 |
-| Carlton, MN | closed to regulated | 41.24 to 4.5 | 44.52 | MN-local_preemption-1 |
-| Huron, MI | closed to restrictive | 53.63 to 17.06 | 42.56 | MI-local_preemption-1 |
-| Allegan, MI | closed to regulated | 42.6 to 6.6 | 41.81 | MI-local_preemption-1 |
-| Stevens, MN | closed to regulated | 40.39 to 4.5 | 44.7 | MN-local_preemption-1 |
-| St. Clair, MI | closed to regulated | 43.08 to 7.61 | 41.1 | MI-local_preemption-1 |
+| Carlton, MN | closed to regulated | 41.22 to 4.5 | 44.52 | MN-local_preemption-1 |
+| Huron, MI | closed to restrictive | 53.6 to 17.06 | 42.56 | MI-local_preemption-1 |
+| Allegan, MI | closed to regulated | 42.58 to 6.6 | 41.81 | MI-local_preemption-1 |
+| Stevens, MN | closed to regulated | 40.35 to 4.5 | 44.7 | MN-local_preemption-1 |
+| St. Clair, MI | closed to regulated | 43.06 to 7.61 | 41.1 | MI-local_preemption-1 |
 
 ### Partial exemptions
 
@@ -122,11 +122,11 @@ Deciles of U.S. counties ranked by combined score, ties broken by Headwind score
 | 2 | 314 | 0.99 to 2.2 | -1.279 to -0.842 |
 | 3 | 315 | 2.2 to 3.0 | -0.841 to -0.524 |
 | 4 | 314 | 3.0 to 4.0 | -0.523 to -0.253 |
-| 5 | 314 | 4.0 to 5.71 | -0.253 to 0.0 |
-| 6 | 315 | 5.71 to 7.54 | 0.0 to 0.253 |
-| 7 | 314 | 7.54 to 9.86 | 0.254 to 0.524 |
-| 8 | 315 | 9.86 to 14.27 | 0.525 to 0.842 |
-| 9 | 314 | 14.27 to 25.5 | 0.843 to 1.281 |
+| 5 | 314 | 4.0 to 5.64 | -0.253 to 0.0 |
+| 6 | 315 | 5.64 to 7.54 | 0.0 to 0.253 |
+| 7 | 314 | 7.54 to 9.81 | 0.254 to 0.524 |
+| 8 | 315 | 9.81 to 14.11 | 0.525 to 0.842 |
+| 9 | 314 | 14.11 to 25.5 | 0.843 to 1.281 |
 | 10 | 314 | 25.5 to 57.3 | 1.283 to 3.542 |
 
 ## Highest combined scores
@@ -139,21 +139,21 @@ Deciles of U.S. counties ranked by combined score, ties broken by Headwind score
 | Auglaize, OH | closed | 54.0 | sabin:REC-0341 (ban_or_moratorium, severity 4, in_force, Auglaize County) |
 | Logan, OH | closed | 54.0 | sabin:REC-0355 (ban, severity 4, in_force, Logan County) |
 | Lancaster, PA | closed | 53.0 | nrel:wind:4207121344 (moratorium, severity 4, in_force, East Lampeter Township) |
-| Brown, KS | closed | 51.67 | mn:ks-brown-county-2026 (moratorium, severity 4, in_force, Brown County) |
+| Brown, KS | closed | 51.71 | mn:ks-brown-county-2026 (moratorium, severity 4, in_force, Brown County) |
 | Lackawanna, PA | closed | 50.0 | nrel:wind:4206971872 (ban, severity 4, unknown, South Abington Township) |
-| Fulton, NY | closed | 48.13 | sabin:S26R-5738 (ban, severity 4, in_force, Fulton County) |
+| Fulton, NY | closed | 48.11 | sabin:S26R-5738 (ban, severity 4, in_force, Fulton County) |
 | Miami, IN | closed | 48.1 | sabin:REC-0100 (setback, severity 3, in_force, Miami County) |
 | Crawford, KS | closed | 47.14 | queue:q_c0783bb26d (moratorium, severity 4, in_force, Crawford County) |
+| Henry, IN | closed | 46.55 | nrel:solar:18065 (ban, severity 4, unknown, Henry County) |
 | Madison, IN | closed | 46.38 | sabin:S26R-6134 (setback, severity 3, in_force, Madison County) |
-| Greene, OH | closed | 45.53 | sabin:REC-0350 (ban, severity 4, in_force, Greene County) |
+| Greene, OH | closed | 45.51 | sabin:REC-0350 (ban, severity 4, in_force, Greene County) |
 | Labette, KS | closed | 45.38 | zoning:20099 (zoning_transition, severity 3, in_force, Labette) |
-| Hamilton, IN | closed | 45.22 | sabin:S26R-6142 (ban, severity 4, in_force, Hamilton County) |
 ## Build-out
 
-756 counties have at least one uncontested plant counted as an approval (1757 plants); for 374 of them it is the only evidence on record.
+755 counties have at least one uncontested plant counted as an approval (1757 plants); for 375 of them it is the only evidence on record.
 
 
 ## Record against Headwind score
 
-1365 counties have a record. Of those in the top three Headwind deciles, 312 are open or regulated on their record; of those in the bottom three, 21 are closed or severe. These are the counties where the two scores disagree most.
+1364 counties have a record. Of those in the top three Headwind deciles, 315 are open or regulated on their record; of those in the bottom three, 21 are closed or severe. These are the counties where the two scores disagree most.
 

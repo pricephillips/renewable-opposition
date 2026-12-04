@@ -1,26 +1,26 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "note": "Every number counts rows another module wrote; check it against the file named in the key.",
  "headline": {
-  "restriction_instruments": 3227,
-  "severe": 1249,
-  "verified": 212,
-  "lapsed_unconfirmed": 52,
-  "severe_where_state_limits_local": 863,
+  "restriction_instruments": 3213,
+  "severe": 1236,
+  "verified": 221,
+  "lapsed_unconfirmed": 44,
+  "severe_where_state_limits_local": 852,
   "projects": 579,
-  "projects_confirmed": 194,
+  "projects_confirmed": 197,
   "decided": {
    "guard_days": 90,
    "young_excluded": 3,
    "all": {
-    "projects": 352,
-    "blocked": 231,
-    "blocked_share": 0.656
+    "projects": 353,
+    "blocked": 230,
+    "blocked_share": 0.652
    },
    "confirmed_only": {
-    "projects": 193,
-    "blocked": 98,
-    "blocked_share": 0.508
+    "projects": 196,
+    "blocked": 99,
+    "blocked_share": 0.505
    },
    "by_technology": {
     "battery_storage": {
@@ -29,9 +29,9 @@
      "blocked_share": 0.542
     },
     "solar": {
-     "projects": 182,
+     "projects": 183,
      "blocked": 136,
-     "blocked_share": 0.747
+     "blocked_share": 0.743
     },
     "transmission": {
      "projects": 8,
@@ -40,8 +40,8 @@
     },
     "wind": {
      "projects": 153,
-     "blocked": 85,
-     "blocked_share": 0.556
+     "blocked": 84,
+     "blocked_share": 0.549
     }
    }
   },
@@ -49,7 +49,7 @@
   "county_coverage": {
    "counties": 3144,
    "with_any_record": 1414,
-   "with_restriction": 1227,
+   "with_restriction": 1223,
    "with_contested_project": 458,
    "with_siting_standard": 1158,
    "with_negative_check": 1,
@@ -58,44 +58,44 @@
   }
  },
  "quarantine": {
-  "rows": 171,
+  "rows": 197,
   "by_entity": {
-   "restrictions": 171
+   "restrictions": 197
   },
   "by_blocking_code": {
-   "PRIMARY_SOURCE_CONTRADICTS": 163,
+   "PRIMARY_SOURCE_CONTRADICTS": 189,
    "SCOPE_DATA_CENTER_ONLY": 8
   }
  },
  "worklists": {
   "outcomes": {
-   "rows": 366,
+   "rows": 362,
    "by_tier": {
-    "blocked_unverified": 133,
-    "pending": 186,
+    "blocked_unverified": 131,
     "advanced_unverified": 23,
-    "needs_review": 24
+    "needs_review": 24,
+    "pending": 184
    },
-   "overdue": 123,
-   "with_decision_language": 10,
+   "overdue": 121,
+   "with_decision_language": 9,
    "with_located_url": 0
   },
   "restrictions": {
-   "rows": 3103,
+   "rows": 3073,
    "by_tier": {
-    "compiled_flagged": 2211,
-    "compiled_record": 113,
-    "report_citation": 758,
-    "primary_source": 21
+    "compiled_flagged": 2193,
+    "compiled_record": 111,
+    "report_citation": 754,
+    "primary_source": 15
    },
-   "lapsed": 59,
+   "lapsed": 50,
    "by_county_impact": {
-    "none": 2456,
-    "sole_severe": 288,
-    "sole_record": 359
+    "none": 2437,
+    "sole_severe": 275,
+    "sole_record": 361
    },
    "with_located_url": 6,
-   "flagged": 480
+   "flagged": 466
   },
   "negative_checks": {
    "rows": 17,
@@ -104,7 +104,7 @@
    }
   },
   "adjacency": {
-   "rows": 253
+   "rows": 251
   },
   "fips_misses": {
    "rows": 62,
@@ -116,22 +116,57 @@
   }
  },
  "promotion_trail": {
-  "decisions": 129,
+  "decisions": 134,
   "by_action": {
-   "promoted": 99,
+   "promoted": 104,
    "held": 16,
    "awaiting_review": 9,
    "rejected": 4,
    "unpublished": 1
   },
   "by_file": {
-   "queue.csv": 81,
+   "queue.csv": 86,
    "cases_candidates.csv": 48
   },
   "first": "2026-10-13",
-  "last": "2026-12-03",
+  "last": "2026-12-04",
   "recent": [
    {
+    "date": "2026-12-04",
+    "file": "queue.csv",
+    "action": "promoted",
+    "what": "NY Ellery",
+    "reason": ""
+   },
+   {
+    "date": "2026-12-04",
+    "file": "queue.csv",
+    "action": "promoted",
+    "what": "NY Ellery",
+    "reason": ""
+   },
+   {
+    "date": "2026-12-04",
+    "file": "queue.csv",
+    "action": "promoted",
+    "what": "NY Ellery",
+    "reason": ""
+   },
+   {
+    "date": "2026-12-04",
+    "file": "queue.csv",
+    "action": "promoted",
+    "what": "NY Huntington",
+    "reason": ""
+   },
+   {
+    "date": "2026-12-04",
+    "file": "queue.csv",
+    "action": "promoted",
+    "what": "NY Elba",
+    "reason": ""
+   },
+   {
     "date": "2026-12-03",
     "file": "queue.csv",
     "action": "promoted",
@@ -150,48 +185,13 @@
     "file": "queue.csv",
     "action": "promoted",
     "what": "UT Emery County",
-    "reason": ""
-   },
-   {
-    "date": "2026-12-03",
-    "file": "queue.csv",
-    "action": "promoted",
-    "what": "UT Emery County",
-    "reason": ""
-   },
-   {
-    "date": "2026-11-05",
-    "file": "queue.csv",
-    "action": "promoted",
-    "what": "MN Wilkin County",
-    "reason": ""
-   },
-   {
-    "date": "2026-10-30",
-    "file": "queue.csv",
-    "action": "promoted",
-    "what": "IL Assumption",
-    "reason": ""
-   },
-   {
-    "date": "2026-10-30",
-    "file": "queue.csv",
-    "action": "promoted",
-    "what": "IL Assumption",
-    "reason": ""
-   },
-   {
-    "date": "2026-10-30",
-    "file": "queue.csv",
-    "action": "promoted",
-    "what": "IL Christian County",
     "reason": ""
    }
   ]
  },
  "review": {
   "queue_by_status": {
-   "promoted": 58,
+   "promoted": 63,
    "rejected": 4,
    "confirmed": 6,
    "pending": 2,
@@ -199,7 +199,7 @@
    "lead": 232
   },
   "queue_by_entity": {
-   "restriction": 237,
+   "restriction": 242,
    "contested_project": 58,
    "case": 11
   },
@@ -208,19 +208,19 @@
   "case_candidates_promoted": 40
  },
  "history": {
-  "snapshot_rows": 228,
+  "snapshot_rows": 232,
   "snapshot_files": 5,
-  "headline_history_rows": 29,
+  "headline_history_rows": 30,
   "headline_first_change": "2026-09-29",
-  "headline_last_change": "2026-12-03",
+  "headline_last_change": "2026-12-04",
   "latest": {
-   "restrictions": "3227",
-   "severe_restrictions": "1249",
-   "verified_restrictions": "212",
-   "multi_sector_restrictions": "80",
+   "restrictions": "3213",
+   "severe_restrictions": "1236",
+   "verified_restrictions": "221",
+   "multi_sector_restrictions": "79",
    "contested_projects": "579",
-   "confirmed_outcomes": "194",
-   "verified_projects": "214",
+   "confirmed_outcomes": "197",
+   "verified_projects": "218",
    "cases": "39",
    "siting_standard_rows": "23778",
    "state_policies": "123",
@@ -229,31 +229,31 @@
   }
  },
  "source_archive": {
-  "sources": 91,
+  "sources": 96,
   "archived": 50,
-  "archived_share": 0.549
+  "archived_share": 0.521
  },
  "evidence_checks": {
   "restriction_sources": {
    "Moratorium Nation": {
-    "access_archived": 5,
-    "access_opened": 61,
-    "checked": 66,
-    "confirmed": 51,
-    "contradicts": 15
+    "access_archived": 4,
+    "access_opened": 72,
+    "checked": 76,
+    "confirmed": 48,
+    "contradicts": 28
    },
    "NREL": {
     "access_archived": 2,
-    "access_opened": 200,
-    "checked": 202,
-    "confirmed": 105,
-    "contradicts": 97
+    "access_opened": 210,
+    "checked": 212,
+    "confirmed": 110,
+    "contradicts": 102
    },
    "Sabin": {
-    "access_opened": 56,
-    "checked": 56,
-    "confirmed": 21,
-    "contradicts": 35
+    "access_opened": 60,
+    "checked": 60,
+    "confirmed": 23,
+    "contradicts": 37
    },
    "review queue": {
     "access_opened": 1,
@@ -262,16 +262,16 @@
    }
   },
   "outcome_resolutions": {
-   "rows": 202,
+   "rows": 206,
    "by_outcome": {
-    "blocked_confirmed": 94,
-    "advanced_confirmed": 93,
-    "pending": 13,
+    "blocked_confirmed": 95,
+    "advanced_confirmed": 95,
+    "pending": 14,
     "restricted_conditional": 2
    },
    "by_access": {
     "archived": 7,
-    "opened": 195
+    "opened": 199
    }
   }
  },
