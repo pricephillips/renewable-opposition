@@ -26,10 +26,13 @@ def _no_real_worklist(monkeypatch, tmp_path):
 
 @pytest.fixture(autouse=True)
 def _no_real_group_files(monkeypatch, tmp_path):
-    """A build run by a test writes the group registry and review to a temp dir."""
+    """A build run by a test writes the group registry, review and opposition group files to a temp dir."""
     import group_registry
     monkeypatch.setattr(group_registry, "REGISTRY_PATH", tmp_path / "group_registry.csv")
     monkeypatch.setattr(group_registry, "REVIEW_PATH", tmp_path / "group_review.csv")
+    import opposition_groups
+    for name in ("OUT_ACTIVITY", "OUT_GROUPS", "OUT_COUNTY", "OUT_STATE", "OUT_SUMMARY"):
+        monkeypatch.setattr(opposition_groups, name, tmp_path / getattr(opposition_groups, name).name)
 
 
 @pytest.fixture(autouse=True)
@@ -161,6 +164,9 @@ def seed_build(tmp_path_factory):
         mp.setattr(bso, "NEGATIVE_WORKLIST", out / "negative_check_worklist.csv")
         mp.setattr(group_registry, "REGISTRY_PATH", out / "group_registry.csv")
         mp.setattr(group_registry, "REVIEW_PATH", out / "group_review.csv")
+        import opposition_groups
+        for name in ("OUT_ACTIVITY", "OUT_GROUPS", "OUT_COUNTY", "OUT_STATE", "OUT_SUMMARY"):
+            mp.setattr(opposition_groups, name, out / getattr(opposition_groups, name).name)
         mp.setattr(facility_matches, "WORKLIST_PATH", out / "facility_matches.csv")
         mp.setattr(promote_reviewed, "TRAIL_PATH", out / "promotion_trail.csv")
         mp.setattr(site_profile, "PROFILE_REQUESTS", out / "profile_requests.csv")

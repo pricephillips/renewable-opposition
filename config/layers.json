@@ -274,6 +274,11 @@
 
     "data/processed/group_registry.csv": {"layer": "derived", "writers": ["scripts/group_registry.py"]},
     "data/review/group_review.csv": {"layer": "derived", "writers": ["scripts/group_registry.py"]},
+    "data/processed/opposition_group_activity.csv": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
+    "data/processed/opposition_groups.csv": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
+    "data/processed/opposition_groups_county.csv": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
+    "data/processed/opposition_groups_state.csv": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
+    "data/processed/opposition_groups_summary.json": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
     "data/processed/diff_summary.md": {"layer": "derived", "writers": ["scripts/processed_diff.py"]},
     "data/processed/coverage_delta.md": {"layer": "derived", "writers": ["scripts/coverage_delta.py"]},
     "data/review/outcome_worklist.csv": {"layer": "derived", "writers": ["scripts/verification_worklist.py"]},

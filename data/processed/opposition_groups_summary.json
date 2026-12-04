@@ -1,0 +1,26 @@
+{
+  "activity_rows": 1347,
+  "data_center_groups": 756,
+  "groups": 786,
+  "not_built": "tier 2 (same company): renewables records carry no developer name",
+  "renewables_groups": 35,
+  "state_rows": 90,
+  "states": 23,
+  "tiers": {
+    "1": {
+      "counties": 27,
+      "label": "Same county",
+      "rows": 32
+    },
+    "3": {
+      "counties": 156,
+      "label": "Next door",
+      "rows": 213
+    },
+    "4": {
+      "counties": 1424,
+      "label": "Other development",
+      "rows": 5983
+    }
+  }
+}
