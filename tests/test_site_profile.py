@@ -165,4 +165,7 @@ def test_harney_or_lists_published_cases_once_and_does_not_hold_them_back(data):
 def test_chautauqua_ny_flags_a_multi_technology_instrument_once(data):
     p = run(data, "NY", "Chautauqua")
     assert len(p["flags"]) == len(set(p["flags"]))
-    assert any(f.startswith("Ellery moratorium") for f in p["flags"])
+    # North Harmony's moratorium is published as two rows (solar, battery storage). The test
+    # used Ellery until 2026-12-03, when a read of its source contradicted the record and the
+    # QC gate quarantined it.
+    assert sum(f.startswith("North Harmony moratorium") for f in p["flags"]) == 1
