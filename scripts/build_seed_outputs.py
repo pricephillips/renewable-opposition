@@ -65,6 +65,7 @@ import datapackage  # noqa: E402
 import facility_matches  # noqa: E402
 import geo  # noqa: E402
 import group_registry  # noqa: E402
+import opposition_groups  # noqa: E402
 import headline_metrics  # noqa: E402
 import negative_checks  # noqa: E402
 import plants  # noqa: E402
@@ -405,6 +406,9 @@ def main() -> int:
     blanked = group_registry.hold_unsourced(datasets.get("contested_projects", []))
     print(f"Groups: {len(registry)} in the registry, {len(held_groups)} occurrence(s) held for review "
           f"({blanked} published row(s) had groups with no source)")
+    og = opposition_groups.run(datasets.get("contested_projects", []))
+    print(f"Opposition groups by county: {og['renewables_groups']} renewables and {og['data_center_groups']} "
+          f"data center group(s), {og['activity_rows']} dated activity row(s)")
 
     archive = archived_urls()
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)

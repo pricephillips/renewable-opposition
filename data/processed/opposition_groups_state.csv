@@ -1,0 +1,91 @@
+state,group_id,group_name,n_counties_in_state,statewide_records,known_from,known_from_source
+AK,grp_c4641e20,The Alaska Center,1,1,2025-08-21,"https://wrangellsentinel.com/stories/borough-wants-to-pursue-possible-data-center-tenant-at-6-mile-mill-site,24587"
+CO,grp_5d1e61ce,NRDC,0,1,2026-02-12,https://www.cpr.org/2026/02/12/data-centers-renewable-energy-bill/
+CO,grp_68959d16,Earthjustice,2,1,2026-02-01,https://leg.colorado.gov/bills/HB26-1030
+CO,grp_8183c035,Western Colorado Alliance,0,1,2026-02-12,https://www.cpr.org/2026/02/12/data-centers-renewable-energy-bill/
+CO,grp_88b6b012,Western Resource Advocates,1,1,2026-02-01,https://leg.colorado.gov/bills/HB26-1030
+CO,grp_af741796,Conservation Colorado,1,1,2026-01-27,https://www.reporterherald.com/2026/01/26/larimer-county-eyes-30-day-moratorium-on-data-center-permits/
+CO,grp_f105c2d2,GreenLatinos,0,1,2026-02-12,https://www.cpr.org/2026/02/12/data-centers-renewable-energy-bill/
+GA,grp_6946181e,Sierra Club,1,1,2026-01-16,https://capitol-beat.org/2026/01/resistance-to-data-centers-fuels-flood-of-georgia-bills-targeting-the-industry/
+GA,grp_76b9f42c,Southern Environmental Law Center (SELC),1,1,2026-01-16,https://capitol-beat.org/2026/01/resistance-to-data-centers-fuels-flood-of-georgia-bills-targeting-the-industry/
+GA,grp_76bb9250,Southface Institute,0,1,2026-01-16,https://capitol-beat.org/2026/01/resistance-to-data-centers-fuels-flood-of-georgia-bills-targeting-the-industry/
+GA,grp_a4880da1,Southern Alliance for Clean Energy (SACE),0,1,2026-01-16,https://capitol-beat.org/2026/01/resistance-to-data-centers-fuels-flood-of-georgia-bills-targeting-the-industry/
+GA,grp_b5cc2023,Georgia Interfaith Power & Light,1,1,2026-01-16,https://capitol-beat.org/2026/01/resistance-to-data-centers-fuels-flood-of-georgia-bills-targeting-the-industry/
+GA,grp_c55da7a0,Science for Georgia,3,2,2024-09-01,https://www.gpb.org/news/2024/09/04/atlanta-city-council-bans-data-centers-along-beltline
+GA,grp_d4a64ad4,Sierra Club Georgia Chapter,12,1,2024-09-01,https://www.gpb.org/news/2024/09/04/atlanta-city-council-bans-data-centers-along-beltline
+GA,grp_f8596e0f,Georgians Against Data Centers,0,1,2026-01-16,https://capitol-beat.org/2026/01/resistance-to-data-centers-fuels-flood-of-georgia-bills-targeting-the-industry/
+IA,grp_1fda16cd,Iowa State Association of Counties,0,1,2026-02-19,https://www.axios.com/local/des-moines/2026/02/19/iowa-lawmakers-push-data-center-transparency
+IA,grp_94a5bc7c,Iowa State Association of Counties (supportive),0,1,2026-02-19,https://www.axios.com/local/des-moines/2026/02/19/iowa-lawmakers-push-data-center-transparency
+IN,grp_72a8e116,Hoosier Environmental Council,0,1,2026-01-27,https://indianapublicradio.org/news/2026/03/at-a-pivotal-moment-for-data-centers-indiana-lawmakers-take-little-action/
+IN,grp_7a636067,Hoosier Action,1,2,2026-01-27,https://indianapublicradio.org/news/2026/03/at-a-pivotal-moment-for-data-centers-indiana-lawmakers-take-little-action/
+IN,grp_7cafbf80,Citizens Action Coalition Indiana,0,1,2026-02-24,https://www.wboi.org/2026-03-02/at-a-pivotal-moment-for-data-centers-indiana-lawmakers-take-little-action
+IN,grp_c7a22e22,Just Transition Northwest Indiana,0,1,2026-02-24,https://www.wboi.org/2026-03-02/at-a-pivotal-moment-for-data-centers-indiana-lawmakers-take-little-action
+IN,grp_db6c834b,Citizens Action Coalition,12,2,2024-06-01,https://www.datacenterdynamics.com/en/news/application-for-13bn-data-center-in-chesterton-indiana-withdrawn/
+ME,grp_0435b9fb,Slingshot (environmental health and justice organization),0,1,2026-04-24,https://www.maine.gov/governor/mills/news/governor-mills-announces-decision-ld-307-2026-04-24
+ME,grp_a431e23c,Natural Resources Council of Maine (NRCM),0,1,2026-04-24,https://www.maine.gov/governor/mills/news/governor-mills-announces-decision-ld-307-2026-04-24
+MI,grp_9d74d0df,Michiganders Against Data Centers,12,1,2025-10-14,https://www.wkar.org/wkar-news/2026-02-27/michigan-data-center-tracker-moratoria-legislation-and-grid-impact
+MI,grp_ac38ce95,Detroit DSA,0,1,2026-04-11,https://planetdetroit.org/2026/04/michigan-anti-data-center-rallies/
+MN,grp_1820b942,CURE,0,1,2026-02-20,https://fmr.org/updates/general-water-legislative-land-use-planning/fmr-endorses-pause-data-centers
+MN,grp_1f4bb1c7,Alliance for Sustainability,0,1,2026-02-20,https://fmr.org/updates/general-water-legislative-land-use-planning/fmr-endorses-pause-data-centers
+MN,grp_2430f076,CURE (Clean Up the River Environment),0,1,2026-02-20,https://fmr.org/updates/general-water-legislative-land-use-planning/fmr-endorses-pause-data-centers
+MN,grp_27f13459,Friends of the Mississippi River,0,1,2026-02-20,https://fmr.org/updates/general-water-legislative-land-use-planning/fmr-endorses-pause-data-centers
+MN,grp_3b7c8172,Workers Strike Back,0,1,2026-02-20,https://fmr.org/updates/general-water-legislative-land-use-planning/fmr-endorses-pause-data-centers
+MN,grp_56312b93,Sierra Club Northstar Chapter,0,1,2026-02-20,https://fmr.org/updates/general-water-legislative-land-use-planning/fmr-endorses-pause-data-centers
+MN,grp_9c1274fc,Minnesota Center for Environmental Advocacy (MCEA),1,1,2025-10-20,https://www.mprnews.org/story/2026/04/08/opponents-of-data-centers-join-with-critics-of-power-line-proposal-in-northern-minnesota
+MN,grp_fd52b82f,Minnesota Center for Environmental Advocacy,6,1,2025-08-01,https://www.mankatofreepress.com/news/local_news/data-center-plans-stalled-in-north-mankato-after-developer-backs-out/article_d0617045-9eed-4633-a055-aed5b0405879.html
+MN,grp_ffa556cc,Coalition for Responsible Data Center Planning,0,1,2026-02-20,https://fmr.org/updates/general-water-legislative-land-use-planning/fmr-endorses-pause-data-centers
+MO,grp_bedc7dcb,Stop the AI Data Center in Independence,1,1,2026-01-16,https://www.kcur.org/housing-development-section/2026-01-16/kansas-city-zoning-data-centers
+MT,grp_03f5194e,Montana Environmental Information Center,1,2,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+MT,grp_1769f5c5,Golden Triangle Resource Council,2,2,2025-07-31,https://www.ktvq.com/news/local-news/proposed-ai-data-center-sparks-debate-in-rural-montana
+MT,grp_275b6577,Climate Smart Missoula,2,2,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+MT,grp_52f0570b,Big Sky 55+,2,2,2025-07-31,https://www.ktvq.com/news/local-news/proposed-ai-data-center-sparks-debate-in-rural-montana
+MT,grp_68959d16,Earthjustice,2,1,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+MT,grp_6a69abd7,NW Energy Coalition,2,2,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+MT,grp_93acfeb1,Montana Public Interest Research Group,1,2,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+MT,grp_cceac24a,Honor the Earth,1,2,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+MT,grp_d84fb82f,Helena Interfaith Climate Advocates,1,2,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+MT,grp_eea0771b,Butte Watchdogs for Social and Environmental Justice,2,2,2025-11-18,https://dailymontanan.com/2026/02/23/eleven-data-center-developers-in-talks-with-northwestern-group-says/
+NC,grp_501f18eb,NC Environmental Justice Network,2,2,2026-02-01,https://www.ncleg.gov/Legislation/Bills/Summaries/2025/H1002
+NC,grp_511461ac,Clean Water for North Carolina,2,1,2026-01-12,https://ncnewsline.com/2026/03/13/community-groups-sue-over-planned-data-center-in-stokes-county/
+NC,grp_82ccb3d4,Southern Environmental Law Center,3,1,2026-01-12,https://ncnewsline.com/2026/03/13/community-groups-sue-over-planned-data-center-in-stokes-county/
+NE,grp_314050b7,Bold Alliance (Bold Nebraska),0,1,2026-01-16,https://boldnebraska.org/support-lb-1111-to-regulate-data-centers-in-nebraska/
+NE,grp_9421e647,BOLD Alliance,0,1,2026-01-16,https://boldnebraska.org/support-lb-1111-to-regulate-data-centers-in-nebraska/
+NY,grp_c9a105ec,Food & Water Watch,2,1,2026-02-06,https://techcrunch.com/2026/02/07/new-york-lawmakers-propose-a-three-year-pause-on-new-data-centers/
+OH,grp_1c5068e4,Adams County for Responsible Development,1,1,2026-03-01,https://local12.com/news/local/brown-county-group-seeks-constitutional-ban-certain-data-centers-petition-petitions-amendment-amend-constitution-ohio-hamilton-county-cincinnati-construction-prohibit-banned-banning-signatrues-mount-orab-mega-site
+OH,grp_1d5f96e1,Ohio Consumers' Counsel,1,1,2026-02-05,https://ohiosenate.gov/members/kent-smith/news/smith-senate-democrats-in-calling-for-bipartisan-data-center-accountability-legislation
+OH,grp_34c83b22,Ohio Residents for Responsible Development,0,1,2026-04-03,https://ohiocapitaljournal.com/2026/04/03/data-center-ban-on-the-ohio-ballot-petitioners-get-approval-to-start-gathering-signatures/
+OR,grp_20ce09b9,Oregon Citizens Utility Board,0,1,2025-06-05,https://www.opb.org/article/2025/12/15/utility-watchdogs-accuse-pge-of-skirting-new-law-meant-to-make-data-centers-pay-for-rising-demand/
+OR,grp_4f2e0b34,"1,000 Friends of Oregon",2,0,2018-05-31,https://katu.com/news/local/land-use-group-tries-to-stop-oregon-solar-farm
+OR,grp_a69788f5,Oregon Citizens' Utility Board (CUB),1,1,2025-06-05,https://www.opb.org/article/2025/12/15/utility-watchdogs-accuse-pge-of-skirting-new-law-meant-to-make-data-centers-pay-for-rising-demand/
+OR,grp_eeaa7cd4,Climate Solutions,1,1,2025-06-05,https://www.opb.org/article/2025/12/15/utility-watchdogs-accuse-pge-of-skirting-new-law-meant-to-make-data-centers-pay-for-rising-demand/
+PA,grp_0eacf203,Pennsylvania Data Center Resistance,0,1,2026-02-17,https://www.wvia.org/news/local/2026-02-17/lackawanna-county-commissioner-gaughan-asks-shapiro-and-pa-legislature-for-statewide-data-center-moratorium
+PA,grp_313a3d68,Concerned Citizens of Montour County,3,1,2026-02-04,https://www.spotlightpa.org/news/2026/03/data-centers-josh-shapiro-permitting-water-energy-jobs-regulation-environment/
+PA,grp_5a777bf5,Pennsylvania Environmental Council,0,1,2026-03-24,https://www.cityandstatepa.com/policy/2026/03/pa-house-lawmakers-approve-data-center-regulation-bill/412346/
+PA,grp_69bb4824,Food and Water Watch,0,1,2026-02-17,https://www.wvia.org/news/local/2026-02-17/lackawanna-county-commissioner-gaughan-asks-shapiro-and-pa-legislature-for-statewide-data-center-moratorium
+PA,grp_8b78ace5,Better Path Coalition,6,1,2026-01-01,https://www.change.org/p/oppose-data-centers-in-linfield-and-limerick
+PA,grp_a6b0a5bb,FracTracker Alliance,2,1,2026-02-04,https://www.spotlightpa.org/news/2026/03/data-centers-josh-shapiro-permitting-water-energy-jobs-regulation-environment/
+PA,grp_bc832f99,Greenpeace,0,1,2026-02-17,https://www.wvia.org/news/local/2026-02-17/lackawanna-county-commissioner-gaughan-asks-shapiro-and-pa-legislature-for-statewide-data-center-moratorium
+PA,grp_ec22261b,Friends of the Earth,0,1,2026-02-17,https://www.wvia.org/news/local/2026-02-17/lackawanna-county-commissioner-gaughan-asks-shapiro-and-pa-legislature-for-statewide-data-center-moratorium
+SC,grp_755e3400,South Carolina Community Rights Coalition,0,2,2026-02-26,https://legiscan.com/SC/bill/H5286/2025
+TX,grp_d3a0a305,Public Citizen Texas,2,1,2025-06-20,https://www.datacenterfrontier.com/energy/article/55298872/texas-senate-bill-6-a-bellwether-on-how-states-may-approach-data-center-energy-use
+VA,grp_38e759a3,Coalition to Protect Prince William County,2,1,2024-01-12,https://www.beankinney.com/data-center-infrastructure-under-siege-lessons-from-virginias-digital-gateway-decision/
+VA,grp_4f60e62a,Virginia Data Center Reform Coalition,9,1,2025-01-08,https://www.datacenterdynamics.com/en/news/prince-william-county-supervisors-shelve-amazon-data-center-proposal-indefinitely/
+VA,grp_c970a99d,Piedmont Environmental Council,9,1,2024-07-15,https://www.fauquiernow.com/news/developer-withdraws-plans-for-catlett-station-data-center-project/article_29d5165e-4385-11ef-ad9e-db32dab80435.html
+VA,grp_dd0efaa3,Clean Virginia,0,1,2026-02-10,https://virginiamercury.com/2026/02/10/bill-would-put-more-energy-costs-on-data-centers-slash-residential-customerss-rates/
+WA,grp_59abb521,Columbia Riverkeeper,2,1,2025-02-05,https://www.propublica.org/article/data-centers-clean-energy-washington-state
+WA,grp_6946181e,Sierra Club,1,1,2025-02-05,https://www.propublica.org/article/data-centers-clean-energy-washington-state
+WA,grp_bcedaa5a,Data Center Coalition,0,1,2026-02-11,https://www.dwt.com/blogs/energy--environmental-law-blog/2026/03/washington-legislature-delays-data-center-bill
+WI,grp_17b4d7f0,Sierra Club Wisconsin (Northstar Chapter),0,1,2026-02-11,https://racinecountyeye.com/2026/02/11/psc-data-center-hearing-oppose/
+WI,grp_2e121c19,Citizens Utility Board (CUB),0,1,2026-02-11,https://racinecountyeye.com/2026/02/11/psc-data-center-hearing-oppose/
+WI,grp_5cf77f2a,Clean Wisconsin,3,1,2025-05-22,https://biztimes.com/psc-approves-natural-gas-power-plants-planned-in-oak-creek-and-kenosha-county/
+WI,grp_82daa115,NAACP (national and Wisconsin State Conference),0,1,2026-02-11,https://racinecountyeye.com/2026/02/11/psc-data-center-hearing-oppose/
+WI,grp_a4d505fe,River Alliance of Wisconsin,1,2,2026-02-11,https://racinecountyeye.com/2026/02/11/psc-data-center-hearing-oppose/
+WI,grp_c9f69a76,Wisconsin's Green Fire,0,1,2026-02-11,https://racinecountyeye.com/2026/02/11/psc-data-center-hearing-oppose/
+WI,grp_da1a0873,Wisconsinites against Data Centers,0,1,2026-02-11,https://racinecountyeye.com/2026/02/11/psc-data-center-hearing-oppose/
+WI,grp_dd90cb9b,Power Wisconsin Forward,0,1,2026-02-11,https://racinecountyeye.com/2026/02/11/psc-data-center-hearing-oppose/
+WV,grp_2ba91280,WV Citizen Action Group,0,1,2026-01-01,https://mountainstatespotlight.org/2026/02/25/lawmakers-block-data-center-bills/
+WV,grp_2d35874a,Data Center Reform Coalition,0,1,2026-01-01,https://mountainstatespotlight.org/2026/02/25/lawmakers-block-data-center-bills/
+WV,grp_3a8d5149,People's Action,0,1,2026-01-01,https://mountainstatespotlight.org/2026/02/25/lawmakers-block-data-center-bills/
+WV,grp_6143475b,West Virginia Highlands Conservancy,2,1,2026-01-01,https://mountainstatespotlight.org/2026/02/25/lawmakers-block-data-center-bills/
+WV,grp_fda9dc9f,Chesapeake Climate Action Network,0,1,2026-01-01,https://mountainstatespotlight.org/2026/02/25/lawmakers-block-data-center-bills/
+WY,grp_250409a2,Wyoming Outdoor Council,1,1,2026-01-16,https://cowboystatedaily.com/2025/10/13/wyomings-data-center-boom-sparks-fears-of-soaring-electric-rates/
