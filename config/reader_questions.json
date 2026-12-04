@@ -5,9 +5,10 @@
     "against them each day (docs/VERIFICATION_ROUTINE.md, section 5), and scripts/client_view_audit.py checks the",
     "ones it can mechanically. Add a question here when a reader asks one the list does not cover; keep each one",
     "generic (no client, no county) and say which check, if any, answers it.",
-    "Questions after 'record_behind_points' come from a staff audit of the pilot across many counties on 2026-11-19."
+    "Questions after 'record_behind_points' come from a staff audit of the pilot across many counties on 2026-11-19.",
+    "Questions after 'no_walls_of_text' come from the client-view review of 2026-12-03."
   ],
-  "version": "2026-11-20",
+  "version": "2026-12-03",
   "questions": [
     {"id": "headline_matches_rows", "ask": "Does the headline match the rules listed below it? A county with a moratorium or ban in force must not read as having no restrictions, and a ban or moratorium on another use (data centers) must not read as one on renewables.", "check": "HEADLINE_RECORD_MISMATCH"},
     {"id": "how_long", "ask": "How long has the moratorium been in force, and when does it end?", "check": "PAUSE_NO_END_DATE"},
@@ -55,6 +56,16 @@
     {"id": "group_is_renewables", "ask": "Is a named opposition group about this renewables project, or about another use such as data centers?", "check": ""},
     {"id": "state_override_on_row", "ask": "Can state law override this local rule, and does the row say so?", "check": "STATE_RULES_NOT_SHOWN"},
     {"id": "low_confidence_flag", "ask": "Is a low-confidence row flagged as such, and is any internal wording (reviewer notes, research budget) kept out of the text the reader sees?", "check": ""},
-    {"id": "no_walls_of_text", "ask": "Can a reader take in each section at a glance? Table cells hold short labels (a kind of rule, a status with its end date, terms such as \"Pause, 11 months, extended once\"), and the detail (full terms, summaries, citations, dates last read) sits behind a row's expander or a Show all button. A cell or note that runs past about four lines, or repeats what the next column already says, is a finding (Price, 2026-11-20: keep the dashboard clean, no walls of text).", "check": ""}
+    {"id": "no_walls_of_text", "ask": "Can a reader take in each section at a glance? Table cells hold short labels (a kind of rule, a status with its end date, terms such as \"Pause, 11 months, extended once\"), and the detail (full terms, summaries, citations, dates last read) sits behind a row's expander or a Show all button. A cell or note that runs past about four lines, or repeats what the next column already says, is a finding (Price, 2026-11-20: keep the dashboard clean, no walls of text).", "check": ""},
+    {"id": "exempt_projects", "ask": "Does a moratorium or ban exempt named projects, and does the page say which ones and where they stand?", "check": ""},
+    {"id": "term_in_days", "ask": "Does the rule's own text state a term in days or weeks that the page does not turn into an end date?", "check": ""},
+    {"id": "readopted_after_lapse", "ask": "Does a rule replace an earlier moratorium that ran out the day before, and does the page count the pause from the first one?", "check": ""},
+    {"id": "year_only_date", "ask": "When the record holds only a year for an adoption date, does the page show that year or a question mark?", "check": ""},
+    {"id": "approval_lifts_weight", "ask": "Does a confirmed approval of a project raise the evidence weight of an unverified restriction, so that the approval makes the county score higher?", "check": ""},
+    {"id": "reach_by_size", "ask": "Does a rule's label show the size of project it reaches (a state law that lets a county bar only large projects), so a reader does not take it for a ban on every project?", "check": ""},
+    {"id": "tier_from_resemblance", "ask": "Does the tier rest on the record alone, or does the resemblance score's share of the blend lift the county across a tier line?", "check": ""},
+    {"id": "opt_out_basis", "ask": "When a county adopted a rule under a state opt-out power, does the row name that law instead of a preemption rule?", "check": ""},
+    {"id": "built_after_rule", "ask": "Were projects approved or built in the restricted area after the rule was adopted, and does the page show them beside the tier and say whether the rule exempted them?", "check": ""},
+    {"id": "same_process_twice", "ask": "Is one process counted twice: a moratorium that waits for a zoning code, and the drafting of that same code scored as its own instrument?", "check": ""}
   ]
 }
