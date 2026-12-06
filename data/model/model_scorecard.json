@@ -1,0 +1,70 @@
+{
+  "as_of": "2026-12-06",
+  "program_version": "2026-11-29",
+  "models": {
+    "headwind_county": {
+      "name": "Renewable Headwind Model, county part",
+      "horizon_months": 12,
+      "vintages": [
+        {
+          "vintage_id": "backtest_2025-12-31",
+          "kind": "backtest",
+          "as_of": "2025-12-31",
+          "horizon_end": "2026-12-31",
+          "matured": false,
+          "measures": {
+            "n": 2540,
+            "positives": 51,
+            "excluded": {},
+            "auc": 0.7569,
+            "auc_chance": 0.7076,
+            "brier_skill": 0.0106,
+            "ece": 0.0003,
+            "base_rate": 0.0201
+          }
+        },
+        {
+          "vintage_id": "2026-12-06",
+          "kind": "live",
+          "as_of": "2026-12-06",
+          "horizon_end": "2027-12-06",
+          "matured": false,
+          "measures": {
+            "n": 2489,
+            "positives": 0,
+            "excluded": {},
+            "auc": null,
+            "auc_chance": null,
+            "brier_skill": null,
+            "ece": 0.0195,
+            "base_rate": 0.0
+          }
+        }
+      ],
+      "periods": [],
+      "stages": {
+        "pilot": {
+          "state": "closed",
+          "periods_needed": 1,
+          "passes_in_a_row": 0,
+          "history": []
+        },
+        "sellable": {
+          "state": "closed",
+          "periods_needed": 2,
+          "passes_in_a_row": 0,
+          "history": []
+        },
+        "premium": {
+          "state": "closed",
+          "periods_needed": 3,
+          "passes_in_a_row": 0,
+          "history": []
+        }
+      },
+      "stop_rule_reached": false,
+      "drift": null
+    }
+  },
+  "changed": []
+}

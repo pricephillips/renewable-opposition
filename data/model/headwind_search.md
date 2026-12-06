@@ -8,10 +8,10 @@ Written by `scripts/headwind_search.py`. Do not edit by hand. Internal, staff on
 
 | Label | Search | Candidates | Gain by later period | Mean gain | Best shuffled gain (95th percentile) | p | Holds up |
 |---|---|---:|---|---:|---:|---:|---|
-| `withdrawn` | sparse logistic | 396 | 2015 to 2016: 0.041; 2017 to 2019: 0.080 | 0.061 | 0.017 | 0.01 | yes |
-| `withdrawn` | boosted trees | 24 | 2015 to 2016: -0.020; 2017 to 2019: -0.103 | -0.061 | -0.048 | 0.36 | no |
-| `withdrawn_3y` | sparse logistic | 396 | 2017 to 2018: -0.009; 2019 to 2022: 0.030 | 0.010 | 0.021 | 0.16 | no |
-| `withdrawn_3y` | boosted trees | 24 | 2017 to 2018: -0.025; 2019 to 2022: 0.036 | 0.006 | -0.014 | 0.01 | no |
+| `withdrawn` | sparse logistic | 486 | 2015 to 2016: 0.041; 2017 to 2019: 0.081 | 0.061 | 0.017 | 0.01 | yes |
+| `withdrawn` | boosted trees | 27 | 2015 to 2016: -0.022; 2017 to 2019: -0.086 | -0.054 | -0.051 | 0.10 | no |
+| `withdrawn_3y` | sparse logistic | 486 | 2017 to 2018: -0.017; 2019 to 2022: 0.025 | 0.004 | 0.020 | 0.32 | no |
+| `withdrawn_3y` | boosted trees | 27 | 2017 to 2018: -0.021; 2019 to 2022: 0.032 | 0.006 | -0.014 | 0.01 | no |
 
 ## Variables and combinations chosen in every later period, with the same sign
 
@@ -22,34 +22,35 @@ Written by `scripts/headwind_search.py`. Do not edit by hand. Internal, staff on
 
 **`withdrawn`, boosted trees** (does not hold up):
 
-- median household income (log)
-- neighbouring counties' earlier requests: share withdrawn (smoothed)
-- a local rule on the technology with no year
-- the state's earlier requests: share withdrawn (smoothed)
 - presidential margin before the request (Democratic minus Republican)
-- log of per capita personal income in the county, the year before the request (BEA)
+- log of farm land and buildings value per acre (dollars, nominal), from the latest Census of Agriculture published before the request year
+- neighbouring counties' earlier requests: share withdrawn (smoothed)
+- log of county employment, the year before the request (County Business Patterns)
 - share with a bachelor's degree
-- population density (log)
-- solar and wind MW already operating (log)
-- county house price change over five years, as of the year before the request (FHFA)
+- cropland share of the county's land, from the latest Census of Agriculture published before the request year
+- log of the local governments in the county (incorporated places and town or township governments, 2024)
+- a local rule on the technology with no year
 - share of county establishments in agriculture support, the year before the request (County Business Patterns)
 - the county's earlier requests: share withdrawn (smoothed)
+- population density (log)
+- log of county median household income, the year before the request (SAIPE)
+- county house price change over five years, as of the year before the request (FHFA)
+- the state's earlier requests: share withdrawn (smoothed)
 
 **`withdrawn_3y`, sparse logistic** (does not hold up):
 
 - county poverty rate, the year before the request (SAIPE) times storage (less often withdrew)
-- county house price change over five years, as of the year before the request (FHFA) (squared) (more often withdrew)
 
 **`withdrawn_3y`, boosted trees** (does not hold up):
 
-- neighbouring counties' earlier requests: share withdrawn (smoothed)
-- log of per capita personal income in the county, the year before the request (BEA)
-- population density (log)
+- presidential margin before the request (Democratic minus Republican)
+- log of farm land and buildings value per acre (dollars, nominal), from the latest Census of Agriculture published before the request year
 - log of county employment, the year before the request (County Business Patterns)
-- share of county establishments in construction, the year before the request (County Business Patterns)
-- log of county median household income, the year before the request (SAIPE)
 - the county's earlier requests: how many (log)
+- median household income (log)
 - the county's earlier requests: share withdrawn (smoothed)
+- population density (log)
+- share of county establishments in construction, the year before the request (County Business Patterns)
 
 ## Limits
 

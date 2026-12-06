@@ -38,193 +38,192 @@
   ],
   "champion_signs": {
     "log_population": [
-      0.1225,
-      0.1299,
-      0.0831,
-      0.0811
+      0.1295,
+      0.1323,
+      0.0856,
+      0.078
     ],
     "log_density": [
-      0.106,
-      0.1275,
-      0.1399,
-      0.1103
+      0.13,
+      0.1647,
+      0.168,
+      0.1262
     ],
     "log_income": [
-      -0.1577,
-      -0.247,
-      -0.2726,
-      -0.1772
+      -0.2145,
+      -0.2556,
+      -0.2939,
+      -0.2018
     ],
     "pct_bachelors_plus": [
-      0.041,
-      -0.0894,
-      -0.0787,
-      -0.0546
+      0.0569,
+      -0.0824,
+      -0.0668,
+      -0.0597
     ],
     "margin": [
-      -0.0385,
-      -0.1309,
-      -0.1006,
-      -0.0874
+      -0.0418,
+      -0.1342,
+      -0.1032,
+      -0.0658
     ],
     "log1p_solar_mw": [
-      0.0049,
-      -0.0431,
-      0.0124,
-      -0.005
+      0.0197,
+      -0.044,
+      0.0079,
+      0.018
     ],
     "log1p_wind_mw": [
-      -0.1466,
-      -0.1131,
-      -0.008,
-      -0.0096
+      -0.1375,
+      -0.1079,
+      -0.0089,
+      -0.01
     ],
     "neighbor_severe_share": [
-      0.1775,
-      0.1703,
-      0.1544,
-      0.1063
+      0.1755,
+      0.1787,
+      0.1622,
+      0.1128
     ],
     "log1p_queue_mw": [
-      0.4823,
-      0.4929,
-      0.4274,
-      0.4261
+      0.4813,
+      0.4835,
+      0.4232,
+      0.4214
     ],
     "state_severe_share": [
-      0.1901,
-      0.2201,
-      0.2055,
-      0.2344
+      0.1893,
+      0.2158,
+      0.2001,
+      0.228
     ],
     "in_income_pc": [
-      -0.0064,
-      0.1591,
-      0.0674,
-      -0.0097
+      0.0013,
+      0.1882,
+      0.0862,
+      -0.0132
     ],
     "in_pop_growth_5y": [
-      -0.1885,
-      -0.092,
-      -0.1487,
-      -0.1906
+      -0.1818,
+      -0.1022,
+      -0.1625,
+      -0.1941
     ],
     "in_hpi_growth_5y": [
-      0.0322,
-      0.1191,
-      0.1558,
-      0.1768
+      0.0266,
+      0.1022,
+      0.1463,
+      0.1591
     ],
     "in_poverty_pct": [
-      -0.2616,
-      -0.2608,
-      -0.2876,
-      -0.3622
+      -0.3325,
+      -0.2725,
+      -0.3089,
+      -0.4057
     ],
     "in_median_hh_income_yr": [
-      -0.0714,
-      0.0612,
-      0.1813,
-      0.1878
+      -0.1076,
+      0.0388,
+      0.1703,
+      0.1768
     ],
     "in_employment": [
-      0.1531,
-      0.1426,
-      0.1341,
-      0.1043
+      0.135,
+      0.1226,
+      0.1167,
+      0.0853
     ],
     "in_construction_est_share": [
-      0.2322,
-      0.1683,
-      0.2094,
-      0.1672
+      0.2303,
+      0.1799,
+      0.2197,
+      0.1719
     ],
     "in_utilities_est_share": [
-      -0.0219,
-      -0.0702,
-      -0.1177,
-      -0.2031
+      -0.0074,
+      -0.0574,
+      -0.1072,
+      -0.2039
     ],
     "in_ag_support_est_share": [
-      -0.0721,
-      -0.0222,
-      -0.0041,
-      -0.0405
+      -0.0748,
+      -0.0121,
+      0.004,
+      -0.0375
     ],
     "in_local_govts": [
-      0.2596,
-      0.2941,
-      0.2938,
-      0.2726
+      0.2645,
+      0.3087,
+      0.3077,
+      0.2587
     ]
   },
   "champion_unstable": [
     "pct_bachelors_plus",
     "log1p_solar_mw",
     "in_income_pc",
-    "in_median_hh_income_yr"
+    "in_median_hh_income_yr",
+    "in_ag_support_est_share"
   ],
   "trials": [
     {
       "candidate": "in_cropland_share",
       "years": {
         "2022": {
-          "n": 2759,
-          "events": 65,
-          "auc_champion": 0.768,
-          "auc_challenger": 0.7743,
-          "auc_gain": 0.0063,
-          "ece_champion": 0.014280076408523124,
-          "ece_challenger": 0.014021317043117555,
-          "coef_candidate": 0.0764
+          "n": 2763,
+          "events": 64,
+          "auc_champion": 0.7723,
+          "auc_challenger": 0.7785,
+          "auc_gain": 0.0062,
+          "ece_champion": 0.01400164896067767,
+          "ece_challenger": 0.013497311194998874,
+          "coef_candidate": 0.0637
         },
         "2023": {
-          "n": 2694,
+          "n": 2699,
           "events": 60,
-          "auc_champion": 0.7225,
-          "auc_challenger": 0.734,
-          "auc_gain": 0.0115,
-          "ece_champion": 0.0041117868344653485,
-          "ece_challenger": 0.004137340642956637,
-          "coef_candidate": 0.1902
+          "auc_champion": 0.7224,
+          "auc_challenger": 0.7323,
+          "auc_gain": 0.0099,
+          "ece_champion": 0.004742693583624188,
+          "ece_challenger": 0.004811385203243673,
+          "coef_candidate": 0.1808
         },
         "2024": {
-          "n": 2634,
-          "events": 54,
-          "auc_champion": 0.7512,
-          "auc_challenger": 0.7563,
-          "auc_gain": 0.0051,
-          "ece_champion": 0.0061747660679548275,
-          "ece_challenger": 0.0059618870540924735,
-          "coef_candidate": 0.2343
+          "n": 2639,
+          "events": 52,
+          "auc_champion": 0.7263,
+          "auc_challenger": 0.732,
+          "auc_gain": 0.0057,
+          "ece_champion": 0.006620820153428825,
+          "ece_challenger": 0.006456346098740668,
+          "coef_candidate": 0.2236
         },
         "2025": {
-          "n": 2580,
+          "n": 2587,
           "events": 47,
-          "auc_champion": 0.7464,
-          "auc_challenger": 0.7541,
-          "auc_gain": 0.0078,
-          "ece_champion": 0.008267918085359614,
-          "ece_challenger": 0.008329734878580968,
-          "coef_candidate": 0.2061
+          "auc_champion": 0.741,
+          "auc_challenger": 0.7495,
+          "auc_gain": 0.0086,
+          "ece_champion": 0.007422355465446475,
+          "ece_challenger": 0.0075005755387788885,
+          "coef_candidate": 0.2006
         }
       },
-      "years_with_gain": 1,
-      "median_auc_gain": 0.007,
-      "best_control_gain": 0.0014,
+      "years_with_gain": 0,
+      "median_auc_gain": 0.0074,
+      "best_control_gain": 0.0008,
       "years_calibrated": {
         "champion": 4,
         "challenger": 4
       },
       "candidate_sign_stable": true,
-      "pool_signs_lost": [
-        "in_ag_support_est_share"
-      ],
+      "pool_signs_lost": [],
       "checks": {
         "gain": false,
         "calibration": true,
         "controls": true,
-        "signs": false
+        "signs": true
       },
       "promote": false
     },
@@ -232,48 +231,48 @@
       "candidate": "in_land_value_acre",
       "years": {
         "2022": {
-          "n": 2759,
-          "events": 65,
-          "auc_champion": 0.768,
-          "auc_challenger": 0.7662,
-          "auc_gain": -0.0019,
-          "ece_champion": 0.014280076408523124,
-          "ece_challenger": 0.014193448474639875,
-          "coef_candidate": -0.0489
+          "n": 2763,
+          "events": 64,
+          "auc_champion": 0.7723,
+          "auc_challenger": 0.7708,
+          "auc_gain": -0.0016,
+          "ece_champion": 0.01400164896067767,
+          "ece_challenger": 0.013724446904912835,
+          "coef_candidate": -0.0529
         },
         "2023": {
-          "n": 2694,
+          "n": 2699,
           "events": 60,
-          "auc_champion": 0.7225,
-          "auc_challenger": 0.7227,
-          "auc_gain": 0.0002,
-          "ece_champion": 0.0041117868344653485,
-          "ece_challenger": 0.004091166480098121,
-          "coef_candidate": -0.018
+          "auc_champion": 0.7224,
+          "auc_challenger": 0.7203,
+          "auc_gain": -0.0022,
+          "ece_champion": 0.004742693583624188,
+          "ece_challenger": 0.004790162235123105,
+          "coef_candidate": -0.0349
         },
         "2024": {
-          "n": 2634,
-          "events": 54,
-          "auc_champion": 0.7512,
-          "auc_challenger": 0.7515,
-          "auc_gain": 0.0004,
-          "ece_champion": 0.0061747660679548275,
-          "ece_challenger": 0.006267285305609398,
-          "coef_candidate": 0.0141
+          "n": 2639,
+          "events": 52,
+          "auc_champion": 0.7263,
+          "auc_challenger": 0.7261,
+          "auc_gain": -0.0002,
+          "ece_champion": 0.006620820153428825,
+          "ece_challenger": 0.0066837783722470045,
+          "coef_candidate": 0.0053
         },
         "2025": {
-          "n": 2580,
+          "n": 2587,
           "events": 47,
-          "auc_champion": 0.7464,
-          "auc_challenger": 0.7481,
+          "auc_champion": 0.741,
+          "auc_challenger": 0.7427,
           "auc_gain": 0.0017,
-          "ece_champion": 0.008267918085359614,
-          "ece_challenger": 0.008354745008892163,
-          "coef_candidate": 0.0367
+          "ece_champion": 0.007422355465446475,
+          "ece_challenger": 0.007498160630508715,
+          "coef_candidate": 0.0289
         }
       },
       "years_with_gain": 0,
-      "median_auc_gain": 0.0003,
+      "median_auc_gain": -0.0009,
       "best_control_gain": 0.0012,
       "years_calibrated": {
         "champion": 4,

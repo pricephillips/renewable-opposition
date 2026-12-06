@@ -11,8 +11,8 @@ A pass changes nothing by itself: the monthly job opens an issue, and the regist
 
 | Candidate | Years with gain | Median AUC gain | Best control gain | Years calibrated (pool, with candidate) | Sign stable | Pool signs lost | Promote |
 |---|---:|---:|---:|---|---|---|---|
-| in_cropland_share | 1 | 0.007 | 0.0014 | 4, 4 | yes | in_ag_support_est_share | no |
-| in_land_value_acre | 0 | 0.0003 | 0.0012 | 4, 4 | no | none | no |
+| in_cropland_share | 0 | 0.0074 | 0.0008 | 4, 4 | yes | none | no |
+| in_land_value_acre | 0 | -0.0009 | 0.0012 | 4, 4 | no | none | no |
 
 ## The pool's coefficients by test year
 
@@ -20,25 +20,25 @@ Standardized coefficients of the pool alone, one fit per test year. A variable w
 
 | Variable | 2022 | 2023 | 2024 | 2025 | Stable |
 |---|---:|---:|---:|---:|---|
-| log_population | 0.1225 | 0.1299 | 0.0831 | 0.0811 | yes |
-| log_density | 0.106 | 0.1275 | 0.1399 | 0.1103 | yes |
-| log_income | -0.1577 | -0.247 | -0.2726 | -0.1772 | yes |
-| pct_bachelors_plus | 0.041 | -0.0894 | -0.0787 | -0.0546 | no |
-| margin | -0.0385 | -0.1309 | -0.1006 | -0.0874 | yes |
-| log1p_solar_mw | 0.0049 | -0.0431 | 0.0124 | -0.005 | no |
-| log1p_wind_mw | -0.1466 | -0.1131 | -0.008 | -0.0096 | yes |
-| neighbor_severe_share | 0.1775 | 0.1703 | 0.1544 | 0.1063 | yes |
-| log1p_queue_mw | 0.4823 | 0.4929 | 0.4274 | 0.4261 | yes |
-| state_severe_share | 0.1901 | 0.2201 | 0.2055 | 0.2344 | yes |
-| in_income_pc | -0.0064 | 0.1591 | 0.0674 | -0.0097 | no |
-| in_pop_growth_5y | -0.1885 | -0.092 | -0.1487 | -0.1906 | yes |
-| in_hpi_growth_5y | 0.0322 | 0.1191 | 0.1558 | 0.1768 | yes |
-| in_poverty_pct | -0.2616 | -0.2608 | -0.2876 | -0.3622 | yes |
-| in_median_hh_income_yr | -0.0714 | 0.0612 | 0.1813 | 0.1878 | no |
-| in_employment | 0.1531 | 0.1426 | 0.1341 | 0.1043 | yes |
-| in_construction_est_share | 0.2322 | 0.1683 | 0.2094 | 0.1672 | yes |
-| in_utilities_est_share | -0.0219 | -0.0702 | -0.1177 | -0.2031 | yes |
-| in_ag_support_est_share | -0.0721 | -0.0222 | -0.0041 | -0.0405 | yes |
-| in_local_govts | 0.2596 | 0.2941 | 0.2938 | 0.2726 | yes |
+| log_population | 0.1295 | 0.1323 | 0.0856 | 0.078 | yes |
+| log_density | 0.13 | 0.1647 | 0.168 | 0.1262 | yes |
+| log_income | -0.2145 | -0.2556 | -0.2939 | -0.2018 | yes |
+| pct_bachelors_plus | 0.0569 | -0.0824 | -0.0668 | -0.0597 | no |
+| margin | -0.0418 | -0.1342 | -0.1032 | -0.0658 | yes |
+| log1p_solar_mw | 0.0197 | -0.044 | 0.0079 | 0.018 | no |
+| log1p_wind_mw | -0.1375 | -0.1079 | -0.0089 | -0.01 | yes |
+| neighbor_severe_share | 0.1755 | 0.1787 | 0.1622 | 0.1128 | yes |
+| log1p_queue_mw | 0.4813 | 0.4835 | 0.4232 | 0.4214 | yes |
+| state_severe_share | 0.1893 | 0.2158 | 0.2001 | 0.228 | yes |
+| in_income_pc | 0.0013 | 0.1882 | 0.0862 | -0.0132 | no |
+| in_pop_growth_5y | -0.1818 | -0.1022 | -0.1625 | -0.1941 | yes |
+| in_hpi_growth_5y | 0.0266 | 0.1022 | 0.1463 | 0.1591 | yes |
+| in_poverty_pct | -0.3325 | -0.2725 | -0.3089 | -0.4057 | yes |
+| in_median_hh_income_yr | -0.1076 | 0.0388 | 0.1703 | 0.1768 | no |
+| in_employment | 0.135 | 0.1226 | 0.1167 | 0.0853 | yes |
+| in_construction_est_share | 0.2303 | 0.1799 | 0.2197 | 0.1719 | yes |
+| in_utilities_est_share | -0.0074 | -0.0574 | -0.1072 | -0.2039 | yes |
+| in_ag_support_est_share | -0.0748 | -0.0121 | 0.004 | -0.0375 | no |
+| in_local_govts | 0.2645 | 0.3087 | 0.3077 | 0.2587 | yes |
 
 Promoted: none.
