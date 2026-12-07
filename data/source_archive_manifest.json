@@ -1,15 +1,15 @@
 {
-  "run_at": "2026-11-23T21:36:08Z",
+  "run_at": "2026-12-07T23:05:39Z",
   "credentials": "anonymous",
-  "cited_urls": 87,
-  "lookups": 41,
-  "saves": 35,
-  "stop_reason": "complete",
-  "stop_at_url": "",
+  "cited_urls": 96,
+  "lookups": 23,
+  "saves": 15,
+  "stop_reason": "time_budget",
+  "stop_at_url": "https://doi.org/10.25984/3363758",
   "counts_by_status": {
-    "archived": 53,
-    "requested": 9,
-    "not_archived": 28,
+    "archived": 61,
+    "requested": 7,
+    "not_archived": 31,
     "unresolved_redirect": 0,
     "failed": 0
   },
@@ -17,11 +17,11 @@
     "save 404": 1,
     "save 520": 8,
     "save 523": 3,
-    "save no response": 17
+    "save no response": 22
   },
-  "resolvable": 87,
-  "archived": 52,
-  "coverage": 0.5977,
+  "resolvable": 96,
+  "archived": 60,
+  "coverage": 0.625,
   "history": [
     {
       "run_at": "2026-09-29T17:00:18Z",
@@ -71,6 +71,13 @@
       "resolvable": 87,
       "coverage": 0.5977,
       "stop_reason": "complete"
+    },
+    {
+      "run_at": "2026-12-07T23:05:39Z",
+      "archived": 60,
+      "resolvable": 96,
+      "coverage": 0.625,
+      "stop_reason": "time_budget"
     }
   ]
 }
