@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-08",
  "note": "Every number counts rows another module wrote; check it against the file named in the key.",
  "headline": {
   "restriction_instruments": 3213,
   "severe": 1236,
   "verified": 221,
-  "lapsed_unconfirmed": 44,
+  "lapsed_unconfirmed": 45,
   "severe_where_state_limits_local": 852,
   "projects": 579,
   "projects_confirmed": 197,
@@ -88,14 +88,14 @@
     "report_citation": 754,
     "primary_source": 15
    },
-   "lapsed": 50,
+   "lapsed": 51,
    "by_county_impact": {
     "none": 2437,
     "sole_severe": 275,
     "sole_record": 361
    },
    "with_located_url": 6,
-   "flagged": 466
+   "flagged": 467
   },
   "negative_checks": {
    "rows": 17,
@@ -196,10 +196,10 @@
    "confirmed": 6,
    "pending": 2,
    "awaiting_review": 4,
-   "lead": 232
+   "lead": 240
   },
   "queue_by_entity": {
-   "restriction": 242,
+   "restriction": 250,
    "contested_project": 58,
    "case": 11
   },
@@ -208,7 +208,7 @@
   "case_candidates_promoted": 40
  },
  "history": {
-  "snapshot_rows": 233,
+  "snapshot_rows": 237,
   "snapshot_files": 5,
   "headline_history_rows": 30,
   "headline_first_change": "2026-09-29",
@@ -230,8 +230,8 @@
  },
  "source_archive": {
   "sources": 96,
-  "archived": 50,
-  "archived_share": 0.521
+  "archived": 58,
+  "archived_share": 0.604
  },
  "evidence_checks": {
   "restriction_sources": {
@@ -277,27 +277,27 @@
  },
  "intake": {
   "courtlistener_renewables": {
-   "requests": 7,
-   "stored": 7,
+   "requests": 8,
+   "stored": 8,
    "unchanged": 0,
    "failed": 0,
-   "last_fetch": "2026-12-02",
-   "last_changed": "2026-12-02",
+   "last_fetch": "2026-12-08",
+   "last_changed": "2026-12-08",
    "last_error": null,
-   "files_parsed": 7,
+   "files_parsed": 8,
    "leads_queued": 11,
    "queue_by_status": {
     "lead": 11
    }
   },
   "gdelt_renewable_news": {
-   "requests": 30,
+   "requests": 35,
    "stored": 14,
    "unchanged": 0,
-   "failed": 16,
-   "last_fetch": "2026-12-02",
+   "failed": 21,
+   "last_fetch": "2026-12-08",
    "last_changed": "2026-12-02",
-   "last_error": "2026-12-02: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22solar+farm%22+OR+%22solar+project%22+OR+%22wind+farm%22+OR+",
+   "last_error": "2026-12-08: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28%22solar+farm%22+OR+%22solar+project%22+OR+%22wind+farm%22+OR+",
    "files_parsed": 14,
    "leads_queued": 22,
    "queue_by_status": {
@@ -305,13 +305,13 @@
    }
   },
   "legistar_renewable_matters": {
-   "requests": 77,
+   "requests": 88,
    "stored": 14,
    "unchanged": 61,
-   "failed": 2,
-   "last_fetch": "2026-12-02",
+   "failed": 13,
+   "last_fetch": "2026-12-08",
    "last_changed": "2026-12-02",
-   "last_error": "2026-11-17: 500 Server Error: Internal Server Error for url: https://webapi.legistar.com/v1/sanbernardino/matters?%24filter=substringof%28%27solar%27%2CMatterTitle%29+or+su",
+   "last_error": "2026-12-08: 403 Client Error: Forbidden for url: https://webapi.legistar.com/v1/dane/matters?%24filter=substringof%28%27solar%27%2CMatterTitle%29+or+substringof%28%27photov",
    "files_parsed": 11,
    "leads_queued": 50,
    "queue_by_status": {
@@ -319,11 +319,11 @@
    }
   },
   "moratorium_nation_upstream": {
-   "requests": 7,
+   "requests": 8,
    "stored": 3,
-   "unchanged": 3,
+   "unchanged": 4,
    "failed": 1,
-   "last_fetch": "2026-12-02",
+   "last_fetch": "2026-12-08",
    "last_changed": "2026-11-17",
    "last_error": "2026-10-13: 403 Client Error: Forbidden for url: https://api.github.com/repos/mjbommar/moratorium-data-2026/commits?path=data/moratorium_inventory.csv&per_page=1"
   },
@@ -346,28 +346,28 @@
    "last_error": null
   },
   "ny_dos_local_laws": {
-   "requests": 4,
-   "stored": 4,
+   "requests": 5,
+   "stored": 5,
    "unchanged": 0,
    "failed": 0,
-   "last_fetch": "2026-12-02",
-   "last_changed": "2026-12-02",
+   "last_fetch": "2026-12-08",
+   "last_changed": "2026-12-08",
    "last_error": null,
-   "files_parsed": 4,
-   "leads_queued": 141,
+   "files_parsed": 5,
+   "leads_queued": 149,
    "queue_by_status": {
-    "lead": 141
+    "lead": 149
    }
   },
   "ny_ores_permit_applications": {
-   "requests": 7,
-   "stored": 6,
+   "requests": 8,
+   "stored": 7,
    "unchanged": 1,
    "failed": 0,
-   "last_fetch": "2026-12-02",
-   "last_changed": "2026-12-02",
+   "last_fetch": "2026-12-08",
+   "last_changed": "2026-12-08",
    "last_error": null,
-   "files_parsed": 6,
+   "files_parsed": 7,
    "leads_queued": 8,
    "queue_by_status": {
     "lead": 8
@@ -419,20 +419,20 @@
    "last_error": null
   },
   "sabin_web_database_projects": {
-   "requests": 7,
+   "requests": 8,
    "stored": 1,
-   "unchanged": 6,
+   "unchanged": 7,
    "failed": 0,
-   "last_fetch": "2026-12-02",
+   "last_fetch": "2026-12-08",
    "last_changed": "2026-10-13",
    "last_error": null
   },
   "sabin_web_database_restrictions": {
-   "requests": 7,
+   "requests": 8,
    "stored": 2,
-   "unchanged": 5,
+   "unchanged": 6,
    "failed": 0,
-   "last_fetch": "2026-12-02",
+   "last_fetch": "2026-12-08",
    "last_changed": "2026-11-03",
    "last_error": null
   }

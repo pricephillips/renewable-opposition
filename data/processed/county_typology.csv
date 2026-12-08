@@ -2971,16 +2971,16 @@ county_fips,state,county,in_coverage_universe,category,restrictions_renewables,i
 53029,WA,Island,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,1,0,hybrid,yes,86836,416.53
 53031,WA,Jefferson,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,3,0,hybrid,yes,33577,18.62
 53033,WA,King,yes,moratorium_in_force,5,5,5,5,0,0,0,battery_storage,2026,0,0,0,0,0,,4,1,hybrid,yes,2287171,1081.05
-53035,WA,Kitsap,yes,moratorium_in_force,1,1,1,1,0,0,0,battery_storage,2025,0,0,0,0,0,,2,1,hybrid,yes,277881,703.3
+53035,WA,Kitsap,yes,restrictions_status_unknown,1,0,0,0,0,1,0,,2025,0,0,0,0,0,,2,1,hybrid,yes,277881,703.3
 53037,WA,Kittitas,yes,restrictions_status_unknown,2,0,0,0,0,2,0,,,1,0,1,0,2,,5,3,hybrid,yes,47172,20.53
 53039,WA,Klickitat,yes,rules_in_force,2,1,0,0,0,1,0,solar;wind,,3,1,1,1,2,,8,2,hybrid,yes,23411,12.51
 53041,WA,Lewis,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,8,3,hybrid,yes,85154,35.44
 53043,WA,Lincoln,yes,moratorium_in_force,2,1,1,1,0,2,1,battery_storage,2026,0,0,0,0,2,,7,4,hybrid,yes,11489,4.97
-53045,WA,Mason,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,5,2,hybrid,yes,67982,70.85
+53045,WA,Mason,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,5,1,hybrid,yes,67982,70.85
 53047,WA,Okanogan,yes,rules_in_force,2,1,0,0,0,1,0,wind,,0,0,0,0,2,,7,2,hybrid,yes,43425,8.25
 53049,WA,Pacific,yes,severe_rules_in_force,2,1,1,0,0,1,0,wind,,0,0,0,0,1,,3,0,hybrid,yes,23994,25.71
 53051,WA,Pend Oreille,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,4,0,hybrid,yes,14050,10.03
-53053,WA,Pierce,yes,moratorium_in_force,2,1,1,1,0,1,0,battery_storage,2026,0,0,0,0,0,,6,3,hybrid,yes,930319,557.74
+53053,WA,Pierce,yes,moratorium_in_force,2,1,1,1,0,1,0,battery_storage,2026,0,0,0,0,0,,6,2,hybrid,yes,930319,557.74
 53055,WA,San Juan,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,0,0,hybrid,yes,18478,106.25
 53057,WA,Skagit,yes,contested_projects_only,0,0,0,0,0,0,0,,,2,0,0,2,0,,4,1,hybrid,yes,131328,75.9
 53059,WA,Skamania,yes,not_examined,0,0,0,0,0,0,0,,,0,0,0,0,0,,7,2,hybrid,yes,12402,7.48

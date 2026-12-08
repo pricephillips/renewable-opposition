@@ -29,8 +29,8 @@
           "verified": 221
         },
         "by_currency": {
-          "in_force": 925,
-          "lapsed_unconfirmed": 44,
+          "in_force": 924,
+          "lapsed_unconfirmed": 45,
           "pending": 7,
           "unknown": 2237
         },
