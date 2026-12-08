@@ -1,0 +1,46 @@
+{
+  "_comment": [
+    "Pre-registration for the project outcome model (scripts/project_outcome_model.py, docs/project_outcome_model.md).",
+    "Committed before any fit. Only label counts (197 confirmed decided projects: 99 blocked, 98 advanced) had been looked at; no association between any input and the outcome had been computed.",
+    "A change after the first fit is a dated amendment appended below with its reason, never an edit in place.",
+    "The renewables counterpart of data-centers outcome_model.py (its 'cost model (blocked or advanced)'). It shares that model's output format: metrics keys n, n_blocked, roc_auc.p50, brier_skill, ece; predictions columns project_id, label_blocked, oof_pred_blocked."
+  ],
+  "registered": "2026-12-08",
+  "asked_by": "Price, 2026-12-08: 'Keep building out the renewable model, use the dc one as a template'. docs/predictive_foundation_design.md section 7 lists this model as out of scope until anyone needs it.",
+  "purpose": "Describe which recorded traits of past contested projects go with a confirmed block rather than a confirmed advance. Retrospective association only: not a forecast for any project, not causal, never multiplied into a cost, internal only.",
+  "label": {
+    "file": "data/processed/contested_projects.csv",
+    "positive": "outcome blocked_confirmed",
+    "negative": "outcome advanced_confirmed",
+    "excluded": "every other outcome (pending, unverified, needs_review, restricted_conditional)"
+  },
+  "inputs": [
+    {"name": "tech_solar", "rule": "technology includes solar"},
+    {"name": "tech_wind", "rule": "technology includes wind"},
+    {"name": "tech_storage", "rule": "technology includes battery_storage"},
+    {"name": "log_capacity_mw", "rule": "log(1 + capacity_mw); missing filled with the training fold's median"},
+    {"name": "capacity_missing", "rule": "1 when capacity_mw is missing"},
+    {"name": "event_year", "rule": "the first four-digit year in event_date_text"},
+    {"name": "named_group", "rule": "1 when the project names an opposition group with a source (opposition_groups and group_sources)"},
+    {"name": "log_pop_density", "rule": "log(1 + pop_density_sqmi) of the project's county, data/reference/county_covariates.csv; missing filled with the fold median"},
+    {"name": "pct_bachelors_plus", "rule": "the county's share of adults with a bachelor's degree, same file; missing filled with the fold median"},
+    {"name": "log_median_hh_income", "rule": "log of the county's median household income, same file; missing filled with the fold median"},
+    {"name": "dem_share_2p_2020", "rule": "the county's two-party Democratic vote share in 2020, same file; missing filled with the fold median"}
+  ],
+  "left_out": {
+    "has_litigation": "a lawsuit is often filed after the decision, so it can follow the outcome",
+    "state siting law": "the record's state laws are not dated against each project's decision; Price's open call on projects blocked before a preemption law also bears on it",
+    "county Headwind score": "fit on restrictions that may postdate the project"
+  },
+  "estimator": "L2 logistic regression, C = 1.0, inputs standardized within each training fold",
+  "validation": {
+    "primary": "repeated stratified 5-fold cross-validation, 10 repeats, seed 20261208; AUC reported as p10, p50 and p90 over the 50 folds",
+    "out_of_fold_predictions": "each project's prediction averaged over the repeats in which it was held out; Brier skill and ECE (calibration_gate.py, 5 bins) computed on these",
+    "states_held_out": "grouped 5-fold cross-validation by state, AUC reported as a second check"
+  },
+  "gate": {
+    "_note": "data-centers' floors for its outcome model (configs/model_program.json, outcome_model), so both lines are judged alike.",
+    "n": 100, "n_positive": 30, "auc": 0.70, "brier_skill": 0.05, "ece_max": 0.10
+  },
+  "amendments": []
+}

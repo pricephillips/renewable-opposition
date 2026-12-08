@@ -1,0 +1,100 @@
+{
+  "auc_states_held_out": 0.5251494537208823,
+  "brier": 0.2592,
+  "brier_skill": -0.0369,
+  "ece": 0.1026,
+  "gate": "HOLD",
+  "gate_reasons": [
+    "median AUC 0.560 < 0.7",
+    "Brier skill -0.037 < 0.05",
+    "ECE 0.103 > 0.1"
+  ],
+  "importance": [
+    {
+      "coef_median": 0.37860503385375466,
+      "coef_p10": 0.26413476954868875,
+      "coef_p90": 0.49010689284728753,
+      "input": "capacity_missing",
+      "same_sign_share": 1.0
+    },
+    {
+      "coef_median": -0.2764432330151505,
+      "coef_p10": -0.37370653437583,
+      "coef_p90": -0.15080781207998367,
+      "input": "tech_storage",
+      "same_sign_share": 1.0
+    },
+    {
+      "coef_median": -0.24576062131719462,
+      "coef_p10": -0.33935253193987286,
+      "coef_p90": -0.18414637862241118,
+      "input": "named_group",
+      "same_sign_share": 1.0
+    },
+    {
+      "coef_median": 0.20599799117665696,
+      "coef_p10": 0.07619134093405737,
+      "coef_p90": 0.3048955458871179,
+      "input": "log_capacity_mw",
+      "same_sign_share": 1.0
+    },
+    {
+      "coef_median": 0.1404703597747537,
+      "coef_p10": -0.06726493280144945,
+      "coef_p90": 0.2974444796593749,
+      "input": "tech_solar",
+      "same_sign_share": 0.84
+    },
+    {
+      "coef_median": 0.07926658402762574,
+      "coef_p10": -0.07374964860615756,
+      "coef_p90": 0.17483186985117768,
+      "input": "log_pop_density",
+      "same_sign_share": 0.8
+    },
+    {
+      "coef_median": -0.06166315723524192,
+      "coef_p10": -0.20454408141454739,
+      "coef_p90": 0.05283833720505087,
+      "input": "log_median_hh_income",
+      "same_sign_share": 0.78
+    },
+    {
+      "coef_median": 0.013460120293701618,
+      "coef_p10": -0.23867460761945491,
+      "coef_p90": 0.1577049334495858,
+      "input": "tech_wind",
+      "same_sign_share": 0.54
+    },
+    {
+      "coef_median": 0.008555321714820117,
+      "coef_p10": -0.1263988737993417,
+      "coef_p90": 0.20630597414402602,
+      "input": "pct_bachelors_plus",
+      "same_sign_share": 0.54
+    },
+    {
+      "coef_median": 0.0046734030171403235,
+      "coef_p10": -0.09404507544196321,
+      "coef_p90": 0.11205554574749137,
+      "input": "event_year",
+      "same_sign_share": 0.54
+    },
+    {
+      "coef_median": 0.002540546171154968,
+      "coef_p10": -0.16468438199356913,
+      "coef_p90": 0.15712612131224146,
+      "input": "dem_share_2p_2020",
+      "same_sign_share": 0.5
+    }
+  ],
+  "model": "project_outcome",
+  "n": 197,
+  "n_blocked": 99,
+  "registration": "2026-12-08",
+  "roc_auc": {
+    "p10": 0.44700000000000006,
+    "p50": 0.56,
+    "p90": 0.6378947368421053
+  }
+}

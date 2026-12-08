@@ -72,6 +72,10 @@
     },
     "data/model/county_restriction_metrics.json": {"layer": "derived", "writers": ["scripts/county_restriction_model.py"]},
     "data/model/county_restriction_report.md": {"layer": "derived", "writers": ["scripts/county_restriction_model.py"]},
+    "data/model/project_outcome_features.csv": {"layer": "derived", "writers": ["scripts/project_outcome_model.py"]},
+    "data/model/project_outcome_predictions.csv": {"layer": "derived", "writers": ["scripts/project_outcome_model.py"]},
+    "data/model/project_outcome_metrics.json": {"layer": "derived", "writers": ["scripts/project_outcome_model.py"]},
+    "data/model/project_outcome_report.md": {"layer": "derived", "writers": ["scripts/project_outcome_model.py"]},
     "data/model/county_record_scores.csv": {
       "layer": "derived", "writers": ["scripts/county_record_score.py"],
       "reason": "Internal county record score under config/county_record_score.json (docs/county_record_score.md), read from the published record with the model's score as its prior; no public page, report or headline figure reads it. The staff-only renewables pilot in the client portal reads it through data-centers' builder (Price, 2026-11-17)."
