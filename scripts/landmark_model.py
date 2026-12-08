@@ -271,17 +271,16 @@ def run(projects=None, matches=None, covariates=None, activity=None, actions=Non
         write_csv(DECISION_WORKLIST, decision, WORK_FIELDS)
         write_csv(ANNOUNCE_WORKLIST, announce, WORK_FIELDS)
         (OUT_DIR / "landmark_report.md").write_text(report(reg, feas, chosen, decision, announce), encoding="utf-8")
-        metrics = OUT_DIR / "landmark_metrics.json"
         if chosen:
             cal = chosen["calibration"]
-            metrics.write_text(json.dumps({"model": "landmark", "registration": reg["registered"],
+            (OUT_DIR / "landmark_metrics.json").write_text(json.dumps({"model": "landmark", "registration": reg["registered"],
                                            "window_days": chosen["window_days"], "n": chosen["n"],
                                            "n_blocked": chosen["n_blocked"], "roc_auc": chosen["roc_auc"],
                                            "brier_skill": cal["brier_skill_score"], "ece": cal["ece"],
                                            "gate": cal["verdict"]}, indent=2, sort_keys=True) + "\n",
                                encoding="utf-8")
-        elif metrics.exists():
-            metrics.unlink()  # a closed gate leaves no model behind (data-centers' rule)
+        elif (OUT_DIR / "landmark_metrics.json").exists():
+            (OUT_DIR / "landmark_metrics.json").unlink()  # a closed gate leaves no model behind (data-centers' rule)
     return result
 
 
