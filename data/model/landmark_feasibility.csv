@@ -1,0 +1,6 @@
+window_days,n,n_blocked,n_not_blocked,feasible
+30,19,12,7,no
+60,19,12,7,no
+90,19,12,7,no
+120,19,12,7,no
+180,19,12,7,no

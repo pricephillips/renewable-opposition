@@ -1,0 +1,42 @@
+{
+  "_comment": [
+    "Pre-registration for the landmark model (scripts/landmark_model.py, docs/landmark_model.md): an early warning for pending projects.",
+    "The renewables counterpart of data-centers landmark_model.py. Its windows, floors, survivor conditioning, selection rule and no-auto-promotion rule are carried over unchanged from data-centers' registration (2026-07-23, anchor re-registered 2026-07-28 to the announcement date).",
+    "Committed before any fit. Only frame counts had been looked at: on 2026-12-08, 19 decided projects (12 blocked, 7 advanced) had both an announcement date and a day-precision decision date, below the floors, so no window can be fit yet.",
+    "A change after the first fit is a dated amendment appended below with its reason, never an edit in place."
+  ],
+  "registered": "2026-12-08",
+  "asked_by": "Price, 2026-12-08: 'Keep building out the renewable model, use the dc one as a template'.",
+  "purpose": "Given a project still undecided W days after it was announced, describe how often projects like it were blocked. Internal only, not causal, never multiplied into a cost, never auto-promoted.",
+  "anchor": {
+    "announced_date": "the earliest request date (day precision) among the project's agreed Queued Up interconnection requests: a strong match in data/reference/queue_matches.csv. No announcement date is ever inferred; a project without one is listed in data/review/announce_date_worklist.csv.",
+    "decision_date": "resolution_date on the published contested project, the date of the event the resolution's read document records, at day precision. No decision date is ever inferred; a decided project without one is listed in data/review/decision_date_worklist.csv."
+  },
+  "label": {"positive": "blocked_confirmed", "negative": "advanced_confirmed", "excluded": "every other outcome"},
+  "windows_days": [30, 60, 90, 120, 180],
+  "survivor_conditioning": "a decided project enters the window-W frame only when decision_date - announced_date > W",
+  "floors": {"n": 40, "n_blocked": 12, "n_not_blocked": 12},
+  "selection": [
+    "Windows below the floors are infeasible and are never fit beyond counting.",
+    "Among feasible windows: the highest median cross-validated AUC, admissible only if the median Brier score beats the frame's base-rate Brier score.",
+    "Windows within 0.01 median AUC of the best are tied; the shortest tied window is chosen.",
+    "The chosen model is not auto-promoted: the calibration gate (scripts/calibration_gate.py) decides whether it may be described."
+  ],
+  "inputs_at_announcement": [
+    {"name": "tech_solar", "rule": "technology includes solar"},
+    {"name": "tech_wind", "rule": "technology includes wind"},
+    {"name": "tech_storage", "rule": "technology includes battery_storage"},
+    {"name": "log_queue_capacity_mw", "rule": "log(1 + queue_capacity_mw of the match)"},
+    {"name": "log_pop_density", "rule": "log(1 + pop_density_sqmi), data/reference/county_covariates.csv"},
+    {"name": "pct_bachelors_plus", "rule": "same file"},
+    {"name": "dem_share_2p_2020", "rule": "same file"}
+  ],
+  "inputs_in_window": [
+    {"name": "groups_in_window", "rule": "dated activity rows for the project in data/processed/opposition_group_activity.csv dated on or before announced_date + W (month dates floored to the 1st; undated rows left out)"},
+    {"name": "actions_in_window", "rule": "read rows of data/review/organizing_actions.csv for the project dated on or before announced_date + W"}
+  ],
+  "never_inputs": "anything that records the outcome itself (a withdrawal, a denial, an approval, a court ruling on the decision), and litigation, whose date is not recorded",
+  "estimator": "L2 logistic regression, C = 1.0, inputs standardized within each training fold; missing values filled with the training fold's median",
+  "validation": "repeated stratified 5-fold cross-validation, 10 repeats, seed 20261208",
+  "amendments": []
+}
