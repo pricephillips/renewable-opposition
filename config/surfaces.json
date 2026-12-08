@@ -48,9 +48,10 @@
     "data/processed/group_registry.csv": "opposition groups with their sources",
     "data/processed/opposition_group_activity.csv": "each opposition group's dated records, renewables and data center (scripts/opposition_groups.py, docs/opposition_groups.md)",
     "data/processed/opposition_groups.csv": "one row per opposition group: first and last record, counties, states, industries",
-    "data/processed/opposition_groups_county.csv": "opposition groups by county and tier (same county, next door, other development), with the date each was first on record",
+    "data/processed/opposition_groups_county.csv": "opposition groups by county and tier (same county, same company, next door, other development), with the date each was first on record",
     "data/processed/opposition_groups_state.csv": "opposition groups active in two or more counties of a state, or statewide",
     "data/processed/opposition_groups_summary.json": "counts of opposition groups by tier",
+    "data/processed/county_opposition_measures.csv": "counts of local opposition by county as of set dates: contested projects, lawsuits, petitions, protests, local restrictions and named groups (scripts/county_opposition_measures.py, docs/county_opposition_measures.md)",
     "data/processed/datapackage.json": "the Frictionless data package: every table, its fields and what they mean",
     "data/processed/headline_metrics.md": "the headline numbers as prose; the JSON twin feeds the pages",
     "data/snapshots/headline_history.csv": "the headline figures by day; the dashboard reads data/db/history.json, built from it"

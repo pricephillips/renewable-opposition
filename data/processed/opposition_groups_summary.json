@@ -1,26 +1,31 @@
 {
-  "activity_rows": 1347,
+  "activity_rows": 1357,
   "data_center_groups": 756,
-  "groups": 786,
-  "not_built": "tier 2 (same company): renewables records carry no developer name",
-  "renewables_groups": 35,
+  "developers_named": 9,
+  "groups": 795,
+  "renewables_groups": 45,
   "state_rows": 90,
   "states": 23,
   "tiers": {
     "1": {
-      "counties": 27,
+      "counties": 37,
       "label": "Same county",
-      "rows": 32
+      "rows": 42
+    },
+    "2": {
+      "counties": 23,
+      "label": "Same company",
+      "rows": 27
     },
     "3": {
-      "counties": 156,
+      "counties": 203,
       "label": "Next door",
-      "rows": 213
+      "rows": 266
     },
     "4": {
       "counties": 1424,
       "label": "Other development",
-      "rows": 5983
+      "rows": 5976
     }
   }
 }

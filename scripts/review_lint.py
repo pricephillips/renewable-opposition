@@ -107,6 +107,7 @@ FILES = {
     "data/review/state_bill_leads.csv": (("bill_id",), ()),
     "data/review/group_candidates.csv": (("source_record_id", "group_name"), ()),
     "data/review/organizing_actions.csv": (("source_record_id", "action", "source_url"), ()),
+    "data/review/project_developers.csv": (("source_record_id", "developer"), ()),
     "data/review/cases_candidates.csv": (("source_record_id", "case_name", "docket_number"), ()),
     "data/review/sabin_edition_crosswalk.csv": (("rec_id",), ()),
     "data/review/sabin_state_level_dispositions.csv": (("sabin_record_id",), ()),

@@ -279,9 +279,15 @@
     "data/processed/opposition_groups_county.csv": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
     "data/processed/opposition_groups_state.csv": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
     "data/processed/opposition_groups_summary.json": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
+    "data/processed/county_opposition_measures.csv": {"layer": "derived", "writers": ["scripts/county_opposition_measures.py"]},
     "data/processed/diff_summary.md": {"layer": "derived", "writers": ["scripts/processed_diff.py"]},
     "data/processed/coverage_delta.md": {"layer": "derived", "writers": ["scripts/coverage_delta.py"]},
     "data/review/outcome_worklist.csv": {"layer": "derived", "writers": ["scripts/verification_worklist.py"]},
+    "data/review/group_worklist.csv": {"layer": "derived", "writers": ["scripts/group_leads.py"]},
+    "data/review/project_developers.csv": {
+      "layer": "review", "writers": [], "hand_edited": true,
+      "reason": "The developer a read source names for a contested project, one row per project and developer, written by the record-editor after a drafting agent and a blind reviewer agree. project_developers.py stamps rows whose access is opened or archived onto the published contested projects and uses them for opposition group tier 2 (same company)."
+    },
     "data/review/fips_misses.csv": {"layer": "derived", "writers": ["scripts/build_seed_outputs.py"]},
     "data/review/facility_matches.csv": {"layer": "derived", "writers": ["scripts/build_seed_outputs.py"]},
     "data/review/development_worklist.csv": {"layer": "derived", "writers": ["scripts/development_scout.py"], "reason": "Development candidates no inventory or queue placed and nobody has resolved, ranked for the development-reader (docs/development_scout.md)."},

@@ -25,12 +25,17 @@ Undated records add nothing, as in data-centers.
 
 Tiers, for each county (fips):
   1  Same county       a renewables group named on a record in the county
+  2  Same company      a renewables group named on a record about a project
+                       whose developer (project_developers.py, from a read
+                       source) has a dated project or queue request in the
+                       county; known_from is the later of the group's first
+                       record about that company and the company's first
+                       dated project in the county (data-centers' rule)
   3  Next door         a renewables group named on a record in a bordering
                        county (geo.neighbors, across state lines)
   4  Other development a data center group named on a record in the county
                        or a bordering county
-  Tier 2 (same company) is not built: renewables records carry no developer
-  name yet. A farther tier stays beside a closer one only if it was on record
+  A farther tier stays beside a closer one only if it was on record
   first, so a model can see the farther tier until the closer one appears.
   known_from is the date of the first record that put the group in that tier,
   with its source. It is the first record naming the group, never its
@@ -85,7 +90,7 @@ ACT_COLS = ["group_id", "group_name", "group_type", "date", "state", "fips", "sc
             "project", "source_url", "petition_signatures", "facebook", "website", "instagram",
             "petition_url", "industry", "technology", "record"]
 
-TIER_LABEL = {1: "Same county", 3: "Next door", 4: "Other development"}
+TIER_LABEL = {1: "Same county", 2: "Same company", 3: "Next door", 4: "Other development"}
 RENEWABLES, DATA_CENTER = "renewables", "data_center"
 
 GOVERNMENT = re.compile(
@@ -112,7 +117,7 @@ def build_activity(projects, candidates, dc_events, canonical=None):
     canonical = canonical or {}
     out, seen = [], set()
 
-    def add(name, date, state, fips, scope, project, url, industry, technology, record):
+    def add(name, date, state, fips, scope, project, url, industry, technology, record, company=""):
         if not is_group(name) or not date or not url:
             return
         k = gr.key(name)
@@ -122,7 +127,7 @@ def build_activity(projects, candidates, dc_events, canonical=None):
         seen.add(row_key)
         out.append({"group_id": gr.canonical_id(k), "group_name": canonical.get(k, name),
                     "group_type": "", "date": date, "state": state, "fips": fips, "scope": scope,
-                    "company": "", "project": project, "source_url": url,
+                    "company": company, "project": project, "source_url": url,
                     "petition_signatures": "", "facebook": "", "website": "", "instagram": "",
                     "petition_url": "", "industry": industry, "technology": technology,
                     "record": record})
@@ -132,14 +137,15 @@ def build_activity(projects, candidates, dc_events, canonical=None):
         rid = _s(r.get("id"))
         date = gr.iso_date(r.get("resolution_date")) or gr.iso_date(r.get("event_date_text"))
         info = {"date": date, "state": _s(r.get("state")).upper(), "fips": _s(r.get("county_fips")),
-                "project": _s(r.get("project_name")), "technology": _s(r.get("technology")), "record": rid}
+                "project": _s(r.get("project_name")), "technology": _s(r.get("technology")), "record": rid,
+                "company": _s(r.get("developer"))}
         for k in (_s(r.get("source_record_id")), rid):
             if k:
                 by_record[k] = info
         urls = gr.urls(r.get("group_sources"))
         for g in gr.split(r.get("opposition_groups")):
             add(g, date, info["state"], info["fips"], "local", info["project"], urls[0] if urls else "",
-                RENEWABLES, info["technology"], rid)
+                RENEWABLES, info["technology"], rid, info["company"])
     for r in candidates:
         if _s(r.get("access")) not in gr.READ_ACCESS:
             continue
@@ -148,7 +154,7 @@ def build_activity(projects, candidates, dc_events, canonical=None):
         if not info:
             continue
         add(_s(r.get("group_name")), info["date"], info["state"], info["fips"], "local", info["project"],
-            _s(r.get("group_source_url")), RENEWABLES, info["technology"], info["record"])
+            _s(r.get("group_source_url")), RENEWABLES, info["technology"], info["record"], info["company"])
     for r in dc_events:
         statewide = "statewide" in _s(r.get("jurisdiction")).lower()
         urls = gr.urls(r.get("source_urls"))
@@ -185,18 +191,22 @@ def group_facts(acts):
 
 # ---------------------------------------------------------------- tiers
 
-def build_tiers(acts, neighbors, county_name=None):
-    """neighbors: fips -> iterable of bordering fips."""
+def build_tiers(acts, neighbors, county_name=None, presence=None, dev_key=None):
+    """neighbors: fips -> iterable of bordering fips. presence: developer
+    key -> [{"fips", "date", "source", "project"}] (project_developers.presence);
+    dev_key: the same key function, for the company names on activity rows."""
+    presence = presence or {}
+    dev_key = dev_key or (lambda n: n.strip().lower())
     by, facts = group_facts(acts)
     county_name = county_name or (lambda f: f)
     rows = {}
 
-    def put(fips, g, tier, basis, a):
+    def put(fips, g, tier, basis, a, matched_on=""):
         key = (fips, g, tier)
         if key in rows and rows[key]["known_from"] <= a["date"]:
             return
         rows[key] = {"fips": fips, "group_id": g, "tier": tier, "tier_label": TIER_LABEL[tier],
-                     "basis": basis, "matched_on": "", "known_from": a["date"],
+                     "basis": basis, "matched_on": matched_on, "known_from": a["date"],
                      "known_from_source": a["source_url"], "industry": a["industry"]}
 
     for g, ga in by.items():
@@ -215,10 +225,27 @@ def build_tiers(acts, neighbors, county_name=None):
                 put(f, g, 4, "data center records in this county", first)
                 for nb in neighbors(f):
                     put(nb, g, 4, f"data center records in {county_name(f)}", first)
+        # Tier 2: the same company's projects elsewhere.
+        about = defaultdict(list)
+        for a in ga:
+            if a["industry"] == RENEWABLES:
+                for name in (x.strip() for x in a.get("company", "").split(";")):
+                    if name:
+                        about[(dev_key(name), name)].append(a)
+        for (k, name), ka in about.items():
+            gfirst = _first(ka)
+            per_county = defaultdict(list)
+            for p in presence.get(k, []):
+                per_county[p["fips"]].append(p)
+            for f, ps in per_county.items():
+                cfirst = min(ps, key=lambda p: (p["date"], p["source"]))
+                later = gfirst if gfirst["date"] >= cfirst["date"] else {
+                    "date": cfirst["date"], "source_url": cfirst["source"], "industry": RENEWABLES}
+                put(f, g, 2, f"{name}: {cfirst['project']}"[:200], later, matched_on=name)
 
     out = []
     for (f, g, t), r in sorted(rows.items()):
-        closer = [rows[(f, g, u)] for u in (1, 3) if u < t and (f, g, u) in rows]
+        closer = [rows[(f, g, u)] for u in (1, 2, 3) if u < t and (f, g, u) in rows]
         if any(c["known_from"] <= r["known_from"] for c in closer):
             continue
         out.append({**r, "group_name": facts[g]["group_name"]})
@@ -255,10 +282,10 @@ def summary(acts, county, state, facts):
             "data_center_groups": n_groups(DATA_CENTER), "activity_rows": len(acts),
             "tiers": tiers, "state_rows": len(state),
             "states": len({r["state"] for r in state}),
-            "not_built": "tier 2 (same company): renewables records carry no developer name"}
+            "developers_named": len({a["company"] for a in acts if a.get("company")})}
 
 
-def run(projects, candidates=None, dc_events=None, write=True):
+def run(projects, candidates=None, dc_events=None, write=True, presence=None):
     """Build and write every output. projects: the published contested
     projects after group_registry.hold_unsourced."""
     import geo
@@ -267,6 +294,9 @@ def run(projects, candidates=None, dc_events=None, write=True):
     canonical = {gr.key(r["canonical_name"]): r["canonical_name"]
                  for r in (read_csv(gr.REGISTRY_PATH) if gr.REGISTRY_PATH.exists() else [])}
     acts = build_activity(projects, candidates, dc_events, canonical)
+    import project_developers as pdv
+    alias = pdv.aliases()
+    pres = presence if presence is not None else pdv.presence(projects, alias=alias)
 
     def cname(f):
         try:
@@ -280,7 +310,7 @@ def run(projects, candidates=None, dc_events=None, write=True):
         except Exception:  # noqa: BLE001
             return []
 
-    county, facts = build_tiers(acts, nbrs, cname)
+    county, facts = build_tiers(acts, nbrs, cname, pres, lambda n: pdv.dev_key(n, alias))
     state = build_state(acts, facts)
     summ = summary(acts, county, state, facts)
     if write:
@@ -299,7 +329,7 @@ def selftest() -> int:
     projects = [
         {"id": "p1", "source_record_id": "REC-1", "state": "KY", "county_fips": "21181", "project_name": "Alpha Solar",
          "technology": "solar", "event_date_text": "March 2024", "opposition_groups": "Save Our Farms; Nicholas County Fiscal Court",
-         "group_sources": "https://news.example/a"},
+         "group_sources": "https://news.example/a", "developer": "Acme Wind"},
         {"id": "p2", "source_record_id": "REC-2", "state": "KY", "county_fips": "21017", "project_name": "Beta Solar",
          "technology": "solar", "event_date_text": "2025-06-01", "opposition_groups": "Save Our Farms",
          "group_sources": "https://news.example/b"},
@@ -329,7 +359,9 @@ def selftest() -> int:
     checks.append(("unread candidate left out", "Unread Group" not in names))
     checks.append(("month date kept", any(a["date"] == "2024-03" for a in acts)))
     nb = {"21181": ["21017"], "21017": ["21181", "21097"], "21111": []}
-    county, facts = build_tiers(acts, lambda f: nb.get(f, []))
+    pres = {"acme wind": [{"fips": "21500", "date": "2020-01", "source": "https://q.example/1", "project": "Q1"},
+                          {"fips": "21600", "date": "2025-01", "source": "https://q.example/2", "project": "Q2"}]}
+    county, facts = build_tiers(acts, lambda f: nb.get(f, []), presence=pres)
     get = {(r["fips"], r["group_name"], r["tier"]): r for r in county}
     sof = "Save Our Farms"
     checks.append(("tier 1 in its own county", (("21181", sof, 1) in get) and get[("21181", sof, 1)]["known_from"] == "2024-03"))
@@ -342,6 +374,13 @@ def selftest() -> int:
     checks.append(("data center group is tier 4", ("21181", "Stop The Data Center", 4) in get))
     checks.append(("statewide record places no county", not any(r["group_name"] == "Kentucky Resources Council"
                                                               for r in county)))
+    checks.append(("activity names the company", any(a["company"] == "Acme Wind" for a in acts)))
+    checks.append(("tier 2 dated by the group when the company came first",
+                   get.get(("21500", sof, 2), {}).get("known_from") == "2024-03"))
+    checks.append(("tier 2 dated by the company when it came later",
+                   get.get(("21600", sof, 2), {}).get("known_from") == "2025-01"
+                   and get[("21600", sof, 2)]["known_from_source"] == "https://q.example/2"))
+    checks.append(("tier 2 names the company", get.get(("21500", sof, 2), {}).get("matched_on") == "Acme Wind"))
     state = build_state(acts, facts)
     checks.append(("state file: two counties", any(r["group_name"] == sof and r["state"] == "KY" for r in state)))
     checks.append(("state file: statewide record", any(r["group_name"] == "Kentucky Resources Council" for r in state)))

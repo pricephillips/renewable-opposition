@@ -1,0 +1,51 @@
+{
+  "_comment": [
+    "Settings for tracking local opposition (docs/opposition_groups.md, docs/county_opposition_measures.md).",
+    "developer_aliases: a developer name key (scripts/project_developers.py dev_key) -> the one name used for",
+    "that company. Add a line only when a read source names both forms as the same company.",
+    "not_groups: words that mark a name in a record's text as a public body, a utility or a business, so",
+    "scripts/group_leads.py does not list it as a group lead. Names a source already attaches to a project",
+    "as opposition groups are not filtered by these words.",
+    "group_leads.per_run: leads the daily routine may read in one run, if Price adds the worklist to it.",
+    "measures: the as-of dates the county measures are cut at. Nothing here names a place or a technology."
+  ],
+  "developer_aliases": {
+    "nextera energy resources": "NextEra Energy Resources",
+    "nextera energy": "NextEra Energy Resources",
+    "edf renewables development": "EDF Renewables",
+    "edf renewables": "EDF Renewables",
+    "edf renewables north america": "EDF Renewables",
+    "rwe clean energy": "RWE Clean Energy",
+    "rwe solar development": "RWE Clean Energy",
+    "rwe renewables americas": "RWE Clean Energy",
+    "apex clean energy": "Apex Clean Energy",
+    "invenergy": "Invenergy",
+    "invenergy wind development": "Invenergy",
+    "invenergy solar development": "Invenergy"
+  },
+  "not_groups": [
+    "\\b(?:town|township|city|county|village|borough|parish|tribal|general|state|regional|municipal|common|legislative) council\\b",
+    "\\bcouncil of\\b",
+    "\\bsit(?:e|ing) (?:evaluation )?(?:council|committee|board)\\b",
+    "\\benergy facility\\b",
+    "\\bcoastal resources\\b",
+    "\\b(?:zoning|development|administration|advisory|siting|planning|executive|finance|steering|judiciary|futures) committee\\b",
+    "\\bcommittee of\\b",
+    "\\bcity council\\b",
+    "^(?:the )?(?:council|committee|group|association|coalition|alliance)$",
+    "\\belectric (?:association|cooperative|membership)\\b",
+    "\\b(?:energy|power|utility|wind|solar) group\\b",
+    "\\bmineral council\\b",
+    "\\bmanufacturers association\\b",
+    "\\bhistoric preservation$",
+    "^national historic preservation\\b",
+    "\\brural preservation$",
+    "^historic preservation\\b",
+    "\\bbureau of\\b",
+    "\\bboard of\\b",
+    "\\bcommission\\b",
+    "\\b(?:director|mayor|chair|president)\\b"
+  ],
+  "group_leads": {"per_run": 6},
+  "measures": {"as_of": ["2020-12-31", "2022-12-31", "today"]}
+}
