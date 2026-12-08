@@ -109,6 +109,7 @@ published as a download, or internal with a reason.
 | `data/processed/contested_projects.json` | processed-data.js |
 | `data/processed/county_briefs.csv` | downloads: plain-English county briefs, one row per bullet or section line (scripts/county_briefs.py publish); the client builder reads it |
 | `data/processed/county_briefs.json` | downloads: the same, one brief per county, with the briefs held back and why |
+| `data/processed/county_opposition_measures.csv` | downloads: counts of local opposition by county as of set dates: contested projects, lawsuits, petitions, protests, local restrictions and named groups (scripts/county_opposition_measures.py, docs/county_opposition_measures.md) |
 | `data/processed/county_summary.csv` | downloads: one row per county; the dashboard reads data/db/county_summary.json instead |
 | `data/processed/county_summary.json` | downloads: the same, one record per line |
 | `data/processed/county_typology.csv` | internal: one category per county read off the published data (scripts/county_typology.py); the county-analyst agent and /analyze-counties read it, no page does yet |
@@ -141,6 +142,4 @@ published as a download, or internal with a reason.
 | `data/snapshots/headline_history.csv` | downloads: the headline figures by day; the dashboard reads data/db/history.json, built from it |
 | `data/snapshots/manifest.csv` | national-dashboard.js |
 
-131 outputs; 1 finding(s).
-
-- stale entry: downloads lists data/processed/county_opposition_measures.csv, which is not in the repository
+132 outputs; 0 finding(s).
