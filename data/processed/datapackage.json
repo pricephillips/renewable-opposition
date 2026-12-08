@@ -618,6 +618,16 @@
             "description": "Severe renewables-only restriction instruments for the same technology in any county the project touches. A fact about the county, not a link between the records."
           },
           {
+            "name": "developer",
+            "type": "string",
+            "description": "The company a read source names as the project's developer, semicolon-separated (data/review/project_developers.csv)."
+          },
+          {
+            "name": "developer_sources",
+            "type": "string",
+            "description": "The sources that name the developer, semicolon-separated."
+          },
+          {
             "name": "resolution_url",
             "type": "string",
             "description": "The document a reviewer's outcome resolution rests on (data/review/outcome_resolutions.csv)."
@@ -1551,7 +1561,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "description": "Opposition groups named in the records, with the sources that name them.",
-      "rows": 803,
+      "rows": 812,
       "schema": {
         "fields": [
           {

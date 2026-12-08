@@ -1,6 +1,6 @@
 ---
 name: record-editor
-description: "Editing. The only agent that writes the review files. Give it reconciled packets (both readings agree), triage decisions, case readings, county-check drafts or reviewer verdicts, and it applies exactly what they say to data/review/ (restriction_sources, status_resolutions, date_resolutions, outcome_resolutions, verification_log, examination_log, queue, cases_candidates, negative_checks, place_overrides, group_candidates), appending to notes and signing every change, then checks its own diff with scripts/review_lint.py. It has no web access, so it cannot add a fact no reader saw. Use it after the readers and the blind-reviewer, before the qc-auditor."
+description: "Editing. The only agent that writes the review files. Give it reconciled packets (both readings agree), triage decisions, case readings, county-check drafts or reviewer verdicts, and it applies exactly what they say to data/review/ (restriction_sources, status_resolutions, date_resolutions, outcome_resolutions, verification_log, examination_log, queue, cases_candidates, negative_checks, place_overrides, group_candidates, project_developers), appending to notes and signing every change, then checks its own diff with scripts/review_lint.py. It has no web access, so it cannot add a fact no reader saw. Use it after the readers and the blind-reviewer, before the qc-auditor."
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 color: green
@@ -19,7 +19,7 @@ The hand-kept review files under `data/review/`: `restriction_sources.csv`,
 `status_resolutions.csv`, `date_resolutions.csv`, `outcome_resolutions.csv`, `verification_log.csv`,
 `examination_log.csv`, `queue.csv`,
 `cases_candidates.csv`, `negative_checks.csv`, `place_overrides.csv`,
-`group_candidates.csv`, `state_policies_candidates.csv`,
+`group_candidates.csv`, `project_developers.csv`, `state_policies_candidates.csv`,
 `state_bill_leads.csv` (its review columns only),
 `nrel_sample_review.csv`, `development_resolutions.csv`, `queue_match_resolutions.csv`, and packets under `.packets/`. Never a worklist,
 `data/processed/`, a seed, code, config or docs (the lane hook refuses them).

@@ -123,7 +123,7 @@ published as a download, or internal with a reason.
 | `data/processed/operations_summary.md` | internal: the same, for a reader |
 | `data/processed/opposition_group_activity.csv` | downloads: each opposition group's dated records, renewables and data center (scripts/opposition_groups.py, docs/opposition_groups.md) |
 | `data/processed/opposition_groups.csv` | downloads: one row per opposition group: first and last record, counties, states, industries |
-| `data/processed/opposition_groups_county.csv` | downloads: opposition groups by county and tier (same county, next door, other development), with the date each was first on record |
+| `data/processed/opposition_groups_county.csv` | downloads: opposition groups by county and tier (same county, same company, next door, other development), with the date each was first on record |
 | `data/processed/opposition_groups_state.csv` | downloads: opposition groups active in two or more counties of a state, or statewide |
 | `data/processed/opposition_groups_summary.json` | downloads: counts of opposition groups by tier |
 | `data/processed/plants.csv` | downloads: EIA-860M solar, wind and storage plants with a place; the client portal's renewables project map reads it through the data-centers builder |
@@ -141,4 +141,6 @@ published as a download, or internal with a reason.
 | `data/snapshots/headline_history.csv` | downloads: the headline figures by day; the dashboard reads data/db/history.json, built from it |
 | `data/snapshots/manifest.csv` | national-dashboard.js |
 
-131 outputs; 0 finding(s).
+131 outputs; 1 finding(s).
+
+- stale entry: downloads lists data/processed/county_opposition_measures.csv, which is not in the repository

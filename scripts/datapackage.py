@@ -182,6 +182,8 @@ DESCRIPTIONS = {
     "area_acres": "Project area in acres, as the source gives it.",
     "opposition_groups": "Named opposition groups, semicolon-separated; published only with a source.",
     "group_sources": "The articles that name the groups, semicolon-separated.",
+    "developer": "The company a read source names as the project's developer, semicolon-separated (data/review/project_developers.csv).",
+    "developer_sources": "The sources that name the developer, semicolon-separated.",
     "facility_capacity_mw": "The matched plant's capacity in the federal inventory.",
     "facility_year": "The matched plant's operating or planned year in the inventory.",
     "facility_latitude": "The matched plant's coordinates in the inventory.",
