@@ -1,0 +1,67 @@
+{
+  "registered": "2026-12-09",
+  "counts": {
+    "projects": 55,
+    "events": 50,
+    "censored": 5,
+    "blocked": 19,
+    "advanced": 31,
+    "left_out": {
+      "no_announcement": 459,
+      "decided_no_usable_date": 3,
+      "no_activity_after_announcement": 62
+    }
+  },
+  "km_median_days": 2450,
+  "km_median_low": 2165,
+  "km_median_high": 2830,
+  "naive_median_days": 2375,
+  "median_blocked_days": 2175,
+  "median_advanced_days": 2528,
+  "logrank": {
+    "chi2": 0.09,
+    "p": 0.7645
+  },
+  "cox": {
+    "fit": true,
+    "inputs": [
+      "tech_wind",
+      "tech_storage",
+      "log_queue_capacity_mw",
+      "log_pop_density"
+    ],
+    "per": "one standard deviation",
+    "hazard_ratios": {
+      "tech_wind": {
+        "hazard_ratio": 0.83,
+        "low": 0.632,
+        "high": 1.091
+      },
+      "tech_storage": {
+        "hazard_ratio": 1.151,
+        "low": 0.844,
+        "high": 1.57
+      },
+      "log_queue_capacity_mw": {
+        "hazard_ratio": 0.962,
+        "low": 0.763,
+        "high": 1.212
+      },
+      "log_pop_density": {
+        "hazard_ratio": 0.892,
+        "low": 0.67,
+        "high": 1.187
+      }
+    },
+    "cv_concordance": {
+      "median": 0.527,
+      "folds": [
+        0.75,
+        0.512,
+        0.436,
+        0.622,
+        0.527
+      ]
+    }
+  }
+}

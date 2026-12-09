@@ -1,0 +1,35 @@
+{
+  "_comment": [
+    "Pre-registration for the time-to-decision (survival) model (scripts/survival_model.py, docs/survival_model.md).",
+    "The renewables counterpart of data-centers survival_model.py. Its event rule, censoring, date rules, Cox penalty, event floor and cross-validation are carried over.",
+    "Committed before the first fit. Only frame counts had been looked at: on 2026-12-09, 51 decided projects (32 advanced, 19 blocked) had both an announcement date and a decision date at month precision or finer.",
+    "A change after the first fit is a dated amendment appended below with its reason, never an edit in place."
+  ],
+  "registered": "2026-12-09",
+  "asked_by": "Price, 2026-12-08: 'Keep building out the renewable model, use the dc one as a template'.",
+  "purpose": "Describe how long contested solar, wind and storage projects take from announcement to a final local decision, using pending projects as censored cases instead of dropping them. Internal only, not causal, never multiplied into a cost.",
+  "anchor": {
+    "announced_date": "the earliest request date of the project's agreed Queued Up interconnection requests (a strong match in data/reference/queue_matches.csv), the same anchor as the landmark model. Never inferred.",
+    "decision_date": "resolution_date on the published contested project. A month date is floored to the 1st (up to 30 days of error); a year-only date is too coarse and the project is left out of the time axis."
+  },
+  "event": "outcome blocked_confirmed or advanced_confirmed with a decision date: the project reached a confirmed final decision.",
+  "censored": "every other project with an announcement date (pending, unverified, needs review), observed from the announcement to its last known activity: the latest dated record of the project (its event date, its resolution date, its group activity or a read organizing action), floored as above. A project whose last activity is not after the announcement is left out.",
+  "excluded": "projects with no announcement date, and decided projects with no usable decision date (listed by the landmark model's worklists).",
+  "estimators": [
+    "Kaplan-Meier survival of time to a confirmed decision, overall, with a 90% interval (Greenwood).",
+    "Among confirmed decisions only: time to decision for blocked against advanced projects, with a log-rank test.",
+    "A Cox proportional-hazards model with a ridge penalty of 0.5 on standardized inputs, Breslow ties, fit only when the frame holds at least 25 events. Concordance index from 5-fold cross-validation (seed 20261209)."
+  ],
+  "cox_inputs": [
+    {"name": "tech_wind", "rule": "technology includes wind"},
+    {"name": "tech_storage", "rule": "technology includes battery_storage"},
+    {"name": "log_queue_capacity_mw", "rule": "log(1 + queue_capacity_mw of the match)"},
+    {"name": "log_pop_density", "rule": "log(1 + pop_density_sqmi), data/reference/county_covariates.csv"}
+  ],
+  "min_events_for_cox": 25,
+  "penalizer": 0.5,
+  "folds": 5,
+  "seed": 20261209,
+  "reading": "A hazard ratio above 1 means projects with that input reached a confirmed decision sooner, in either direction. It describes an association in this record, never a cause, and says nothing about whether a project was blocked.",
+  "amendments": []
+}
