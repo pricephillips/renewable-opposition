@@ -1,0 +1,35 @@
+id,source_record_id,project_name,state,county,outcome,announced_date,decision_date_text,queue_project_ids,source_url
+con_a1a6ea95bb,S26P-3889,Granite Mountain Wind Energy Project,CA,San Bernardino County,blocked_confirmed,2006-10-10,2013-08,caiso:135,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_c6ead5bc53,S26P-3983,Lone Oak Solar,IN,Madison County,blocked_confirmed,2017-08-01,2025-05,pjm:ad1-043,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_6601f49b6f,REC-0281,Ocean Wind 1,NJ,Cape May County; Ocean County,blocked_confirmed,2018-05-23,2024-01,pjm:ae1-020;pjm:ae1-104,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_fd8ac5329d,S26P-4166,Columbia Solar,NY,Herkimer County,blocked_confirmed,2019-05-28,2025-05,nyiso:857,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_85f3765dd5,S26P-4179,Lighthouse Wind Project,NY,Niagara County; Orleans County,blocked_confirmed,2014-06-30,2022-09,nyiso:445,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_2c16b74f26,S26P-4202,Birch Solar Project,OH,Allen County; Auglaize County,blocked_confirmed,2019-09-20,2025-01,pjm:af1-164,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_0b72ea9a87,REC-0433,Bluegrove Wind Project,TX,Clay County,blocked_confirmed,2016-10-18,2019-01,ercot:18inr0044,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_27bceb8c04,REC-0024,Aramis Solar Project,CA,Alameda County,advanced_confirmed,2017-05-01,2026-08,caiso:1349,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_92e4cd9736,REC-0025,Aratina Solar Center,CA,Kern County,advanced_confirmed,2019-04-15,2026-08,caiso:1604,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_7c516340ae,S26P-3898,Mulqueeney Ranch Wind Repowering Project,CA,Alameda County,advanced_confirmed,2016-05-02,2026-05,caiso:1277;caiso:1459,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_3f85f07642,S26P-3901,Panoche Valley Solar Farm,CA,San Benito County,advanced_confirmed,2011-03-31,2018-01,caiso:829,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_37179879f8,REC-0085,Alta Wind Farm,IL,De Witt County,advanced_confirmed,2016-03-31,2023,pjm:ab2-070,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_c4ae6b93fe,S26P-3967,Top Hat Wind Project,IL,Logan County,advanced_confirmed,2016-09-01,2025-12,pjm:ac1-053,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_a01883c584,S26P-3974,Elkhart County Solar Project,IN,Elkhart County,advanced_confirmed,2019-03-30,2026-03,pjm:ae2-323,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_07787373eb,REC-0180,Dan’s Mountain Wind Farm,MD,Allegany County,advanced_confirmed,2007-03-20,2025-05,pjm:s14,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_345f560f77,REC-0184,Ripley Road Solar Project,MD,Charles County,advanced_confirmed,2017-03-24,2023-04,pjm:ac2-120,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_2f8fa304b7,S26P-4045,Bull Hill Wind Project,ME,Hancock County,advanced_confirmed,2009-11-04,2012-10,iso-ne:317,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_d072b078d9,S26P-4054,Passadumkeag Wind Project,ME,Penobscot County,advanced_confirmed,2011-02-24,2016-07,iso-ne:357,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_d94ff6b2aa,S26P-4056,Saddleback Ridge Wind Farm,ME,Franklin County,advanced_confirmed,2008-12-18,2014-12,iso-ne:287,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_e9675e5fe6,REC-0268,Antrim Wind Project,NH,Hillsborough County,advanced_confirmed,2015-03-02,2019,iso-ne:543,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_81e9f94eb3,REC-0270,Granite Reliable Wind Farm,NH,Coos County,advanced_confirmed,2006-08-09,2012-02,iso-ne:166,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_d6604dd7ee,S26P-4158,Alle-Catt Wind Farm,NY,Allegany County; Cattaraugus County; Wyoming County,advanced_confirmed,2017-01-04,2026-09,nyiso:596,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_4b99837cc8,S26P-4162,Bluestone Wind Farm,NY,Broome County,advanced_confirmed,2016-09-21,2023-10,nyiso:579~a81f1427;nyiso:579~eafd5615,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_47a240f156,S26P-4165,Cassadaga Wind Project,NY,Chautauqua County,advanced_confirmed,2012-07-19,2021-07,nyiso:387~34342194;nyiso:387~7c5e75b3,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_ddc69b564b,S26P-4203,Border Basin Solar Farm,OH,Hancock County,advanced_confirmed,2018-09-25,2026-08,pjm:ae1-146,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_9220d499e5,S26P-4214,Great Bend Solar,OH,Meigs County,advanced_confirmed,2016-10-01,2025-12,pjm:ac1-082,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_6d4269c691,S26P-4226,Yellow Wood Solar,OH,Clinton County,advanced_confirmed,2019-03-21,2023-06,pjm:ae2-221,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_f1643b94f4,REC-0385,Dover Solar I Project,PA,York County,advanced_confirmed,2019-03-20,2022-06,pjm:ae2-211;pjm:af1-057,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_e1903d5b37,S26P-4251,Laurel Hill Wind,PA,Lycoming County,advanced_confirmed,2003-02-25,2012-09,pjm:k02,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_84e14a7d48,S26P-4373,Lane City Wind Project,TX,Wharton County,advanced_confirmed,2021-04-26,2025-10,ercot:22inr0517,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_77cf655ca9,S26P-4322,Rocky Forge Wind,VA,Botetourt County,advanced_confirmed,2014-08-19,2026-06,pjm:aa1-038,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_7d53e55757,S26P-4324,Spotsylvania Solar Energy Center,VA,Spotsylvania County,advanced_confirmed,2016-10-31,2020-09,pjm:ac1-158,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_cdd04634b3,REC-0445,Kingdom Community Wind Project,VT,Orleans County,advanced_confirmed,2009-09-15,2012-11,iso-ne:311,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_8739010dea,REC-0473,Beech Ridge Wind Farm,WV,Greenbrier County,advanced_confirmed,2015-10-30,2010-01,pjm:ab1-150,https://scholarship.law.columbia.edu/sabin_climate_change/280/
