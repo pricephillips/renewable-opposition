@@ -68,6 +68,7 @@ import group_registry  # noqa: E402
 import opposition_groups  # noqa: E402
 import project_developers  # noqa: E402
 import county_opposition_measures  # noqa: E402
+import opposition_intensity  # noqa: E402
 import group_leads  # noqa: E402
 import headline_metrics  # noqa: E402
 import negative_checks  # noqa: E402
@@ -418,6 +419,8 @@ def main() -> int:
     print(f"Group leads: {leads} group name(s) in record text to read for a source")
     cm = county_opposition_measures.run(datasets)
     print(f"County opposition measures: {cm} county row(s) with any record")
+    oi = opposition_intensity.run(datasets)
+    print(f"Opposition intensity: {oi} sourced count(s) of people taking part")
 
     archive = archived_urls()
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)

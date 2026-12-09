@@ -52,6 +52,7 @@
     "data/processed/opposition_groups_state.csv": "opposition groups active in two or more counties of a state, or statewide",
     "data/processed/opposition_groups_summary.json": "counts of opposition groups by tier",
     "data/processed/county_opposition_measures.csv": "counts of local opposition by county as of set dates: contested projects, lawsuits, petitions, protests, local restrictions and named groups (scripts/county_opposition_measures.py, docs/county_opposition_measures.md)",
+    "data/processed/opposition_intensity.csv": "counts of people taking part in local opposition (turnout, speakers, comments, petition signatures, group members), each quoted from a published record's text with its source (scripts/opposition_intensity.py, docs/opposition_intensity.md)",
     "data/processed/datapackage.json": "the Frictionless data package: every table, its fields and what they mean",
     "data/processed/headline_metrics.md": "the headline numbers as prose; the JSON twin feeds the pages",
     "data/snapshots/headline_history.csv": "the headline figures by day; the dashboard reads data/db/history.json, built from it"

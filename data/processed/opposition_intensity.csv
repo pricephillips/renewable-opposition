@@ -1,0 +1,57 @@
+record_id,record_kind,state,county_fips,technology,record_date,kind,value,bound,phrase,from_field,source_url
+con_00e5418481,contested_project,WY,56025,solar;battery_storage,2025,speakers,24,vague,dozens of area residents spoke,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_0703fdd11f,contested_project,IN,18103,wind,2018,petition_signatures,900,exact,900 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_087a407786,contested_project,MO,,transmission,2024,group_members,600,exact,600 followers,description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_11f2b2ffd3,contested_project,KS,20045,solar,2024,comments,50,about,approximately 50 comments,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_18be77447d,contested_project,NY,36085,battery_storage,2025,petition_signatures,1700,at_least,"over 1,700 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_1a4c5a893c,contested_project,NJ,34033,wind,2024,turnout,100,at_least,more than 100 people attended,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_1abf6f2024,contested_project,MI,26103,solar,2020,petition_signatures,800,at_least,over 800 signatures,description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_1eda9ada27,contested_project,RI,44009,solar,2019,turnout,100,at_least,over 100 residents showed up,description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_2006ea65be,contested_project,CA,06067,solar;battery_storage,2025,speakers,150,at_least,over 150 speakers,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_2006ea65be,contested_project,CA,06067,solar;battery_storage,2025,speakers,24,vague,Dozens of attendees spoke,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_21e7d9c759,contested_project,AR,05015,wind,2024,petition_signatures,1000,at_least,"over 1,000 verified signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_2279efb258,contested_project,NE,31185,solar,2023,turnout,100,at_least,over 100 residents attended,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_28067d96ce,contested_project,VA,51119,solar,2025,petition_signatures,440,at_least,over 440 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_28067d96ce,contested_project,VA,51119,solar,2025,turnout,100,at_least,Over 100 local residents attended,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_2a93313d10,contested_project,WI,55097,solar;battery_storage,2024,comments,400,at_least,over 400 comments,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_2f8a3e5ff8,contested_project,WY,56001,wind,2024,petition_signatures,45,at_least,Over 45 residents signed,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_309b5aae14,contested_project,OH,39029,solar,2024,group_members,400,at_least,over 400 members,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_36206c20c8,contested_project,NV,32003,solar,2025,petition_signatures,4710,exact,"4,710 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_3bdea3bf87,contested_project,GA,13021,solar,2022,petition_signatures,400,exact,400 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_3ff7839c1e,contested_project,PA,42071,solar,2023,petition_signatures,950,exact,950 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_41458a9399,contested_project,MS,28073,solar,2023,petition_signatures,336,exact,336 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_457d2d1d11,contested_project,MI,26139,solar,2026,turnout,200,at_least,over 200 people attended,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_5107a9a22e,contested_project,MA,25001,solar,2025,petition_signatures,3500,at_least,"over 3,500 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_60dc3e68f1,contested_project,WA,53075,wind,2026,petition_signatures,3500,at_least,"over 3,500 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_64db4c3f35,contested_project,IN,18127,solar,2023,petition_signatures,2472,exact,"2,472 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_65a8c56898,contested_project,TX,48149,wind,2024,turnout,140,at_least,over 140 local residents attended,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_685347ee3d,contested_project,OK,40081,wind,2024,group_members,2000,at_least,"more than 2,000 members",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_8a46926dc6,contested_project,VT,50001,solar,2024,petition_signatures,300,about,approximately 300 people had signed,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_8e748ebb88,contested_project,GA,13153,solar,2024,speakers,25,at_least,more than 25 people spoke,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_90fe7f3f2a,contested_project,CA,06073,battery_storage,2023,petition_signatures,5000,about,"approximately 5,000 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_92e4cd9736,contested_project,CA,06029,solar;battery_storage,2021,petition_signatures,51000,exact,"51,000 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_9a0d099b1d,contested_project,NE,31031,wind,2023,group_members,500,exact,500 members,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_ab7195b98b,contested_project,IN,18037,solar;battery_storage,2025,petition_signatures,200,at_least,over 200 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_b36104b40d,contested_project,IA,19193,wind,2022,petition_signatures,700,at_least,over 700 residents signed,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_b4a9fcdfeb,contested_project,WA,53039,wind,2023,comments,400,at_least,Over 400 public comments,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_b9a2dc6c7a,contested_project,OR,41025,wind,2011,comments,250,about,about 250 public comments,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_bc17b29fac,contested_project,PA,42049,solar,2024,petition_signatures,280,at_least,over 280 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_bdcedbbcf1,contested_project,AL,01039,solar,2023,petition_signatures,80,exact,80 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_be43533cdb,contested_project,CT,,solar,2026,petition_signatures,2223,exact,"2,223 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_bfda7ec57b,contested_project,TX,48159,solar;battery_storage,2024,petition_signatures,1100,at_least,"More than 1,100 residents signed",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_c4ae6b93fe,contested_project,IL,17107,wind,2022,petition_signatures,1000,at_least,"over 1,000 people had signed",description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_cc2b298081,contested_project,OK,40047,solar;battery_storage,2023,rally,100,exact,100 people protested,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_cf1a7831d9,contested_project,MD,24031,solar,2024,comments,140,at_least,over 140 letters,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_cfc5774b7a,contested_project,KY,21151,solar,2021,petition_signatures,387,exact,387 signatures,description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_d072b078d9,contested_project,ME,23019,wind,2014,turnout,150,at_least,attracted over 150 attendees,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_dd3dca54fa,contested_project,IN,18077,solar,2025,petition_signatures,400,exact,400 signatures,description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_dfbf01f1ad,contested_project,MS,28049,solar;battery_storage,2025,petition_signatures,1000,at_least,"over 1,000 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_e2a1c5e080,contested_project,MA,25017,solar,2023,petition_signatures,491,exact,491 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_f88520098c,contested_project,MI,26049,solar,2022,petition_signatures,200,at_least,over 200 signatures,description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_fadc9fbe4a,contested_project,NE,31155,solar,2021,petition_signatures,500,exact,500 signatures,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_fcb9982674,contested_project,NY,36041,battery_storage,2024,petition_signatures,27000,at_least,"over 27,000 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+con_fe6a4f2a28,contested_project,NY,36003,solar,2024,petition_signatures,100,at_least,more than 100 people signed,long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+res_35efeb1fb2,restriction,NY,,battery_storage,2026-03,turnout,160,at_least,more than 160 residents attended,description,https://github.com/mjbommar/moratorium-data-2026/blob/main/data/moratorium_inventory.csv
+res_8c04d9587b,restriction,ME,,battery_storage,2026-07-08,turnout,60,about,roughly 60 residents attended,description,https://github.com/mjbommar/moratorium-data-2026/blob/main/data/moratorium_inventory.csv
+res_a26caa37c0,restriction,OH,39139,wind,2025,petition_signatures,3380,exact,"3,380 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
+res_d348ad349e,restriction,OH,39139,solar,2025,petition_signatures,3380,exact,"3,380 signatures",long_description,https://scholarship.law.columbia.edu/sabin_climate_change/280/
