@@ -1,6 +1,6 @@
 # Operations summary
 
-Generated 2026-12-08 by `scripts/operations_summary.py`. Every number counts rows another module wrote; check it against the file named in the key.
+Generated 2026-12-09 by `scripts/operations_summary.py`. Every number counts rows another module wrote; check it against the file named in the key.
 
 ## Published
 
@@ -78,4 +78,4 @@ Last error by source: gdelt_renewable_news (2026-12-08: 429 Client Error: Too Ma
 
 ## History and archive
 
-237 snapshot rows over 5 published files; 30 headline changes recorded (2026-09-29 to 2026-12-04). Sources: 96, of which 58 have an Internet Archive snapshot.
+238 snapshot rows over 5 published files; 30 headline changes recorded (2026-09-29 to 2026-12-04). Sources: 96, of which 58 have an Internet Archive snapshot.
