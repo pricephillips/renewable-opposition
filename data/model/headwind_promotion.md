@@ -13,6 +13,10 @@ A pass changes nothing by itself: the monthly job opens an issue, and the regist
 |---|---:|---:|---:|---|---|---|---|
 | in_cropland_share | 0 | 0.0074 | 0.0008 | 4, 4 | yes | none | no |
 | in_land_value_acre | 0 | -0.0009 | 0.0012 | 4, 4 | no | none | no |
+| in_opp_conflicts | 0 | 0.0042 | 0.0059 | 4, 4 | yes | none | no |
+| in_opp_strong_tactics | 0 | 0.0009 | 0.0011 | 4, 4 | yes | none | no |
+| in_opp_groups_same_county | 0 | -0.0006 | 0.0014 | 4, 4 | no | none | no |
+| in_opp_groups_next_door | 0 | -0.0004 | 0.0012 | 4, 4 | yes | none | no |
 
 ## The pool's coefficients by test year
 
