@@ -1,0 +1,11 @@
+trigger,label,level,grade,hits,triggered,hit_rate,base_rate,rate_ratio,ratio_low,ratio_high,recall,lead_years
+local_standard,A local siting standard (severity 2) enacted in the county in the last two years,county,C,21,757,0.0277,0.011,1.003,0.664,1.406,0.0602,1.0
+neighbor_severe,A bordering county had a severe rule enacted in the last year,county,B,72,1756,0.041,0.0096,1.373,1.031,1.711,0.2063,1.0
+state_severe,Another county in the state had a severe rule enacted in the last year,state,A,260,12907,0.0201,0.005,2.997,2.477,3.71,0.745,1.0
+contested_project,A contested project on record in the county in the last year,county,C,10,221,0.0452,0.0112,2.026,0.969,3.409,0.0287,1.0
+strong_tactic,"A lawsuit, petition or referendum drive, or protest over a project in the county in the last two years",county,C,8,159,0.0503,0.0112,2.321,0.971,3.687,0.0229,2.0
+named_group,A named local opposition group in the county known by the origin,county,D,2,101,0.0198,0.0114,1.785,0.637,5.553,0.0057,6.5
+queue_new,"A solar, wind or storage interconnection request in the county in the last year",county,A,138,7247,0.019,0.009,1.722,1.362,2.084,0.3954,1.0
+queue_large,A request of 300 MW or more in the county in the last year,county,A,29,1384,0.021,0.0109,1.502,1.047,2.028,0.0831,1.0
+state_siting_law,A state siting law enacted in the last year,,untested,,,,,,,,,
+pending_moratorium,A moratorium proposed at the county,,untested,,,,,,,,,
