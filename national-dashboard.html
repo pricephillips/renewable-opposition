@@ -440,6 +440,10 @@
     .tile .value { font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.375rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
     .tile .value .of { font-size: 0.5em; font-weight: 500; color: var(--color-text-muted); letter-spacing: 0; }
     .tile .sub { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.4; }
+    details.tile-more { margin-top: var(--space-1); }
+    details.tile-more summary { cursor: pointer; color: var(--color-primary); font-weight: 600; width: fit-content; min-height: 24px; display: flex; align-items: center; }
+    details.tile-more summary:hover { color: var(--color-primary-hover); }
+    details.tile-more p { margin: var(--space-1) 0 0; }
     /* Each tile's label, figure, meter and sub-line share rows with its
        neighbours', so the figures line up even when a label wraps. */
     @supports (grid-template-rows: subgrid) {
