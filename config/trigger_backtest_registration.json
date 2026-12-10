@@ -1,0 +1,48 @@
+{
+  "_comment": [
+    "Pre-registration for the trigger backtest (scripts/trigger_backtest.py, docs/trigger_backtest.md).",
+    "The renewables counterpart of data-centers trigger_backtest.py (registered there 2026-12-03). Its measures, strata, bootstrap and evidence grades are carried over. The unit is a county-year, not a county-month, because most renewables rules are dated to the year.",
+    "Committed before the first run. A change after it is a dated amendment appended below with its reason, never an edit in place.",
+    "A trigger kind is one entry in triggers: its id must be one the script knows (scripts/trigger_backtest.py, CONDITIONS). A trigger whose history is not on file goes in untested with the reason."
+  ],
+  "registered": "2026-12-09",
+  "asked_by": "Price, 2026-12-08: 'Keep building out the renewable model, use the dc one as a template'; 2026-12-09: 'continue with all levels of improvement, back and front end'.",
+  "purpose": "For each kind of early sign, describe how often a county's first severe local rule followed within the year, against counties without the sign. Past association only: never causal, never a county-specific chance, nothing reaches a client or a page.",
+  "unit": "a county-year (county, Y). The origin is the end of year Y - 1. Every trigger reads only records dated in Y - 1 or earlier.",
+  "at_risk": "a county in data/reference/county_covariates.csv with no severe rule (severity 3 or 4) dated before Y, and none on record without a year (its timing is unknown). The same frame as the Headwind Model's yearly panel (scripts/headwind_forward.py, first_severe).",
+  "outcome": "the county's first severe rule is dated in year Y (any local government in the county, as the Headwind label counts it).",
+  "years": {"first": 2015, "last": 2025},
+  "triggers": [
+    {"id": "local_standard", "years_back": 2, "label": "A local siting standard (severity 2) enacted in the county in the last two years"},
+    {"id": "neighbor_severe", "years_back": 1, "label": "A bordering county had a severe rule enacted in the last year"},
+    {"id": "state_severe", "years_back": 1, "level": "state", "label": "Another county in the state had a severe rule enacted in the last year"},
+    {"id": "contested_project", "years_back": 1, "label": "A contested project on record in the county in the last year"},
+    {"id": "strong_tactic", "years_back": 2, "label": "A lawsuit, petition or referendum drive, or protest over a project in the county in the last two years"},
+    {"id": "named_group", "years_back": 0, "label": "A named local opposition group in the county known by the origin"},
+    {"id": "queue_new", "years_back": 1, "label": "A solar, wind or storage interconnection request in the county in the last year"},
+    {"id": "queue_large", "years_back": 1, "min_mw": 300, "label": "A request of 300 MW or more in the county in the last year"}
+  ],
+  "untested": [
+    {"id": "state_siting_law", "label": "A state siting law enacted in the last year", "reason": "data/processed/state_policies.csv carries no effective date yet (model program, stage four)."},
+    {"id": "pending_moratorium", "label": "A moratorium proposed at the county", "reason": "the record keeps a restriction's current status only, so a proposal later enacted is not on file as a proposal."}
+  ],
+  "measures": {
+    "hit_rate": "share of triggered county-years with the outcome, with a Wilson 90% interval",
+    "base_rate": "the same share among untriggered county-years",
+    "rate_ratio": "Mantel-Haenszel, pooled over strata of (year, state); over year only for a state-level trigger. 90% interval from a bootstrap that resamples whole counties",
+    "recall": "share of outcome county-years with the trigger on",
+    "lead_years": "median of (outcome year - year of the latest qualifying record) among triggered outcomes",
+    "halves": "the rate ratio on the earlier and the later half of the years",
+    "covered": "the rate ratio among county-years with at least one local record (any rule, contested project or named group) dated by the origin"
+  },
+  "bootstrap": {"draws": 400, "seed": 20261209},
+  "grades": {
+    "A": "at least 20 hits, the rate ratio's lower 90% bound above 1, a ratio above 1 in both halves and among covered counties",
+    "B": "the lower bound above 1, but fewer hits or one of the other checks fails",
+    "C": "a ratio above 1 whose interval reaches 1 or below",
+    "D": "a ratio of 1 or below, or fewer than 5 hits",
+    "min_hits_a": 20,
+    "min_hits_c": 5
+  },
+  "amendments": []
+}

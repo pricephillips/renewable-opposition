@@ -80,6 +80,9 @@
     "data/model/landmark_feasibility.csv": {"layer": "derived", "writers": ["scripts/landmark_model.py"]},
     "data/model/landmark_report.md": {"layer": "derived", "writers": ["scripts/landmark_model.py"]},
     "data/model/landmark_metrics.json": {"layer": "derived", "writers": ["scripts/landmark_model.py"]},
+    "data/model/trigger_backtest.json": {"layer": "derived", "writers": ["scripts/trigger_backtest.py"]},
+    "data/model/trigger_backtest.md": {"layer": "derived", "writers": ["scripts/trigger_backtest.py"]},
+    "data/model/trigger_evidence.csv": {"layer": "derived", "writers": ["scripts/trigger_backtest.py"]},
     "data/review/decision_date_worklist.csv": {"layer": "derived", "writers": ["scripts/landmark_model.py"]},
     "data/review/announce_date_worklist.csv": {"layer": "derived", "writers": ["scripts/landmark_model.py"]},
     "data/model/county_record_scores.csv": {

@@ -1,0 +1,187 @@
+{
+  "registered": "2026-12-09",
+  "county_years": 30617,
+  "events": 349,
+  "triggers": {
+    "local_standard": {
+      "hits": 21,
+      "triggered": 757,
+      "hit_rate": 0.0277,
+      "hit_rate_90": [
+        0.0195,
+        0.0394
+      ],
+      "base_rate": 0.011,
+      "rate_ratio": 1.003,
+      "ratio_90": [
+        0.664,
+        1.406
+      ],
+      "recall": 0.0602,
+      "lead_years": 1.0,
+      "ratio_early": 0.511,
+      "ratio_late": 1.056,
+      "ratio_covered": 0.813,
+      "split_year": 2020,
+      "grade": "C"
+    },
+    "neighbor_severe": {
+      "hits": 72,
+      "triggered": 1756,
+      "hit_rate": 0.041,
+      "hit_rate_90": [
+        0.0339,
+        0.0495
+      ],
+      "base_rate": 0.0096,
+      "rate_ratio": 1.373,
+      "ratio_90": [
+        1.031,
+        1.711
+      ],
+      "recall": 0.2063,
+      "lead_years": 1.0,
+      "ratio_early": 2.049,
+      "ratio_late": 1.253,
+      "ratio_covered": 0.724,
+      "split_year": 2020,
+      "grade": "B"
+    },
+    "state_severe": {
+      "hits": 260,
+      "triggered": 12907,
+      "hit_rate": 0.0201,
+      "hit_rate_90": [
+        0.0182,
+        0.0223
+      ],
+      "base_rate": 0.005,
+      "rate_ratio": 2.997,
+      "ratio_90": [
+        2.477,
+        3.71
+      ],
+      "recall": 0.745,
+      "lead_years": 1.0,
+      "ratio_early": 4.105,
+      "ratio_late": 2.728,
+      "ratio_covered": 2.102,
+      "split_year": 2020,
+      "grade": "A"
+    },
+    "contested_project": {
+      "hits": 10,
+      "triggered": 221,
+      "hit_rate": 0.0452,
+      "hit_rate_90": [
+        0.0272,
+        0.0743
+      ],
+      "base_rate": 0.0112,
+      "rate_ratio": 2.026,
+      "ratio_90": [
+        0.969,
+        3.409
+      ],
+      "recall": 0.0287,
+      "lead_years": 1.0,
+      "ratio_early": null,
+      "ratio_late": 2.198,
+      "ratio_covered": 1.744,
+      "split_year": 2020,
+      "grade": "C"
+    },
+    "strong_tactic": {
+      "hits": 8,
+      "triggered": 159,
+      "hit_rate": 0.0503,
+      "hit_rate_90": [
+        0.0286,
+        0.0871
+      ],
+      "base_rate": 0.0112,
+      "rate_ratio": 2.321,
+      "ratio_90": [
+        0.971,
+        3.687
+      ],
+      "recall": 0.0229,
+      "lead_years": 2.0,
+      "ratio_early": 3.416,
+      "ratio_late": 2.224,
+      "ratio_covered": 1.775,
+      "split_year": 2020,
+      "grade": "C"
+    },
+    "named_group": {
+      "hits": 2,
+      "triggered": 101,
+      "hit_rate": 0.0198,
+      "hit_rate_90": [
+        0.0066,
+        0.0581
+      ],
+      "base_rate": 0.0114,
+      "rate_ratio": 1.785,
+      "ratio_90": [
+        0.637,
+        5.553
+      ],
+      "recall": 0.0057,
+      "lead_years": 6.5,
+      "ratio_early": null,
+      "ratio_late": 2.073,
+      "ratio_covered": 0.978,
+      "split_year": 2020,
+      "grade": "D"
+    },
+    "queue_new": {
+      "hits": 138,
+      "triggered": 7247,
+      "hit_rate": 0.019,
+      "hit_rate_90": [
+        0.0166,
+        0.0219
+      ],
+      "base_rate": 0.009,
+      "rate_ratio": 1.722,
+      "ratio_90": [
+        1.362,
+        2.084
+      ],
+      "recall": 0.3954,
+      "lead_years": 1.0,
+      "ratio_early": 2.311,
+      "ratio_late": 1.589,
+      "ratio_covered": 1.509,
+      "split_year": 2020,
+      "grade": "A"
+    },
+    "queue_large": {
+      "hits": 29,
+      "triggered": 1384,
+      "hit_rate": 0.021,
+      "hit_rate_90": [
+        0.0155,
+        0.0283
+      ],
+      "base_rate": 0.0109,
+      "rate_ratio": 1.502,
+      "ratio_90": [
+        1.047,
+        2.028
+      ],
+      "recall": 0.0831,
+      "lead_years": 1.0,
+      "ratio_early": 2.018,
+      "ratio_late": 1.43,
+      "ratio_covered": 1.976,
+      "split_year": 2020,
+      "grade": "A"
+    }
+  },
+  "untested": [
+    "state_siting_law",
+    "pending_moratorium"
+  ]
+}
