@@ -129,7 +129,7 @@
     outcome_evidence: 'Outcome source', placement: 'County placement', court_record: 'Court record'
   };
   var ACCESS_WORDS = { opened: 'read', archived: 'archived copy read', snippet: 'located, not yet read' };
-  var ROWS_SHOWN = 100;
+  var ROWS_SHOWN = 25;
 
   var fmt = new Intl.NumberFormat('en-US');
   var cache = {};
@@ -596,7 +596,9 @@
         el('div', null, el('h2', { id: 'mapHeading', text: title }), el('p', { class: 'card-sub', text: sub })),
         el('label', { class: 'field', for: 'metric' }, 'Shade counties by', select)),
       box, legend,
-      el('p', { class: 'map-note', text: 'Hover a county for its numbers, or click it for a link to its profile. To zoom with the scroll wheel, click the map first. Each county is placed by the records that name it.' }));
+      el('div', { class: 'map-note', text: 'Hover a county for its numbers, or click it for its profile.' },
+        el('details', { class: 'tile-more' }, el('summary', { text: 'About this map' }),
+          el('p', { text: 'To zoom with the scroll wheel, click the map first. A record counts in every county it names.' }))));
     // Draw after the card is in the document, so the box has a width.
     setTimeout(function () {
       drawMap(box, features, route.metric, Object.assign({ key: route.view + ':' + (route.st || '') }, opts));
@@ -712,7 +714,9 @@
   // A stat tile. value is a string, or [figure, whole] to read "figure of
   // whole"; share {part, whole} adds a meter (the verified or examined
   // share, which the sub-line states in words).
-  function tile(id, label, value, sub, share) {
+  // more, when given, is the fine print: it sits behind a "What counts"
+  // expander under the short sub-line, so the tiles stay short.
+  function tile(id, label, value, sub, share, more) {
     var v = Array.isArray(value)
       ? el('div', { class: 'value', id: id }, value[0], el('span', { class: 'of', text: ' of ' + value[1] }))
       : el('div', { class: 'value', id: id, text: value });
@@ -725,7 +729,8 @@
     meter = meter || el('div', { class: 'meter-slot', 'aria-hidden': 'true' });
     return el('div', { class: 'tile' },
       el('div', { class: 'label', text: label }), v, meter,
-      sub ? el('div', { class: 'sub', text: sub }) : null);
+      sub || more ? el('div', { class: 'sub' }, sub || '',
+        more ? el('details', { class: 'tile-more' }, el('summary', { text: 'What counts' }), el('p', { text: more })) : null) : null);
   }
   function pageHead(eyebrow, title, lede, extra) {
     return el('div', { class: 'hero' },
@@ -864,22 +869,29 @@
 
     view.appendChild(el('div', { class: 'tiles' },
       tile('headlineRestrictions', 'Restrictions on renewables', n(ren.instruments),
-        n((ren.by_verification || {}).verified) + ' verified against the instrument · ' +
-        n((ren.by_currency || {}).in_force) + ' known to be in force, ' + n((ren.by_currency || {}).unknown) + ' with no recorded status' +
-        alsoDC(multi.instruments),
-        { part: (ren.by_verification || {}).verified || 0, whole: ren.instruments }),
-      tile('headlineSevere', 'Severe restrictions', n(ren.severe_instruments),
-        'severity 3 or 4: a ban or moratorium, or a rule rated a likely ban (such as any wind height limit) · ' +
-        n(ren.severe_where_state_limits_local) + ' in states where state law can override local rules'),
+        n((ren.by_verification || {}).verified) + ' of them verified',
+        { part: (ren.by_verification || {}).verified || 0, whole: ren.instruments },
+        'Verified means checked against the adopted text itself or the minutes that adopted it. ' +
+        'Of all ' + n(ren.instruments) + ', ' + n((ren.by_currency || {}).in_force) + ' are known to be in force and ' +
+        n((ren.by_currency || {}).unknown) + ' have no recorded status.' +
+        (multi.instruments ? ' Another ' + n(multi.instruments) + ' restrictions also cover data centers and are not in these counts.' : '')),
+      tile('headlineSevere', 'Severe restrictions', n(ren.severe_instruments), 'bans, moratoria and likely bans', null,
+        'Severity 3 or 4 on a scale of 1 to 4 (4 is the most severe): a ban or moratorium, or a rule rated a likely ban (such as any wind height limit). ' +
+        n(ren.severe_where_state_limits_local) + ' of the ' + n(ren.severe_instruments) + ' are in states where state law can override local rules.'),
       tile('headlineProjects', 'Contested projects', n(P.projects),
-        n(blocked) + ' blocked (' + n(P.by_outcome.blocked_confirmed) + ' confirmed) · ' + n((P.by_verification || {}).verified) + ' verified',
-        { part: (P.by_verification || {}).verified || 0, whole: P.projects }),
+        n(blocked) + ' blocked · ' + n((P.by_verification || {}).verified) + ' verified',
+        { part: (P.by_verification || {}).verified || 0, whole: P.projects },
+        'Verified means backed by a news article or court record that was read: ' + n((P.by_verification || {}).verified) + ' of the ' + n(P.projects) + '. ' +
+        (blocked ? 'Of the ' + n(blocked) + ' blocked, ' + n(P.by_outcome.blocked_confirmed) + ' have the outcome confirmed by a document that states it.'
+                 : 'No blocked project is on record.')),
       tile('headlineCases', 'Court cases', n(M.cases.cases),
         n((M.cases.by_verification || {}).verified) + ' with a court record',
         { part: (M.cases.by_verification || {}).verified || 0, whole: M.cases.cases }),
       tile('headlineCoverage', 'Counties with a record or a checked search', [n(examined), n(cov.counties)],
-        n(cov.with_neither) + ' with neither: nothing known either way',
-        { part: examined, whole: cov.counties })));
+        n(cov.with_neither) + ' counties not yet examined',
+        { part: examined, whole: cov.counties },
+        'A county counts once it has a published record, or a search of its codes and minutes that found nothing. ' +
+        'The other ' + n(cov.with_neither) + ' have neither: nothing is known either way, so they are never shown as zero.')));
 
     view.appendChild(mapCard('Counties', base.features, route, { states: true, national: true, label: 'United States counties' }));
 
@@ -1147,12 +1159,12 @@
       tile('stateRestrictions', 'Restrictions on renewables', n(s.restrictions),
         n(s.verified_restrictions) + ' verified' + alsoDC(s.multi_sector_restrictions),
         { part: s.verified_restrictions, whole: s.restrictions }),
-      tile('stateSevere', 'Severe restrictions', n(s.severe_restrictions), 'severity 3 or 4'),
+      tile('stateSevere', 'Severe restrictions', n(s.severe_restrictions), 'bans, moratoria and likely bans'),
       tile('stateProjects', 'Contested projects', n(s.contested_projects),
         n(s.blocked_projects) + ' blocked · ' + n(s.confirmed_outcomes) + ' outcomes confirmed'),
       tile('stateCases', 'Court cases', n(s.cases)),
       tile('stateCoverage', 'Counties with a record or a checked search', [n(s.counties - s.counties_not_examined), n(s.counties)],
-        n(s.counties_not_examined) + ' with neither: nothing known either way', { part: s.counties - s.counties_not_examined, whole: s.counties })));
+        n(s.counties_not_examined) + ' counties not yet examined', { part: s.counties - s.counties_not_examined, whole: s.counties })));
 
     var feats = base.features.filter(function (f) { return f.id.slice(0, 2) === stateFips(st); });
     view.appendChild(mapCard('Counties of ' + s.state_name, feats, route, { label: s.state_name + ' counties' }));
