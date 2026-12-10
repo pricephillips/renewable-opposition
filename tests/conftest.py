@@ -36,6 +36,8 @@ def _no_real_group_files(monkeypatch, tmp_path):
     import county_opposition_measures
     import group_leads
     monkeypatch.setattr(county_opposition_measures, "OUT", tmp_path / "county_opposition_measures.csv")
+    import opposition_intensity
+    monkeypatch.setattr(opposition_intensity, "OUT", tmp_path / "opposition_intensity.csv")
     monkeypatch.setattr(group_leads, "OUT", tmp_path / "group_worklist.csv")
 
 
@@ -175,6 +177,8 @@ def seed_build(tmp_path_factory):
         import group_leads
         mp.setattr(county_opposition_measures, "OUT", out / "county_opposition_measures.csv")
         mp.setattr(group_leads, "OUT", out / "group_worklist.csv")
+        import opposition_intensity
+        mp.setattr(opposition_intensity, "OUT", out / "opposition_intensity.csv")
         mp.setattr(facility_matches, "WORKLIST_PATH", out / "facility_matches.csv")
         mp.setattr(promote_reviewed, "TRAIL_PATH", out / "promotion_trail.csv")
         mp.setattr(site_profile, "PROFILE_REQUESTS", out / "profile_requests.csv")

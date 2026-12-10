@@ -296,6 +296,7 @@
     "data/processed/opposition_groups_state.csv": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
     "data/processed/opposition_groups_summary.json": {"layer": "derived", "writers": ["scripts/opposition_groups.py"]},
     "data/processed/county_opposition_measures.csv": {"layer": "derived", "writers": ["scripts/county_opposition_measures.py"]},
+    "data/processed/opposition_intensity.csv": {"layer": "derived", "writers": ["scripts/opposition_intensity.py"]},
     "data/processed/diff_summary.md": {"layer": "derived", "writers": ["scripts/processed_diff.py"]},
     "data/processed/coverage_delta.md": {"layer": "derived", "writers": ["scripts/coverage_delta.py"]},
     "data/review/outcome_worklist.csv": {"layer": "derived", "writers": ["scripts/verification_worklist.py"]},
