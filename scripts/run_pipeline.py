@@ -62,6 +62,8 @@ REFRESH = [
      "USDA Census of Agriculture county cropland and land value into data/reference/headwind_inputs/", True),
     ("build_headwind_local_govts", ["scripts/build_headwind_local_govts.py"],
      "local governments per county into data/reference/headwind_inputs/", True),
+    ("build_headwind_opposition", ["scripts/build_headwind_opposition.py"],
+     "county local opposition by year (from data/processed/) into data/reference/headwind_inputs/", True),
     ("county_labels", ["scripts/county_labels.py"],
      "Renewable Headwind Model (county part) labels into data/model/county_labels.csv", True),
     ("county_restriction_model", ["scripts/county_restriction_model.py"],
