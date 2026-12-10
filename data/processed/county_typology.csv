@@ -1835,7 +1835,7 @@ county_fips,state,county,in_coverage_universe,category,restrictions_renewables,i
 36007,NY,Broome,yes,moratorium_in_force,8,3,2,2,0,5,0,solar;wind;battery_storage,,2,0,1,1,6,,6,3,hybrid,yes,197378,279.71
 36009,NY,Cattaraugus,yes,moratorium_in_force,13,2,2,1,0,11,0,wind;battery_storage,,2,1,1,0,12,,6,2,hybrid,yes,76145,58.21
 36011,NY,Cayuga,yes,moratorium_in_force,13,1,1,1,0,12,0,battery_storage,2025,1,0,0,1,13,,6,5,hybrid,yes,75102,108.59
-36013,NY,Chautauqua,yes,moratorium_in_force,36,13,13,11,0,23,0,solar;wind;battery_storage,2026,3,1,1,0,24,,4,2,hybrid,yes,125544,118.39
+36013,NY,Chautauqua,yes,moratorium_in_force,36,10,10,8,0,26,0,solar;wind;battery_storage,2026,3,1,1,0,24,,4,2,hybrid,yes,125544,118.39
 36015,NY,Chemung,yes,severe_rules_in_force,10,4,4,0,0,6,0,wind,2025,0,0,0,0,7,,6,5,hybrid,yes,82147,201.67
 36017,NY,Chenango,yes,moratorium_in_force,6,1,1,1,0,5,0,battery_storage,2026,0,0,0,0,5,,5,2,hybrid,yes,46321,51.85
 36019,NY,Clinton,yes,restrictions_status_unknown,5,0,0,0,0,5,0,,,0,0,0,0,5,,4,2,hybrid,yes,78493,75.64
@@ -1880,7 +1880,7 @@ county_fips,state,county,in_coverage_universe,category,restrictions_renewables,i
 36097,NY,Schuyler,yes,severe_rules_in_force,4,2,1,0,0,2,0,wind,,0,0,0,0,3,,5,4,hybrid,yes,17562,53.49
 36099,NY,Seneca,yes,restrictions_status_unknown,3,0,0,0,0,3,0,,,1,1,0,0,4,,6,6,hybrid,yes,32920,101.7
 36101,NY,Steuben,yes,moratorium_in_force,18,6,5,2,0,12,0,solar;wind;battery_storage,2024,0,0,0,0,12,,8,4,hybrid,yes,92588,66.59
-36103,NY,Suffolk,yes,moratorium_in_force,11,5,5,5,0,6,0,battery_storage,2026,1,0,1,0,6,,1,1,hybrid,yes,1530146,1679.76
+36103,NY,Suffolk,yes,moratorium_in_force,11,4,4,4,0,7,0,battery_storage,2026,1,0,1,0,6,,1,1,hybrid,yes,1530146,1679.76
 36105,NY,Sullivan,yes,severe_rules_in_force,8,4,2,0,0,4,0,solar;wind,,0,0,0,0,5,,5,2,hybrid,yes,79721,82.34
 36107,NY,Tioga,yes,rules_in_force,3,1,0,0,0,2,0,solar,,0,0,0,0,2,,6,5,hybrid,yes,47864,92.26
 36109,NY,Tompkins,yes,rules_in_force,8,2,0,0,0,6,0,solar;wind,,2,1,0,1,5,,6,5,hybrid,yes,104537,220.24

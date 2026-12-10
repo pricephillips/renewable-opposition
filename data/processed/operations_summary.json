@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "note": "Every number counts rows another module wrote; check it against the file named in the key.",
  "headline": {
   "restriction_instruments": 3213,
   "severe": 1236,
   "verified": 221,
-  "lapsed_unconfirmed": 45,
+  "lapsed_unconfirmed": 49,
   "severe_where_state_limits_local": 852,
   "projects": 579,
   "projects_confirmed": 197,
@@ -81,21 +81,21 @@
    "with_located_url": 0
   },
   "restrictions": {
-   "rows": 3073,
+   "rows": 3077,
    "by_tier": {
     "compiled_flagged": 2193,
     "compiled_record": 111,
     "report_citation": 754,
-    "primary_source": 15
+    "primary_source": 19
    },
-   "lapsed": 51,
+   "lapsed": 55,
    "by_county_impact": {
-    "none": 2437,
+    "none": 2441,
     "sole_severe": 275,
     "sole_record": 361
    },
    "with_located_url": 6,
-   "flagged": 467
+   "flagged": 471
   },
   "negative_checks": {
    "rows": 17,
@@ -208,7 +208,7 @@
   "case_candidates_promoted": 40
  },
  "history": {
-  "snapshot_rows": 238,
+  "snapshot_rows": 239,
   "snapshot_files": 5,
   "headline_history_rows": 30,
   "headline_first_change": "2026-09-29",

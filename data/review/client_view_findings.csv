@@ -878,9 +878,9 @@ county_fips,state,county,check,route,instrument_id,detail
 36013,NY,Chautauqua,PAUSE_NO_START_DATE,restriction,nrel:wind:3601321116,"Dunkirk Town (wind): no enactment date, so its time in force is unknown"
 36013,NY,Chautauqua,PAUSE_NO_START_DATE,restriction,nrel:wind:3601347592,"Mina Town (wind): no enactment date, so its time in force is unknown"
 36013,NY,Chautauqua,PAUSE_NO_START_DATE,restriction,nrel:wind:3601379950,"Westfield Town (wind): no enactment date, so its time in force is unknown"
-36013,NY,Chautauqua,PAUSE_DRAFTING_UNKNOWN,status,queue:q_ab4ac2634d,Ellery (solar): the record does not say whether rules are being drafted
-36013,NY,Chautauqua,PAUSE_DRAFTING_UNKNOWN,status,queue:q_75733d297b,Ellery (wind): the record does not say whether rules are being drafted
-36013,NY,Chautauqua,PAUSE_DRAFTING_UNKNOWN,status,queue:q_5f38ed9a71,Ellery (battery_storage): the record does not say whether rules are being drafted
+36013,NY,Chautauqua,PAST_END_DATE,status,queue:q_ab4ac2634d,"Ellery (solar): runs to 2026-12-09 (term); nothing on record says whether it was extended, replaced or lapsed"
+36013,NY,Chautauqua,PAST_END_DATE,status,queue:q_75733d297b,"Ellery (wind): runs to 2026-12-09 (term); nothing on record says whether it was extended, replaced or lapsed"
+36013,NY,Chautauqua,PAST_END_DATE,status,queue:q_5f38ed9a71,"Ellery (battery_storage): runs to 2026-12-09 (term); nothing on record says whether it was extended, replaced or lapsed"
 36015,NY,Chemung,PAST_END_DATE,status,mn:ny-southport-2025,"Southport (battery_storage;solar): runs to 2026-04-14 (text); nothing on record says whether it was extended, replaced or lapsed"
 36015,NY,Chemung,PAUSE_EXTENSIONS_UNKNOWN,status,mn:ny-southport-2025,"Southport (battery_storage;solar): marked extended, with no extension date on record"
 36015,NY,Chemung,PAUSE_NO_START_DATE,restriction,sabin:S26R-5743,"Ashland (wind): no enactment date, so its time in force is unknown"
@@ -1104,7 +1104,7 @@ county_fips,state,county,check,route,instrument_id,detail
 36103,NY,Suffolk,PAUSE_DRAFTING_UNKNOWN,status,sabin:S26R-5692,Town of Southampton (battery_storage): the record does not say whether rules are being drafted
 36103,NY,Suffolk,PAUSE_NO_START_DATE,restriction,sabin:S26R-5692,"Town of Southampton (battery_storage): no enactment date, so its time in force is unknown"
 36103,NY,Suffolk,UNVERIFIED_IN_HEADLINE,restriction,sabin:S26R-5692,"Town of Southampton (battery_storage): severity 4 in force, not yet read against its source"
-36103,NY,Suffolk,PAUSE_DRAFTING_UNKNOWN,status,queue:q_d1bb58a659,Huntington (battery_storage): the record does not say whether rules are being drafted
+36103,NY,Suffolk,PAST_END_DATE,status,queue:q_d1bb58a659,"Huntington (battery_storage): runs to 2026-12-09 (term); nothing on record says whether it was extended, replaced or lapsed"
 36105,NY,Sullivan,PAUSE_NO_START_DATE,restriction,sabin:S26R-5685,"Callicoon (wind): no enactment date, so its time in force is unknown"
 36105,NY,Sullivan,UNVERIFIED_IN_HEADLINE,restriction,sabin:S26R-5685,"Callicoon (wind): severity 4 in force, not yet read against its source"
 36105,NY,Sullivan,PAUSE_NO_START_DATE,restriction,sabin:S26R-5686,"Cochecton (solar): no enactment date, so its time in force is unknown"

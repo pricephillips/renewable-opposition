@@ -1,10 +1,10 @@
 # Operations summary
 
-Generated 2026-12-09 by `scripts/operations_summary.py`. Every number counts rows another module wrote; check it against the file named in the key.
+Generated 2026-12-10 by `scripts/operations_summary.py`. Every number counts rows another module wrote; check it against the file named in the key.
 
 ## Published
 
-3213 renewables-only restriction instruments (1236 severe, 221 verified, 45 past their end date with no confirmed extension, 852 severe ones in states whose siting law limits local reach); 579 contested projects (197 confirmed); 39 cases.
+3213 renewables-only restriction instruments (1236 severe, 221 verified, 49 past their end date with no confirmed extension, 852 severe ones in states whose siting law limits local reach); 579 contested projects (197 confirmed); 39 cases.
 
 Decided projects (events older than 90 days): 353, of which 230 blocked; confirmed outcomes only: 196, 99 blocked. Conditional on opposition being tracked; see headline_metrics.md.
 
@@ -17,7 +17,7 @@ Decided projects (events older than 90 days): 353, of which 230 blocked; confirm
 | Worklist | Rows | Notes |
 |---|---:|---|
 | outcome_worklist.csv | 362 | 121 overdue, 9 with decision language in their text, 0 with a located source |
-| restriction_worklist.csv | 3073 | 51 lapsed, 275 sole severe in a county, 6 with a located source |
+| restriction_worklist.csv | 3077 | 55 lapsed, 275 sole severe in a county, 6 with a located source |
 | negative_check_worklist.csv | 17 | 17 no check on record |
 | adjacency_worklist.csv | 251 | neighbours of blocked projects not yet examined |
 | fips_misses.csv | 62 | 50 several_counties, 9 not_a_2024_county, 3 not_in_lookup |
@@ -78,4 +78,4 @@ Last error by source: gdelt_renewable_news (2026-12-08: 429 Client Error: Too Ma
 
 ## History and archive
 
-238 snapshot rows over 5 published files; 30 headline changes recorded (2026-09-29 to 2026-12-04). Sources: 96, of which 58 have an Internet Archive snapshot.
+239 snapshot rows over 5 published files; 30 headline changes recorded (2026-09-29 to 2026-12-04). Sources: 96, of which 58 have an Internet Archive snapshot.
