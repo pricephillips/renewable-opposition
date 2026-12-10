@@ -78,6 +78,8 @@ REFRESH = [
      "the registered landmark model: frame counts per window, date worklists, a fit once a window is feasible (internal)", True),
     ("trigger_backtest", ["scripts/trigger_backtest.py"],
      "the registered trigger backtest: which early signs came before a county's first severe rule (internal)", True),
+    ("survival_model", ["scripts/survival_model.py"],
+     "the registered time-to-decision model: Kaplan-Meier, log-rank and a penalized Cox fit (internal)", True),
     ("headwind_compare", ["scripts/headwind_compare.py"],
      "logistic, boosted trees and a neural net raced on forward holdouts (internal)", True),
     ("headwind_search", ["scripts/headwind_search.py"],
