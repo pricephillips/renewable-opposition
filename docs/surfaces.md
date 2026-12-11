@@ -119,6 +119,7 @@ published as a download, or internal with a reason.
 | `data/processed/group_registry.csv` | downloads: opposition groups with their sources |
 | `data/processed/headline_metrics.json` | national-dashboard.js; processed-data.js |
 | `data/processed/headline_metrics.md` | downloads: the headline numbers as prose; the JSON twin feeds the pages |
+| `data/processed/local_body_votes.csv` | downloads: votes by local bodies (county boards, councils, planning commissions) on solar, wind and storage, each with its tally, direction and date, quoted from a published record's text with its source (scripts/local_body_votes.py, docs/local_body_votes.md) |
 | `data/processed/negative_checks.csv` | internal: the negative checks the last build validated, which build_database.py reads; pages read data/db/ instead |
 | `data/processed/operations_summary.json` | internal: what the pipeline did and holds; a page may read it later |
 | `data/processed/operations_summary.md` | internal: the same, for a reader |
@@ -127,6 +128,7 @@ published as a download, or internal with a reason.
 | `data/processed/opposition_groups_county.csv` | downloads: opposition groups by county and tier (same county, same company, next door, other development), with the date each was first on record |
 | `data/processed/opposition_groups_state.csv` | downloads: opposition groups active in two or more counties of a state, or statewide |
 | `data/processed/opposition_groups_summary.json` | downloads: counts of opposition groups by tier |
+| `data/processed/opposition_intensity.csv` | downloads: counts of people taking part in local opposition (turnout, speakers, comments, petition signatures, group members), each quoted from a published record's text with its source (scripts/opposition_intensity.py, docs/opposition_intensity.md) |
 | `data/processed/plants.csv` | downloads: EIA-860M solar, wind and storage plants with a place; the client portal's renewables project map reads it through the data-centers builder |
 | `data/processed/qc_report.md` | internal: QC findings by code and the quarantine table with release actions |
 | `data/processed/quarantine.json` | internal: held rows with their issues |
@@ -142,4 +144,4 @@ published as a download, or internal with a reason.
 | `data/snapshots/headline_history.csv` | downloads: the headline figures by day; the dashboard reads data/db/history.json, built from it |
 | `data/snapshots/manifest.csv` | national-dashboard.js |
 
-132 outputs; 0 finding(s).
+134 outputs; 0 finding(s).

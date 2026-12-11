@@ -69,6 +69,7 @@ import opposition_groups  # noqa: E402
 import project_developers  # noqa: E402
 import county_opposition_measures  # noqa: E402
 import opposition_intensity  # noqa: E402
+import local_body_votes  # noqa: E402
 import group_leads  # noqa: E402
 import headline_metrics  # noqa: E402
 import negative_checks  # noqa: E402
@@ -421,6 +422,8 @@ def main() -> int:
     print(f"County opposition measures: {cm} county row(s) with any record")
     oi = opposition_intensity.run(datasets)
     print(f"Opposition intensity: {oi} sourced count(s) of people taking part")
+    lv = local_body_votes.run(datasets)
+    print(f"Local body votes: {lv} sourced vote(s) by local bodies")
 
     archive = archived_urls()
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
