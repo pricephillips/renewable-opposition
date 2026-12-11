@@ -1,0 +1,9 @@
+{
+  "_comment": [
+    "Pins the legislative session model shared core (scripts/legislative_session_core.py).",
+    "The tests fail when the core differs from this lock. A repository that adopts the same format keeps the same bytes and the same core_sha256; a change to the core bumps the lock in each, in the same week."
+  ],
+  "format_version": 1,
+  "core_sha256": "72bb8c95872c2650f599ed193ceb34f822aaef752dbe551daa663b73b3271e4a",
+  "updated": "2026-12-11"
+}

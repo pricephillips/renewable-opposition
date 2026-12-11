@@ -114,6 +114,10 @@ BUILD = [
     ("county_briefs", ["scripts/county_briefs.py", "publish"],
      "reviewed county briefs that still match their records into data/processed/county_briefs.json", True),
     ("codebook", ["scripts/codebook.py"], "docs/codebook.md from the rules' own constants", False),
+    # A bill dies on a calendar date, not on new data, so the verdicts are
+    # rewritten on every build as well as after the weekly LegiScan feed.
+    ("legislative_sessions", ["scripts/legislative_sessions.py", "status"],
+     "each state bill lead alive or dead, from the state session calendar", True),
     ("verification_worklist", ["scripts/verification_worklist.py"], "rank what to verify next", False),
     ("client_view_audit", ["scripts/client_view_audit.py"],
      "questions a client reader would ask of each county profile", True),
@@ -133,6 +137,8 @@ INTAKE = [
     # exits 0 without LEGISCAN_API_KEY.
     ("fetch_legiscan", ["scripts/fetch_legiscan.py"],
      "state solar, wind and storage siting bills into data/review/state_bill_leads.csv", True),
+    ("legislative_sessions", ["scripts/legislative_sessions.py", "status"],
+     "each state bill lead alive or dead, from the state session calendar", True),
 ]
 STAGES = {"build": BUILD, "refresh": REFRESH + BUILD, "intake": INTAKE}
 

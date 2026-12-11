@@ -65,7 +65,7 @@ def test_intake_runs_the_intake_stages_and_commits_only_their_files():
     job = load("intake.yml")["jobs"]["intake"]
     runs = "\n".join(s.get("run", "") for s in job["steps"])
     assert "python scripts/run_pipeline.py intake" in runs
-    assert ("for f in data/raw/ data/review/queue.csv data/review/state_bill_leads.csv "
+    assert ("for f in data/raw/ data/review/queue.csv data/review/state_bill_leads.csv data/review/state_bill_status.csv "
             "data/reference/legiscan_sessions.csv; do\n") in runs
     # A file that does not exist yet must not stop the commit of the others.
     assert '[ -e "$f" ] && git add "$f"' in runs

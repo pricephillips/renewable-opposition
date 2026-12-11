@@ -108,7 +108,7 @@ jobs:
           # Add only the files that exist: the two LegiScan files do not
           # exist until the feed's first successful run, and a missing path
           # would stop git add before the other leads are committed.
-          for f in data/raw/ data/review/queue.csv data/review/state_bill_leads.csv data/reference/legiscan_sessions.csv; do
+          for f in data/raw/ data/review/queue.csv data/review/state_bill_leads.csv data/review/state_bill_status.csv data/reference/legiscan_sessions.csv; do
             [ -e "$f" ] && git add "$f"
           done
           git diff --cached --quiet && exit 0

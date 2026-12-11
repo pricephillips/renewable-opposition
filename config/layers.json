@@ -226,6 +226,10 @@
       "layer": "review", "writers": ["scripts/fetch_legiscan.py"],
       "reason": "State bills on solar, wind and storage siting from LegiScan, as leads. fetch_legiscan.py refreshes each bill's LegiScan fields and never touches the review columns (review_status, reviewer, reviewed_on, policy_id, review_note), which reviewers fill. A lead never publishes; only an enacted bill read in the statute changes state_policies_candidates.csv."
     },
+    "data/review/state_bill_status.csv": {
+      "layer": "review", "writers": ["scripts/legislative_sessions.py"],
+      "reason": "One verdict per state bill lead (dead, alive, prefiled or unconfirmed), from the state session calendar in config/legislative_sessions.json and LegiScan's sine_die flag. Rewritten on every build because a bill dies on a date. Internal, like the leads."
+    },
     "data/reference/legiscan_sessions.csv": {
       "layer": "raw", "writers": ["scripts/fetch_legiscan.py"],
       "reason": "The LegiScan session hashes last seen, so the weekly run reads only sessions that changed."

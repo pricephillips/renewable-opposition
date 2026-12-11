@@ -38,7 +38,15 @@ ever logged or stored: errors are reported with the key replaced by ***.
 Outputs (both carry the run date; the leads keep their review columns):
   data/review/state_bill_leads.csv   one row per kept bill, newest status
   data/reference/legiscan_sessions.csv  the session hashes last seen, with
-                                        bills listed and kept per session
+                                        bills listed and kept per session, and
+                                        LegiScan's sine_die, prefile and prior
+                                        flags for each session
+
+A fourth, small step cross-checks the state session calendar
+(config/legislative_sessions.json): for a state whose calendar says a
+session's bills have died while LegiScan has not yet been seen to flag that
+session sine die, one getSessionList query reads the flags, at most once per
+refresh_days and max_calls_per_run states per run (both in the calendar).
 
 Usage
   python scripts/fetch_legiscan.py                 the weekly run
@@ -85,7 +93,9 @@ LEAD_FIELDS = [
 # Set by reviewers; a run never overwrites them.
 REVIEW_FIELDS = ("review_status", "reviewer", "reviewed_on", "policy_id", "review_note")
 SESSION_FIELDS = ["session_id", "state", "session_name", "year_start", "year_end", "special",
-                  "dataset_hash", "dataset_date", "checked_on", "bills_listed", "bills_kept"]
+                  "dataset_hash", "dataset_date", "checked_on", "bills_listed", "bills_kept",
+                  "sine_die", "prefile", "prior", "sine_die_checked_on"]
+CALENDAR_PATH = ROOT / "config" / "legislative_sessions.json"
 _STATE_IN_URL = re.compile(r"legiscan\.com/([A-Z]{2})/", re.I)
 
 
@@ -254,7 +264,7 @@ def merge_lead(old: dict | None, new: dict) -> dict:
 
 
 def run(client, cfg: dict, today: date, states: set[str] | None = None, max_bills: int | None = None,
-        force: bool = False) -> dict:
+        force: bool = False, calendar: dict | None = None) -> dict:
     stamp = today.isoformat()
     matcher = Matcher(cfg)
     known_sessions = {r["session_id"]: r for r in read_csv(SESSIONS_PATH)}
@@ -272,7 +282,7 @@ def run(client, cfg: dict, today: date, states: set[str] | None = None, max_bill
     sessions = current_sessions(datasets, today, cfg)
     stats = {"sessions_current": len(sessions), "sessions_checked": 0, "sessions_unchanged": 0,
              "bills_listed": 0, "bills_kept": 0, "new_leads": 0, "bills_looked_up": 0,
-             "lookups_deferred": 0, "errors": [], "stopped": ""}
+             "lookups_deferred": 0, "errors": [], "stopped": "", "session_lists_read": 0}
     try:
         _read_sessions(client, cfg, sessions, states, force, matcher, known_sessions, leads, stamp, stats)
     except LegiScanLimitReached as e:
@@ -287,6 +297,11 @@ def run(client, cfg: dict, today: date, states: set[str] | None = None, max_bill
         except LegiScanLimitReached as e:
             stats["stopped"] = str(e)
     stats["lookups_deferred"] = max(0, len(pending) - stats["bills_looked_up"])
+    if calendar and not stats["stopped"]:
+        try:
+            _check_sine_die(client, known_sessions, calendar, today, stats)
+        except LegiScanLimitReached as e:
+            stats["stopped"] = str(e)
 
     rows = sorted(leads.values(), key=lambda r: (r.get("state", ""), r.get("session", ""),
                                                  r.get("bill_number", "")))
@@ -348,7 +363,56 @@ def _read_sessions(client, cfg, sessions, states, force, matcher, known_sessions
             "special": _s(d.get("special")), "dataset_hash": _s(d.get("dataset_hash")),
             "dataset_date": _s(d.get("dataset_date")), "checked_on": stamp,
             "bills_listed": len(entries), "bills_kept": kept,
+            # LegiScan's own flags for the session, at no extra query: the
+            # session model (scripts/legislative_sessions.py) checks its
+            # calendar against sine_die.
+            "sine_die": _s(session.get("sine_die")) or _s((prev or {}).get("sine_die")),
+            "prefile": _s(session.get("prefile")) or _s((prev or {}).get("prefile")),
+            "prior": _s(session.get("prior")) or _s((prev or {}).get("prior")),
+            "sine_die_checked_on": stamp if session.get("sine_die") is not None
+            else _s((prev or {}).get("sine_die_checked_on")),
         }
+
+
+def sine_die_states(known_sessions: dict, calendar: dict, today: date) -> list[str]:
+    """States worth one getSessionList call: a session whose calendar entry
+    (config/legislative_sessions.json) says its bills died by today, while
+    LegiScan's sine_die flag for it is not yet 1 and was not read within
+    refresh_days. Only these can turn a calendar death into a conflict."""
+    refresh = int((calendar.get("legiscan_session_check") or {}).get("refresh_days", 30))
+    out = set()
+    for row in known_sessions.values():
+        st = row.get("state", "")
+        if row.get("sine_die") == "1":
+            continue
+        checked = row.get("sine_die_checked_on", "")
+        if checked and (today - date.fromisoformat(checked)).days < refresh:
+            continue
+        name = row.get("session_name", "").strip().lower()
+        for sess in (calendar.get("states", {}).get(st) or {}).get("sessions", []):
+            names = {n.strip().lower() for n in sess.get("legiscan_session_names") or []}
+            if name in names and sess.get("death_date") and sess["death_date"] <= today.isoformat():
+                out.add(st)
+    return sorted(out)
+
+
+def _check_sine_die(client, known_sessions, calendar, today, stats):
+    cap = int((calendar.get("legiscan_session_check") or {}).get("max_calls_per_run", 55))
+    for st in sine_die_states(known_sessions, calendar, today)[:cap]:
+        try:
+            body = client.call("getSessionList", state=st)
+        except LegiScanLimitReached:
+            raise
+        except LegiScanError as e:
+            stats["errors"].append(str(e))
+            continue
+        stats["session_lists_read"] += 1
+        for sess in body.get("sessions") or []:
+            row = known_sessions.get(_s(sess.get("session_id")))
+            if row:
+                for k in ("sine_die", "prefile", "prior"):
+                    row[k] = _s(sess.get(k))
+                row["sine_die_checked_on"] = today.isoformat()
 
 
 def _look_up_bills(client, matcher, bill_ids, leads, stats):
@@ -380,6 +444,7 @@ def summary_text(stats: dict) -> str:
         f"{stats['bills_kept']} ({stats['new_leads']} new)",
         f"- Bill details looked up: {stats['bills_looked_up']} (deferred to next run: {stats['lookups_deferred']})",
         f"- Leads in data/review/state_bill_leads.csv: {stats['leads_total']}",
+        f"- Session lists read to check LegiScan's sine die flag: {stats.get('session_lists_read', 0)}",
     ]
     if stats.get("stopped"):
         lines.append(f"- Stopped early, to be continued next run: {stats['stopped']}")
@@ -406,7 +471,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     client = Client(key, cfg["api_url"], max_queries=cfg.get("run_query_cap"))
     try:
-        stats = run(client, cfg, date.today(), states, args.max_bills, args.force)
+        calendar = json.loads(CALENDAR_PATH.read_text(encoding="utf-8")) if CALENDAR_PATH.exists() else None
+        stats = run(client, cfg, date.today(), states, args.max_bills, args.force, calendar)
     except LegiScanLimitReached as e:
         # Nothing was read. Not a failure of this feed: the next run retries,
         # and the other intake stages keep their results.
