@@ -37,6 +37,7 @@ dataset, Price approves it, and the agent builds it (`docs/SCOUT_BUILDS.md`).
 | `case-researcher` | `reader` | extraction | a case candidate | a draft packet: the court record's case name, court, level, docket and status |
 | `lead-triager` | `reader` | extraction | live-intake leads | a draft packet: on topic, placed, and the values a read source states |
 | `state-law-reader` | `reader` | extraction | LegiScan state bill leads | a draft packet: on topic, enacted or not, and for an enacted bill the state siting law row drafted from the statute |
+| `legislative-clerk` | `reader` | extraction | a state's session card (`legislative_sessions.py card`) | a draft packet: the state's session calendar (convened, sine die, the carryover rule and the day unpassed bills die), each date quoted from the legislature's record; also answers procedure questions |
 | `county-examiner` | `reader` | extraction | a county | a draft packet: governments covered, sources searched, restrictions read or a negative check |
 | `client-view-reviewer` | `reader` | quality control | a county FIPS code | a findings packet: each reader question (`config/reader_questions.json`) the county's renewables profile leaves open, with its route (a status or restriction card, or an issue) and the exact fix |
 | `development-reader` | `reader` | extraction | a development card (`development_scout.py card`) | a draft packet: what a candidate the development scout found is (a new development, a known plant or queue request, or not a development), with its technology, stage, name and county |

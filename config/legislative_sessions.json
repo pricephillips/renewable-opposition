@@ -1,0 +1,2601 @@
+{
+  "_about": [
+    "The state legislative session model (scripts/legislative_sessions.py, shared core scripts/legislative_session_core.py).",
+    "One entry per state: its carryover rule and one record per session that LegiScan lists for it. A session record says",
+    "when the session convened, when it adjourned sine die, and when its unpassed bills die (death_date), each from a",
+    "quoted source. A record counts only after a legislative-clerk drafted it and a blind-reviewer, reading the sources",
+    "without the draft, reached the same dates (drafted_by and reviewed_by differ). A new state, or a new session, is a",
+    "new entry here, written by `python scripts/legislative_sessions.py apply`; never by hand without both readings."
+  ],
+  "format_version": 1,
+  "death_rules": {
+    "at_adjournment": "Unpassed bills die when the session adjourns sine die. death_date equals adjourned_sine_die.",
+    "at_term_end": "Bills carry over from the first regular session of the legislative term to the second, and unpassed bills die when the term ends or the second session adjourns sine die, whichever the source says ends them. death_date is that day.",
+    "unless_continued": "Unpassed bills die at sine die adjournment unless a committee or the house continued them to the next session; continuation_pattern matches the action that continues a bill."
+  },
+  "legiscan_session_check": {
+    "_about": "fetch_legiscan.py reads LegiScan's getSessionList for a state at most once per refresh_days, and only for a state with a session whose sine_die flag is not yet 1, to cross-check the calendar. Capped per run.",
+    "refresh_days": 30,
+    "max_calls_per_run": 55
+  },
+  "states": {
+    "AL": {
+      "legislature": "Legislature of Alabama (Senate and House of Representatives)",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each annual regular session is limited to 30 meeting days within 105 calendar days, and a special session to 12 legislative days within 30 calendar days. No constitutional, statutory or rule provision found carries an unpassed bill into a later session; a bill not passed dies when its session adjourns sine die.",
+        "citation": "Alabama Legislature, Session Information (alaleg.gov); Constitution of Alabama of 2022, Article IV (session limits)",
+        "source_url": "https://alaleg.gov/session-info",
+        "quote": "The length of the regular session is limited to 30 meeting days within a period of 105 calendar days."
+      },
+      "sessions": [
+        {
+          "key": "AL-2026RS",
+          "name": "2026 Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-13",
+          "adjourned_sine_die": "2026-04-09",
+          "death_date": "2026-04-09",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct1.pdf",
+              "quote": "2026 LEGISLATIVE SESSION CALENDAR (Updated October 1, 2026) ... Alabama Jan. 13 April 9"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://alaleg.gov/session-info",
+              "quote": "The Legislature convenes in regular annual sessions on the first Tuesday in February, except (1) in the last year of a four-year term, when the session will begin on the second Tuesday in January."
+            },
+            {
+              "kind": "news",
+              "url": "https://www.alreporter.com/2026/04/21/alabama-2026-legislative-report-sine-die/",
+              "quote": "The Legislature adjourned sine die on Day 30, Thursday, April 9, ending the 2026 Regular Session."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct13.pdf",
+              "quote": "Alabama Jan. 13 April 9"
+            },
+            {
+              "kind": "news",
+              "url": "https://www.alabar.org/news/2026-legislative-update-april-10-2026/",
+              "quote": "The Senate and House have adjourned sine die."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "AL-2026SP1",
+          "name": "First Special Session 2026",
+          "kind": "special",
+          "legiscan_session_names": [
+            "First Special Session 2026"
+          ],
+          "convened": "2026-05-04",
+          "adjourned_sine_die": "2026-05-08",
+          "death_date": "2026-05-08",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct1.pdf",
+              "quote": "Special Session Convene Adjourn ... May 4 May 8 Re: Congressional maps [Alabama row]"
+            },
+            {
+              "kind": "news",
+              "url": "https://www.alreporter.com/2026/05/01/gov-ivey-calls-special-session-as-alabama-renews-congressional-map-fight/",
+              "quote": "The special session will begin May 4 at 4 p.m."
+            },
+            {
+              "kind": "news",
+              "url": "https://www.wbrc.com/2026/05/09/special-session-bills-pass-amid-protests-get-gov-iveys-signature/",
+              "quote": "Gov. Ivey has signed both special session bills after lawmakers passed the bill along party lines Friday afternoon."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://alaleg.gov/session-info",
+              "quote": "Special sessions of the Legislature may be called by the Governor, with the Proclamation listing the subjects which the Governor wishes considered. These sessions are limited to 12 legislative days within a 30 calendar day span."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct13.pdf",
+              "quote": "May 4 May 8 Re: Congressional"
+            },
+            {
+              "kind": "news",
+              "url": "https://yellowhammernews.com/alabama-lawmakers-pass-governor-ivey-signs-contingency-plan-to-fix-racially-gerrymandered-disgrace/",
+              "quote": "Alabama Speaker of the House Nathaniel Ledbetter (R-Rainsville) left no room for interpretation in a statement following Friday’s sine die adjournment."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "AZ": {
+      "legislature": "Arizona State Legislature",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "When all bills are passed, defeated or held, the session adjourns sine die and stays adjourned until the following January unless called into special session. Each regular session's bills are introduced or prefiled for that session (Senate Rule 6 D, House Rule on prefiling), and no rule read carries an unpassed bill from the first regular session to the second, so unpassed bills die at the sine die adjournment of their session.",
+        "citation": "Arizona Legislature, From Idea to Bill to Law (legislative publication); Senate Rule 6 D and House rules of the 57th Legislature (prefiling per session)",
+        "source_url": "https://www.azleg.gov/alisPDFs/BillToLaw.pdf",
+        "quote": "When all bills are passed, defeated, or held the business of the legislature is over and the session is adjourned. The term “sine die” is Latin for “without a day” or “indefinitely”. Both definitions apply, for the legislature adjourns immediately and will stay adjourned until the following January unless called into special session."
+      },
+      "sessions": [
+        {
+          "key": "AZ-57-2R",
+          "name": "Fifty-seventh Legislature, Second Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "Fifty-seventh Legislature - Second Regular Session (2026)"
+          ],
+          "convened": "2026-01-12",
+          "adjourned_sine_die": "2026-06-13",
+          "death_date": "2026-06-13",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.azsenate.gov/alispdfs/2026SessionTimeline.pdf",
+              "quote": "57th Legislature, 2nd Regular Session 2026 SESSION TIMELINE JANUARY 2026 Monday 1/12 Session Begins"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.azleg.gov/",
+              "quote": "The Arizona Legislature has adjourned Sine Die 2026 – Fifty-seventh Legislature – Second Regular Session: June 13, 2026 10:06 A.M."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.azleg.gov/alisPDFs/BillToLaw.pdf",
+              "quote": "Generally, unused vehicle bills never come to a vote on the floor and die with the end of the session"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.azsenate.gov/alispdfs/SenateRules2025-2026.pdf",
+              "quote": "Bills, resolutions and memorials may be prefiled for introduction in the second regular session during the period from November 15 next preceding the second regular session until the first day of the second regular session."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://azleg.gov/alisPDFs/council/legman.pdf",
+              "quote": "Adjournment sine die, literally adjournment “without a day,” marks the end of the legislative session and terminates all unfinished business because it does not set a time for reconvening."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "AZ-58-1R",
+          "name": "Fifty-eighth Legislature, First Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "Fifty-eighth Legislature - First Regular Session (2027)"
+          ],
+          "convened": "2027-01-11",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.azsenate.gov/alispdfs/2027SessionTimeline.pdf",
+              "quote": "58th Legislature, 1st Regular Session 2027 SESSION TIMELINE JANUARY 2027 Monday 1/11 Session Begins"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.azsenate.gov/alispdfs/SenateRules2025-2026.pdf",
+              "quote": "Bills, resolutions and memorials may be prefiled by any member-elect for introduction in the first regular session during the period following the certification of election of members by the Secretary of State until the first day of the first regular session."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://azleg.gov/alisPDFs/council/legman.pdf",
+              "quote": "Each regular session begins on the second Monday in January and adjourns sine die (i.e., terminates for the year) no later than Saturday of the week in which the 100th day from the beginning of the regular session falls."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "CA": {
+      "legislature": "California State Legislature",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "The Legislature sits in one two-year regular session. Under Article IV, Section 3(a) of the California Constitution, as cited in the Legislature's calendar and the Assembly Journal, the session adjourns sine die at midnight on November 30 of the even-numbered year, and unpassed bills die then. A bill introduced in the odd-numbered year must also pass its house of origin by January 31 of the even-numbered year (Art. IV, Sec. 10(c)).",
+        "citation": "Cal. Const. art. IV, sec. 3(a); art. IV, sec. 10(c); Joint Rule 51",
+        "source_url": "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/adj113026.pdf",
+        "quote": "At 12 midnight, Monday, November 30, 2026, pursuant to the provisions of Article IV, Section 3(a) of the California Constitution and Joint Rule 51, the 2025−26 Regular Session of the Legislature adjourned sine die."
+      },
+      "sessions": [
+        {
+          "key": "CA-2025-26RS",
+          "name": "2025–26 Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2025-2026 Regular Session"
+          ],
+          "convened": "2024-12-02",
+          "adjourned_sine_die": "2026-11-30",
+          "death_date": "2026-11-30",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/adj120224.pdf",
+              "quote": "Pursuant to the provisions of the Constitution of the State of California, at the hour of 12 o’clock meridian, the 2025–26 Regular Session of the California Legislature was called to order by Sue Parker, Chief Clerk of the Assembly for the 2023–24 Regular Session."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/adj113026.pdf",
+              "quote": "At 12 midnight, Monday, November 30, 2026, pursuant to the provisions of Article IV, Section 3(a) of the California Constitution and Joint Rule 51, the 2025−26 Regular Session of the Legislature adjourned sine die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.assembly.ca.gov/media/2331",
+              "quote": "Nov. 30 Adjournment sine die at midnight (Art. IV, Sec. 3(a))."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.senate.ca.gov/system/files/2026-04/2026-proposed-calendar-updated-march-2026.pdf",
+              "quote": "Dec. 7 12 Noon convening of the 2027-28 Regular Session (Art. IV, Sec. 3(a))."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://clerk.assembly.ca.gov/node/6104",
+              "quote": "Adjournment sine die at midnight November 30 of the even year of every two year Session."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2025dec22.pdf",
+              "quote": "California Dec. 2 Sept. 13 ... Organizational session 12/2/24"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-1 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-1 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "CO": {
+      "legislature": "Colorado General Assembly",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each regular session is annual. At sine die adjournment, measures still in committee are returned to their house because the session has ended; no constitutional, statutory or rule provision read carries an unpassed bill into the next regular session, so unpassed bills die at the sine die adjournment of the session.",
+        "citation": "Journal of the Senate, Second Regular Session, Seventy-fifth General Assembly (committee reports after adjournment sine die); Colorado Constitution, Article V, Section 7 as quoted by Legislative Council Staff",
+        "source_url": "https://leg.colorado.gov/senate/journal",
+        "quote": "Adjournment Sine Die of the second regular session of the seventy-fifth assembly having passed, SB26-049 is returned herewith to the Senate."
+      },
+      "sessions": [
+        {
+          "key": "CO-2026RS",
+          "name": "Second Regular Session, Seventy-fifth General Assembly",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-14",
+          "adjourned_sine_die": "2026-05-13",
+          "death_date": "2026-05-13",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://leg.colorado.gov/senate/journal",
+              "quote": "Seventy-Fifth General Assembly Second Regular Session at Denver, the State Capitol Convened January 14, 2026 Adjourned sine die May 13, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://leg.colorado.gov/",
+              "quote": "The Second Regular Session of the Seventy-fifth General Assembly adjourned sine die on May 13, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://content.leg.colorado.gov/sites/default/files/images/5._start_date_for_2026_session-accessible.pdf",
+              "quote": "meet in regular session at 10:00 a.m. no later than the second Wednesday of January each year, and the earliest it can meet is on or after January 1."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://content.leg.colorado.gov/sites/default/files/colorado-legislative-rules-2025-accessible.pdf",
+              "quote": "A motion to postpone consideration of a measure for more than 30 days or until a date beyond the date for adjournment sine die of the legislative session is considered a motion to postpone indefinitely."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "CT": {
+      "legislature": "Connecticut General Assembly",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each regular session must adjourn by the constitutional deadline (even-numbered years: not later than the first Wednesday after the first Monday in May). No opened source states a rule that carries bills into the next session. A session reconvened after adjournment to reconsider vetoed bills is limited to those bills.",
+        "citation": "Connecticut Constitution, Article Third, section 2, as amended (Session Scheduling Rules page)",
+        "source_url": "https://cga.ct.gov/asp/Content/Adjourn.asp",
+        "quote": "The reconvened session shall be for the sole purpose of reconsidering and, if the assembly so desires, repassing such bills."
+      },
+      "sessions": [
+        {
+          "key": "CT-2026RS",
+          "name": "2026 Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 General Assembly"
+          ],
+          "convened": "2026-02-04",
+          "adjourned_sine_die": "2026-05-06",
+          "death_date": "2026-05-06",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.cga.ct.gov/2026/jnl/S/pdf/2026SJL00204-R00-JNL.PDF",
+              "quote": "On Wednesday after the first Monday this 4th of February, 2026 A.D., the date by the Constitution of the State of Connecticut for the meeting of the General Assembly, the Senate convened in the Senate Chamber in the Capitol in Hartford at 10:15 a.m."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.cga.ct.gov/2026/jnl/S/pdf/2026SJL00506-R00-JNL.PDF",
+              "quote": "On motion of Senator Duff of the 25th, the Senate at 11:55 p.m. adjourned sine die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.cga.ct.gov/2026/jnl/S/pdf/2026SJL00615-R00VS1-JNL.PDF",
+              "quote": "On Monday, the 15th of June, A.D. 2026, in accordance with the Constitution of the State of Connecticut and the Call of the Secretary of the State, the Senate reconvened at the State Capitol and was called to order at 10:29 A.M."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://cga.ct.gov/asp/Content/Adjourn.asp",
+              "quote": "not later than the first Wednesday after the first Monday in May"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.cga.ct.gov/asp/Content/constitutions/Constitution_State_CT.pdf",
+              "quote": "The general assembly shall adjourn each regular session in the odd-numbered years not later than the first Wednesday after the first Monday in June and in the even-numbered years not later than the first Wednesday after the first Monday in May and shall adjourn each special session upon completion of its business."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "FL": {
+      "legislature": "Florida Legislature (Senate and House of Representatives)",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each regular session lasts at most sixty consecutive days and each special session at most twenty, unless extended by a three-fifths vote of each house. No constitutional, statutory or rule provision found carries an unpassed bill into a later session, so a bill not passed dies when its session adjourns sine die; special session bills die at that special session's sine die adjournment.",
+        "citation": "Constitution of the State of Florida, Article III, Section 3(b) and 3(d)",
+        "source_url": "https://www.flsenate.gov/Laws/Constitution",
+        "quote": "(d) LENGTH OF SESSIONS. A regular session of the legislature shall not exceed sixty consecutive days, and a special session shall not exceed twenty consecutive days, unless extended beyond such limit by a three-fifths vote of each house."
+      },
+      "sessions": [
+        {
+          "key": "FL-2026RS",
+          "name": "Fifty-eighth Regular Session (2026 Regular Session)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-13",
+          "adjourned_sine_die": "2026-03-13",
+          "death_date": "2026-03-13",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.flsenate.gov/usercontent/session/archive/journals/2026/2026-sj-bound-vI.pdf",
+              "quote": "Tuesday, January 13, 2026 ... Beginning the Fifty-eighth Regular Session of the Legislature of Florida convened under the Florida"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.flsenate.gov/usercontent/session/archive/journals/2026/2026-sj-bound-vII.pdf",
+              "quote": "CONTINUATION OF FIFTY-EIGHTH REGULAR SESSION UNDER THE CONSTITUTION AS REVISED IN 1968 JANUARY 13 THROUGH MARCH 13, 2026 ... Friday, March 13, 2026 ... ADJOURNMENT On motion by Senator Passidomo, the Senate adjourned sine die at 3:14 p.m."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.flsenate.gov/Laws/Constitution",
+              "quote": "(b) REGULAR SESSIONS. A regular session of the legislature shall convene on the first Tuesday after the first Monday in March of each odd-numbered year, and on the second Tuesday after the first Monday in January of each even-numbered year."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "FL-2026D",
+          "name": "Special Session D (2026)",
+          "kind": "special",
+          "legiscan_session_names": [
+            "2026 Fourth Special Session"
+          ],
+          "convened": "2026-04-28",
+          "adjourned_sine_die": "2026-04-29",
+          "death_date": "2026-04-29",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.flsenate.gov/usercontent/session/archive/journals/2026/2026-sj-bound-vII.pdf",
+              "quote": "SPECIAL SESSION D APRIL 28 - 29, 2026 At a Special Session of the Legislature convened by proclamation of The Honorable Ron DeSantis, Governor, State of Florida ... On motion by Senator Passidomo, the Senate in Special Session adjourned sine die at 3:04 p.m."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "FL-2026E",
+          "name": "Special Session E (2026)",
+          "kind": "special",
+          "legiscan_session_names": [
+            "2026 Fifth Special Session"
+          ],
+          "convened": "2026-05-12",
+          "adjourned_sine_die": "2026-05-29",
+          "death_date": "2026-05-29",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.flsenate.gov/usercontent/session/archive/journals/2026/2026-sj-bound-vII.pdf",
+              "quote": "SPECIAL SESSION E May 12 - 29, 2026 At a Special Session of the Legislature convened by proclamation of The Honorable Ben Albritton, President of the Florida Senate and The Honorable Daniel Perez, Speaker of the Florida House of Representatives ... On motion by Senator Passidomo, the Senate in Special Session adjourned sine die at 1:56 p.m."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct1.pdf",
+              "quote": "Florida Jan. 13 March 13 May 12 May 29 Re: Budget"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "FL-2026F",
+          "name": "Special Session F (2026)",
+          "kind": "special",
+          "legiscan_session_names": [
+            "2026 Sixth Special Session"
+          ],
+          "convened": "2026-06-01",
+          "adjourned_sine_die": "2026-06-02",
+          "death_date": "2026-06-02",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.flsenate.gov/usercontent/session/archive/journals/2026/2026-sj-bound-vII.pdf",
+              "quote": "SPECIAL SESSION F JUNE 1 - 2, 2026 At a Special Session of the Legislature convened by proclamation of The Honorable Ron DeSantis, Governor, State of Florida ... On motion by Senator P assidomo, the Senate in Special Session adjourned sine die at 1:19 p.m."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct1.pdf",
+              "quote": "June 1 June 3 Re: Ad Valorem Taxation"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "6/1/2026 6/2/2026 Re: Ad Valorem Taxation"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "FL-2027RS",
+          "name": "2027 Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2027 Regular Session"
+          ],
+          "convened": "2027-03-02",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.flsenate.gov/Session/Calendar/2027/Session%20Dates%202026-11-18%20130143.PDF",
+              "quote": "March 2, 2027 Regular Session convenes (Article III, section 3(b), State Constitution) ... April 30, 2027 60th day – Last day of Regular Session (Article III, section 3(d), State Constitution)"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.flsenate.gov/",
+              "quote": "The Senate convened in Organization Session on November 17, 2026. ... The Regular Session convenes on Tuesday, March 2, 2027."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.flsenate.gov/Laws/Constitution",
+              "quote": "(b) REGULAR SESSIONS. A regular session of the legislature shall convene on the first Tuesday after the first Monday in March of each odd-numbered year, and on the second Tuesday after the first Monday in January of each even-numbered year."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "GA": {
+      "legislature": "Georgia General Assembly (Senate and House of Representatives)",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "The General Assembly sits as a two-year body (2025-2026). A bill introduced in the 2025 regular session that was not finally acted on carried over to the 2026 regular session; bills of the term not passed when the 2026 regular session adjourned sine die did not carry into any later session. The constitutional text (Georgia Constitution, Article III, Section IV, Paragraph I) could not be opened from an official host, so the rule rests on a news statement of the two-year cycle and the session calendar.",
+        "citation": "Georgia Constitution, Article III, Section IV, Paragraph I (text not opened); AJC, January 7, 2026",
+        "source_url": "https://www.ajc.com/politics/2026/01/will-georgia-lawmakers-revive-any-bills-left-unfinished-in-2025",
+        "quote": "operates on a two-year cycle, meaning any legislation filed last year is still in play"
+      },
+      "sessions": [
+        {
+          "key": "GA-2025-2026",
+          "name": "2025-2026 Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2025-2026 Regular Session"
+          ],
+          "convened": "2025-01-13",
+          "adjourned_sine_die": "2026-04-02",
+          "death_date": "2026-04-02",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2025dec1.pdf",
+              "quote": "2025 LEGISLATIVE SESSION CALENDAR (Updated December 1, 2025) ... Georgia Jan. 13 April 4"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct1.pdf",
+              "quote": "2026 LEGISLATIVE SESSION CALENDAR (Updated October 1, 2026) ... Georgia Jan. 12 April 2"
+            },
+            {
+              "kind": "news",
+              "url": "https://www.ajc.com/politics/2026/04/sine-die-live-updates-final-day-of-2026-georgia-legislative-session/",
+              "quote": "Thursday, April 2, 2026 ... past midnight when the two chambers adjourned"
+            },
+            {
+              "kind": "news",
+              "url": "https://www.ajc.com/politics/2026/01/will-georgia-lawmakers-revive-any-bills-left-unfinished-in-2025",
+              "quote": "operates on a two-year cycle, meaning any legislation filed last year is still in play"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "Georgia 01/12/2026 04/02/2026 06/17/2026 06/23/2026 Re: Redistricting"
+            },
+            {
+              "kind": "news",
+              "url": "https://georgiacourts.gov/enacted-legislation/",
+              "quote": "The 2026 Session of the 159 th Georgia General Assembly convened on January 12, 2026, and adjourned Sine Die on April 2, 2026."
+            },
+            {
+              "kind": "news",
+              "url": "https://www.griceconnect.com/amp/local-news/rep-lehman-franklin-under-the-gold-dome-week-1-10103497",
+              "quote": "On Monday, January 13, the Georgia House of Representatives convened for the first day of the 2025 legislative session, marking the start of a new biennium for the 158th Georgia General Assembly"
+            },
+            {
+              "kind": "news",
+              "url": "https://thecitizen.com/?p=127296",
+              "quote": "On Monday, January 13, 2025, the Georgia House of Representatives convened for the first day of the 2025 legislative session"
+            }
+          ],
+          "reading_differences": "convened 2025-01-13 vs blank",
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "GA-2026SS",
+          "name": "2026 Special Session",
+          "kind": "special",
+          "legiscan_session_names": [
+            "2026 Special Session"
+          ],
+          "convened": "2026-06-17",
+          "adjourned_sine_die": "2026-06-23",
+          "death_date": "2026-06-23",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct1.pdf",
+              "quote": "Georgia Jan. 12 April 2 June 17 June 23 Re: Redistricting"
+            },
+            {
+              "kind": "news",
+              "url": "https://www.ajc.com/politics/2026/06/georgias-special-legislative-session-ends-with-no-redistricting/",
+              "quote": "a five-day special session that began with protesters marching in the street"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "Georgia 01/12/2026 04/02/2026 06/17/2026 06/23/2026 Re: Redistricting"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "HI": {
+      "legislature": "Hawaii State Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "A bill pending at the final adjournment of the regular session in an odd-numbered year carries over with the same status to the regular session in the even-numbered year. All bills die at the end of the second regular session of the biennium.",
+        "citation": "Hawaii Constitution, Article III, section 15",
+        "source_url": "https://lrb.hawaii.gov/constitution/",
+        "quote": "Any bill pending at the final adjournment of a regular session in an odd-numbered year shall carry over with the same status to the next regular session."
+      },
+      "sessions": [
+        {
+          "key": "HI-2026RS",
+          "name": "Regular Session of 2026",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-21",
+          "adjourned_sine_die": "2026-05-08",
+          "death_date": "2026-05-08",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "constitution",
+              "url": "https://lrb.hawaii.gov/constitution/",
+              "quote": "The legislature shall convene annually in regular session at 10:00 o’clock a.m. on the third Wednesday in January."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://lrb.hawaii.gov/wp-content/uploads/2026_Passed.pdf",
+              "quote": "This publication reflects data recorded up to and including May 8, 2026, which is the date that the Legislature adjourned sine die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://lrb.hawaii.gov/wp-content/uploads/2026_SupplementalInfo.pdf",
+              "quote": "This publication contains important information concerning the bills passed by the Hawaii State Legislature during the Regular Session of 2026, which adjourned sine die on May 8, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://lrb.hawaii.gov/wp-content/uploads/2002_Enactment-of-Bills-into-Law-by-the-Hawaii-Legislature.pdf",
+              "quote": "All bills, whenever introduced, die permanently at the end of the second regular session."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://data.capitol.hawaii.gov/docs/sessioncalendar2026.pdf",
+              "quote": "JAN 21 OPENING DAY – Hawaii’s constitution mandates that the regular legislative session starts at 10:00 a.m. on the third Wednesday of January."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://data.capitol.hawaii.gov/sessions/journal/House/2026/HOUSEJOURNAL_05-08-26_DAY58_.PDF",
+              "quote": "The motion was put to vote by the Chair and carried, and at 1:08 p.m., the Speaker rapped her gavel and declared the House of Representatives of the Thirty-Third Legislature of the State of Hawai’i, Regular Session of 2026, adjoumed Sine Die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://data.capitol.hawaii.gov/sessions/session2026/OrderOfTheDay/SOD_05-08-26_.HTM",
+              "quote": "INFORMING THE HOUSE AND GOVERNOR THAT THE SENATE IS READY TO ADJOURN SINE DIE."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://lrb.hawaii.gov/constitution",
+              "quote": "Any bill pending at the final adjournment of a regular session in an odd-numbered year shall carry over with the same status to the next regular session."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "IL": {
+      "legislature": "Illinois General Assembly",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "The General Assembly is a continuous body during the two-year term for which members of the House are elected, and it convenes each year on the second Wednesday of January. Bills carry over from the first year to the second and unpassed bills die when the term ends, when the next General Assembly convenes.",
+        "citation": "Ill. Const. art. IV, sec. 5(a)",
+        "source_url": "https://codes.findlaw.com/il/constitution-of-the-state-of-illinois/il-const-art-4-sect-5/",
+        "quote": "The General Assembly shall convene each year on the second Wednesday of January. The General Assembly shall be a continuous body during the term for which members of the House of Representatives are elected"
+      },
+      "sessions": [
+        {
+          "key": "IL-104GA",
+          "name": "104th General Assembly",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "104th General Assembly"
+          ],
+          "convened": "2025-01-08",
+          "adjourned_sine_die": "",
+          "death_date": "2027-01-13",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2025dec22.pdf",
+              "quote": "Illinois Jan. 8 May 31 ... lame duck session 1/4/25 - 1/7/25; In recess 2/8/25-2/18/25; Veto session 10/14/25 - 10/30/25"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf",
+              "quote": "Illinois Jan. 14 * ... *=Legislature meets throughout the year."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://codes.findlaw.com/il/constitution-of-the-state-of-illinois/il-const-art-4-sect-5/",
+              "quote": "The General Assembly shall convene each year on the second Wednesday of January."
+            },
+            {
+              "kind": "news",
+              "url": "https://iccta.memberclicks.net/assets/docs/Captiol_Reports/EOS%20Report%202026-JN.pdf",
+              "quote": "The General Assembly is scheduled to return November 17-19 and December 1-3, 2026, with a strong probability of a Lame Duck session before the January 13, 2027, inauguration of the 105th General Assembly."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.ilga.gov/Documents/House/journals/104/2025/HJ104001R.pdf",
+              "quote": "At a regular session of the One Hundred Fourth General Assembly of the State of Illinois, begun and held at the University of Illinois at Springfield at 12:00 o'clock noon, on the second Wednesday of January in the year of our Lord 2025, pursuant to the provisions of Section 6(b), Article Four (4) of the Constitution of the State of Illinois."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.ilga.gov/House/Journals",
+              "quote": "1st Legislative Day, 1/8/2025, Regular Session"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.ilga.gov/commission/lrb/con4.htm",
+              "quote": "The General Assembly shall convene each year on the second Wednesday of January. The General Assembly shall be a continuous body during the term for which members of the House of Representatives are elected."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.ilga.gov/Uploads/Schedules/House/2027_105th_House_Spring_Session_Calendar.pdf",
+              "quote": "INAUGURATION 105th GENERAL ASSEMBLY"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-1 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-1 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "IN": {
+      "legislature": "Indiana General Assembly",
+      "carryover": {},
+      "sessions": []
+    },
+    "KS": {
+      "legislature": "Kansas Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Bills and concurrent resolutions under consideration when the odd-numbered-year regular session adjourns may be considered at the next even-numbered-year regular session as if there had been no adjournment. No provision read carries a measure beyond the even-numbered-year session, so unpassed bills of the biennium die at that session's sine die adjournment.",
+        "citation": "Kansas Constitution, Article 2, Section 8",
+        "source_url": "https://www.ksrevisor.gov/kanconst/093_002_0008.html",
+        "quote": "Bills and concurrent resolutions under consideration by the legislature upon adjournment of a regular session held in an odd-numbered year may be considered at the next succeeding regular session held in an even-numbered year, as if there had been no such adjournment."
+      },
+      "sessions": [
+        {
+          "key": "KS-2025-26",
+          "name": "2025-2026 biennium (2025 and 2026 regular sessions)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2025-2026 Regular Session"
+          ],
+          "convened": "2025-01-13",
+          "adjourned_sine_die": "2026-04-10",
+          "death_date": "2026-04-10",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year1/ready_for_publication/journal/daily_journal_senate_20250108141028.pdf",
+              "quote": "Monday, January 13, 2025, 2:00 p.m. In accordance with the provisions of the Constitution of the State of Kansas and KSA 46-142(d), the 2025 Session of the Kansas Legislature was called to order by Secretary of State, Scott Schwab."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/li/b2025_26/measures/documents/scr1626_enrolled.pdf",
+              "quote": "That the Legislature shall adjourn sine die at the close of business of the daily session convened on April 10, 2026; and"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/journal/daily_journal_senate_20260410113050.pdf",
+              "quote": "As provided by SCR 1626, Senator Blasi moved the Senate adjourn Sine Die. Motion carried. President Masterson there upon announced: By virtue of the authority vested in me as President of the Senate, I now declare the 2026 Session of the Kansas Senate adjourned Sine Die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/b2025_26/bills/download/?apn=b2025_26/year2/ready_for_publication/journal/daily_journal_house_20260410135117.pdf",
+              "quote": "The Legislature having adjourned sine die on April 10, 2026, there was no opportunity to reconsider the veto of Sub HB 2346, and the veto is sustained."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.ksrevisor.gov/kanconst/093_002_0008.html",
+              "quote": "Bills and concurrent resolutions under consideration by the legislature upon adjournment of a regular session held in an odd-numbered year may be considered at the next succeeding regular session held in an even-numbered year, as if there had been no such adjournment."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/b2025_26/documents/view/?apn=b2025_26/year1/ready_for_publication/journal/daily_journal_senate_20250108141028.odt",
+              "quote": "In accordance with the provisions of the Constitution of the State of Kansas and KSA 46-142(d), the 2025 Session of the Kansas Legislature was called to order by Secretary of State, Scott Schwab ."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/b2025_26/documents/view/?apn=b2025_26/year2/ready_for_publication/journal/daily_journal_senate_20260410113050.odt",
+              "quote": "As provided by SCR 16 26 , Senator Blasi moved the Senate adjourn Sine Die. Motion carried. President Masterson there upon announced: By virtue of the authority vested in me as President of the Senate, I now declare the 2026 Session of the Kansas Senate adjourned Sine Die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/b2025_26/documents/view/?apn=b2025_26/year2/ready_for_publication/journal/daily_journal_house_20260410135117.odt",
+              "quote": "The Legislature having adjourned sine die on April 10, 2026, there was no opportunity to reconsider the veto of Sub HB 2346 , and the veto is sustained."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://kslegislature.gov/static/docs/kansas_legislative_procedure.c2eb5d2f2675.pdf",
+              "quote": "Upon final adjournment in 2006, all bills still under consideration automatically die."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "KY": {
+      "legislature": "Kentucky General Assembly (Senate and House of Representatives)",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "The constitution carries legislation over only between the two parts of an odd-numbered year session. No provision found carries an unpassed bill from one regular session to the next; an even-numbered year session may not continue beyond sixty legislative days or extend beyond April 15, and a bill not enacted dies when the session adjourns sine die.",
+        "citation": "Constitution of Kentucky, Sections 36 and 42",
+        "source_url": "https://apps.legislature.ky.gov/law/constitution/Constitution/ViewConstitution?rsn=40",
+        "quote": "Any legislation introduced but not enacted in the first part of the session shall be carried over into the second part of the session."
+      },
+      "sessions": [
+        {
+          "key": "KY-2026RS",
+          "name": "2026 Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-06",
+          "adjourned_sine_die": "2026-04-15",
+          "death_date": "2026-04-15",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://apps.legislature.ky.gov/record/26rs/record.html",
+              "quote": "Adjourned Wednesday, April 15, 2026, Sine Die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.ky.gov/Documents/26RS_Calendar.pdf",
+              "quote": "2026 REGULAR SESSION CALENDAR [Updated 04.13.26] ... (1) [Tuesday, January 6] ... SINE DIE"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://apps.legislature.ky.gov/law/constitution/Constitution/ViewConstitution?rsn=40",
+              "quote": "(2) The General Assembly shall then adjourn until the first Tuesday after the first Monday in January of the following even-numbered years, at which time the General Assembly shall convene in regular session."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://apps.legislature.ky.gov/law/constitution/Constitution/ViewConstitution?rsn=46",
+              "quote": "nor shall a session of the General Assembly occurring in even- numbered years continue beyond sixty legislative days, nor shall it extend beyond April 15"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://apps.legislature.ky.gov/recorddocuments/bill/26RS/hcr137/orig_bill.pdf",
+              "quote": "When the House of Representatives and the Senate adjourn on 6 Wednesday, April 15, 2026, they do adjourn sine die, and they shall not convene again 7 until the first occurring of the 2027 Regular Session on Tuesday, January 5, 2027, or an 8 extraordinary session upon call by the Governor."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://apps.legislature.ky.gov/record/26rs/hcr137.html",
+              "quote": "04/15/26 taken from Committee on Committees (H) placed in the Orders of the Day adopted by voice vote received in Senate adopted by voice vote"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://apps.legislature.ky.gov/Law/Constitution/Constitution/ViewConstitution?rsn=40",
+              "quote": "(2) The General Assembly shall then adjourn until the first Tuesday after the first Monday in January of the following even-numbered years, at which time the General Assembly shall convene in regular session."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "Kentucky 01/06/2026 04/15/2026 Veto recess 04/01/2026-04/13/2026"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "MA": {
+      "legislature": "General Court of the Commonwealth of Massachusetts",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Matters pending at the end of the first annual session carry over into the second annual session of the same General Court in the same status (Joint Rule 12B). Formal business of the second annual session ends on the last day of July, with limited exceptions (Joint Rule 12A); informal sessions continue. Members' terms run to the first Wednesday in January of the third year after their election, when the next General Court convenes, and unpassed matters of the General Court end then.",
+        "citation": "Mass. Const. amend. art. LXXXII; Joint Rules 12A and 12B (194th General Court)",
+        "source_url": "https://malegislature.gov/Laws/Rules/Joint",
+        "quote": "Any matter pending before the General Court at the end of the first annual session and any special session held in the same year shall carry over into the second annual session of the same General Court in the same legislative status as it was at the conclusion of the first annual session or any special session held during that year;"
+      },
+      "sessions": [
+        {
+          "key": "MA-194GC",
+          "name": "194th General Court",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "194th General Court"
+          ],
+          "convened": "2025-01-01",
+          "adjourned_sine_die": "",
+          "death_date": "2027-01-06",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://malegislature.gov/ClerksOffice/Senate/Deadlines",
+              "quote": "JANUARY 1, 2025 ... House and Senate convene."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://malegislature.gov/ClerksOffice/House/Deadlines",
+              "quote": "JULY 31, 2026. Last day of July of the 2nd Annual Session. Last day for formal sessions."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://malegislature.gov/Laws/Rules/Joint",
+              "quote": "and all formal business of the second annual session shall be concluded not later than the last day of July of that calendar year; provided, however, that the Senate and House of Representatives may convene for formal business solely for the purposes of considering: (i) reports of committees of conference formed on or before the last day of July of the second annual session,"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://malegislature.gov/Laws/Constitution",
+              "quote": "The terms of senators and representatives shall begin with the first Wednesday in January succeeding their election and shall extend to the first Wednesday in January in the third year following their election"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf",
+              "quote": "Massachusetts Jan. 1 * ... *=Legislature meets throughout the year."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://malegislature.gov/Journal/House/194/hj01012025.pdf",
+              "quote": "The one hundred and ninety-fourth General Court of the Commonwealth of Massachusetts convened at the State House in Boston on the first Wednesday of January, being the first day of the year two thousand twenty-five"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://malegislature.gov/Journal/House/194/hj12092026.pdf",
+              "quote": "Ordered, That when the House adjourns today, it adjourn to meet tomorrow at eleven o'clock A.M."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://malegislature.gov/Journal/House/193/hj12302024.pdf",
+              "quote": "Under the provisions of Article X of the Amendments to the Constitution, the second annual session of the 193rd General Court was dissolved on the day next preceding the first Wednesday of January, without any proclamation or other act of Her Excellency the Governor."
+            }
+          ],
+          "reading_differences": "death_date 2027-01-06 vs 2027-01-05; the later is kept",
+          "drafted_by": "agent:legislative-clerk-1 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-1 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "MD": {
+      "legislature": "General Assembly of Maryland (Senate of Maryland and House of Delegates)",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each annual regular session lasts at most ninety consecutive days (extendable by up to thirty days by a three-fifths resolution). No constitutional, statutory or rule provision found carries an unpassed bill into the next session; a bill not passed by both houses when the session adjourns sine die dies and must be reintroduced with a new number.",
+        "citation": "Constitution of Maryland, Article III, Sections 14 and 15",
+        "source_url": "https://msa.maryland.gov/msa/mdmanual/43const/html/03art3.html",
+        "quote": "SEC. 15. (1) The General Assembly may continue its session so long as in its judgment the public interest may require, for a period not longer than ninety days in each year. The ninety days shall be consecutive unless otherwise provided by law. The General Assembly may extend its session beyond ninety days, but not exceeding an additional thirty days, by resolution concurred in by a three-fifths vote of the membership in each House."
+      },
+      "sessions": [
+        {
+          "key": "MD-2026RS",
+          "name": "2026 Regular Session (449th Session of the General Assembly)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-14",
+          "adjourned_sine_die": "2026-04-13",
+          "death_date": "2026-04-13",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://mgaleg.maryland.gov/Pubs/Other/2026rs-Session-dates.pdf",
+              "quote": "January 14 GENERAL ASSEMBLY CONVENES (noon, Wednesday) ... April ... 13 90th Day ... ADJOURNMENT “SINE DIE” (Monday)"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://msa.maryland.gov/msa/mdmanual/07leg/html/sessions/2026.html",
+              "quote": "2026, January 14 - April 13 , Regular Session ... 449th session of General Assembly convened in Annapolis, Maryland January 14 - April 13, 2026"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://msa.maryland.gov/msa/mdmanual/43const/html/03art3.html",
+              "quote": "SEC. 15. (1) The General Assembly may continue its session so long as in its judgment the public interest may require, for a period not longer than ninety days in each year. The ninety days shall be consecutive unless otherwise provided by law. The General Assembly may extend its session beyond ninety days, but not exceeding an additional thirty days, by resolution concurred in by a three-fifths vote of the membership in each House."
+            },
+            {
+              "kind": "news",
+              "url": "https://conduitstreet.mdcounties.org/2022/04/08/a-quick-guide-to-the-last-day-of-session-4/",
+              "quote": "effectively defeated"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://mgaleg.maryland.gov/Pubs/Other/2025-Interim-dates.pdf",
+              "quote": "14 First day of the 2026 session of the General Assembly"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "Maryland 01/14/2026 04/13/2026 08/03/2026 08/05/2026 Re: Redistricting"
+            },
+            {
+              "kind": "news",
+              "url": "https://southernmarylandchronicle.com/2026/04/14/the-storm-after-the-calm-placid-final-day-erupts-in-final-minutes-in-house-senate/",
+              "quote": "the ruckus scarcely died down until midnight, when Majority Leader David Moon (D-Montgomery) moved that the House adjourn Sine Die."
+            },
+            {
+              "kind": "news",
+              "url": "https://www.forevercumberland.com/?p=8030",
+              "quote": "Yesterday was the final day of Maryland’s 90-day General Assembly session, or Sine Die, in Annapolis."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "ME": {
+      "legislature": "Maine Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Bills pending at the end of a session may be carried over by joint order to a later session of the same Legislature; bills not finally disposed of die on adjournment or, if carried over, upon the conclusion of the Legislature (the two-year term).",
+        "citation": "Maine Legislature practice by joint order, as recorded in the Legislative Digest of Bills (Second Regular Session, 131st Legislature, Special Notice Regarding Carry Overs and Held Bills)",
+        "source_url": "https://legislature.maine.gov/doc/10996",
+        "quote": "No special session has been held as of the publication of this Digest and, if no additional legislative session is held, all bills carried over will die upon the conclusion of the 131st Legislature."
+      },
+      "sessions": [
+        {
+          "key": "ME-132L",
+          "name": "132nd Legislature (First Regular, First Special and Second Regular Sessions)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "132nd Legislature"
+          ],
+          "convened": "2024-12-04",
+          "adjourned_sine_die": "2026-04-29",
+          "death_date": "2026-04-29",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://legislature.maine.gov/doc/11927",
+              "quote": "First Regular Session convened Wednesday, December 4, 2024"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.maine.gov/doc/12558",
+              "quote": "Second Regular Session adjourned sine die Wednesday, April 29, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.maine.gov/doc/10996",
+              "quote": "all bills carried over will die upon the conclusion of the 131st Legislature."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.maine.gov/LawMakerWeb/summary.asp?paper=SP0800&SessionID=16",
+              "quote": "Joint Order, to Carry Over Certain Matters from the First Special Session of the 132nd Legislature"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "ME-133L",
+          "name": "133rd Legislature",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "133rd Legislature"
+          ],
+          "convened": "2026-12-02",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://legislature.maine.gov/house/",
+              "quote": "The First Regular Session of the 133rd Legislature convened on Wednesday, December 2, 2026 at 10:20 AM."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.maine.gov/",
+              "quote": "Statutory adjournment for the First Regular Session is June 16, 2027."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.maine.gov/house/Documents/JointRules",
+              "quote": "A member-elect may file bills and resolves for introduction with the Revisor of Statutes prior to the convening of each first regular session."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "MI": {
+      "legislature": "Michigan Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Each annual regular session adjourns without day on a day set by concurrent resolution. Business pending at the final adjournment of the odd-numbered year's session carries over with the same status to the next regular session; the constitution gives no carryover from the even-numbered year's session, so unpassed bills of the two-year Legislature die at the final adjournment of the second regular session.",
+        "citation": "Mich. Const. art. IV, sec. 13",
+        "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-IV-13",
+        "quote": "Each regular session shall adjourn without day, on a day determined by concurrent resolution, at twelve o'clock noon. Any business, bill or joint resolution pending at the final adjournment of a regular session held in an odd numbered year shall carry over with the same status to the next regular session."
+      },
+      "sessions": [
+        {
+          "key": "MI-103LEG",
+          "name": "103rd Legislature (Regular Sessions of 2025 and 2026)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "103rd Legislature"
+          ],
+          "convened": "2025-01-08",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.legislature.mi.gov/documents/2025-2026/Journal/House/htm/2025-HJ-01-08-001.htm",
+              "quote": "103rd Legislature REGULAR SESSION OF 2025 House Chamber, Lansing, Wednesday, January 8, 2025 ... were called to order by Richard J. Brown, Clerk of the preceding House."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-IV-13",
+              "quote": "The legislature shall meet at the seat of government on the second Wednesday in January of each year at twelve o'clock noon."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HCR-0004",
+              "quote": "A concurrent resolution providing for the final adjournment of the Legislature. ... 12/23/2025 adopted by Senate - referred to the Clerk for record"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.legislature.mi.gov/documents/2025-2026/concurrentresolutionadopted/House/htm/2026-HACRH-0010.htm",
+              "quote": "when the House of Representatives adjourns on Thursday, November 12, 2026, ... it stands adjourned until Tuesday, December 1, 2026, at 1:30 p.m."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf",
+              "quote": "Michigan Jan. 14 * ... *=Legislature meets throughout the year."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.legislature.mi.gov/documents/2025-2026/Journal/House/pdf/2025-HJ-01-08-001.pdf",
+              "quote": "Pursuant to the requirements of the Constitution, the Representatives-elect to the House of Representatives of the State of Michigan for the years 2025 and 2026, assembled in Representative Hall in the Capitol at Lansing on the second Wednesday in January, the 8th of January, 2025 at 12:00 o'clock noon"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.legislature.mi.gov/Legislature/RulesAndSchedules",
+              "quote": "Senate adjourned until Tuesday, December 15, 2026 10:00 AM Senate adjourned until 12/15/26 10:00 AM House adjourned until Tuesday, December 15, 2026 10:00 AM"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-1 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-1 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "MN": {
+      "legislature": "Minnesota Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Bills stay alive over the two-year biennium. Bills introduced in the odd-numbered year carry over to the even-numbered year; bills left unpassed when the chamber adjourns sine die at the end of the second year are dead.",
+        "citation": "Minnesota Legislature, Frequently Asked Questions (legislative practice under the joint and permanent rules)",
+        "source_url": "https://www.leg.mn.gov/leg/FAQ/faq?id=32",
+        "quote": "When the chamber adjourns sine die , at the end of the second year of a biennium, bills left on General Orders, Consent Calendar, or General Register are considered dead and lawmakers would need to re-introduce them following biennium."
+      },
+      "sessions": [
+        {
+          "key": "MN-94L",
+          "name": "94th Legislature (2025 Regular Session and 2026 Continuing Regular Session)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "94th Legislature 2025-2026"
+          ],
+          "convened": "2025-01-14",
+          "adjourned_sine_die": "2026-05-18",
+          "death_date": "2026-05-18",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.lrl.mn.gov/history/sessions",
+              "quote": "94th 2025 Regular Session 1/14/2025 5/19/2025"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.leg.mn.gov/leg/FAQ/faq?id=26",
+              "quote": "In fact, bills are technically alive over the course of a biennium so a bill that was introduced in the first year (odd year) of a biennium and didn't pass, it could still be discussed until final adjournment in the second year (even year)."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.house.mn.gov/cco/rules/jtrule/jtfull.asp",
+              "quote": "Adjournment of the regular session in any odd-numbered year to a date certain in the following year shall be equivalent to daily adjournment"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "MO": {
+      "legislature": "Missouri General Assembly",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "All bills remaining on the calendar of either house after 6:00 p.m. on the first Friday following the second Monday in May are tabled, and the General Assembly adjourns at midnight on May 30. No constitutional, statutory or rule provision read carries an unpassed bill from one regular session to the next; each regular session's unpassed bills die at its sine die adjournment.",
+        "citation": "Missouri Constitution, Article III, Section 20(a)",
+        "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=III%20%2020(a)&constit=y",
+        "quote": "The general assembly shall adjourn at midnight on May thirtieth until the first Wednesday after the first Monday of January of the following year, unless it has adjourned prior thereto. All bills in either house remaining on the calendar after 6:00 p.m. on the first Friday following the second Monday in May are tabled."
+      },
+      "sessions": [
+        {
+          "key": "MO-2026RS",
+          "name": "Second Regular Session, 103rd General Assembly",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-07",
+          "adjourned_sine_die": "2026-05-30",
+          "death_date": "2026-05-30",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://documents.house.mo.gov/billtracking/bills261/jrnpdf/jrn072.pdf",
+              "quote": "The Speaker declared the House of Representatives of the One Hundred Third General Assembly, convened in the Second Regular Session on January 7, 2026, adjourned sine die as of midnight, May 30, 2026, in accordance with the Constitution."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://revisor.mo.gov/main/OneSection.aspx?section=III%20%2020(a)&constit=y",
+              "quote": "All bills in either house remaining on the calendar after 6:00 p.m. on the first Friday following the second Monday in May are tabled."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://documents.house.mo.gov/billtracking/bills261/jrnpdf/jrn071.pdf",
+              "quote": "SEVENTY-FIRST DAY, FRIDAY, MAY 15, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://documents.house.mo.gov/billtracking/bills261/jrnpdf/jrn073.pdf",
+              "quote": "On motion of Representative Riley, the Veto Session of the One Hundred Third General Assembly, Second Regular Session, adjourned sine die pursuant to the Constitution."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://revisor.mo.gov/main/OneSection.aspx?section=III%20%2020(a)",
+              "quote": "All bills in either house remaining on the calendar after 6:00 p.m. on the first Friday following the second Monday in May are tabled."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.senate.mo.gov/04info/glossary.htm",
+              "quote": "Adjournment Sine Die - Final termination of the second regular session of each two-year General Assembly or a special legislative session."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "MO-2027RS",
+          "name": "First Regular Session, 104th General Assembly",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2027 Regular Session"
+          ],
+          "convened": "2027-01-06",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.house.mo.gov/Session.aspx",
+              "quote": "Dates of Interest Date Convene Wednesday, January 6 First Day of Session Friday, May 14 Last Day of Session Wednesday, September 15 Veto Session Bill Calendar First Day, Wednesday, January 6, 2027"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://revisor.mo.gov/main/OneSection.aspx?section=III%20%20%2020&constit=y",
+              "quote": "The general assembly shall meet on the first Wednesday after the first Monday in January following each general election. The general assembly may provide by law for the introduction of bills during the period between the first day of December and the first Wednesday after the first Monday of January."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://house.mo.gov/Session.aspx",
+              "quote": "Bill Calendar First Day, Wednesday, January 6, 2027"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://revisor.mo.gov/main/OneSection.aspx?section=III%20%20%2020&bid=31948",
+              "quote": "The general assembly shall meet on the first Wednesday after the first Monday in January following each general election. The general assembly may provide by law for the introduction of bills during the period between the first day of December and the first Wednesday after the first Monday of January."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "MS": {
+      "legislature": "Mississippi Legislature (Senate and House of Representatives)",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each regular session runs for a fixed number of calendar days under Section 36 of the Mississippi Constitution of 1890, which the Legislature may extend by thirty days by concurrent resolution; the resolution sets the hour of sine die adjournment. No provision found carries an unpassed measure into a later session; the Legislature's bill status record marks measures still pending at sine die as 'Died In Committee' or 'Died On Calendar' on that day, and measures also die earlier at the session's internal deadlines.",
+        "citation": "Mississippi Constitution of 1890, Section 36 (as invoked in 2026 House Concurrent Resolution No. 64); Mississippi Legislature bill status system",
+        "source_url": "https://billstatus.ls.state.ms.us/documents/2026/pdf/HC/HC0064SG.pdf",
+        "quote": "BE IT FURTHER RESOLVED, That the 2026 Regular Session of the Legislature will stand adjourned Sine Die at 11:59 p.m. on Wednesday, April 15, 2026."
+      },
+      "sessions": [
+        {
+          "key": "MS-2026RS",
+          "name": "2026 Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-06",
+          "adjourned_sine_die": "2026-04-15",
+          "death_date": "2026-04-15",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.ls.state.ms.us/documents/2026/pdf/HC/HC0064SG.pdf",
+              "quote": "That the 2026 Regular Session of the Legislature is extended for a period of thirty (30) days from the final day of the ninety (90) calendar days of the 2026 Regular Session of the Legislature, under the provisions of Section 36, Mississippi Constitution of 1890. ... That the 2026 Regular Session of the Legislature will stand adjourned Sine Die at 11:59 p.m. on Wednesday, April 15, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.ls.state.ms.us/2026/pdf/history/HC/HC0064.xml",
+              "quote": "03/30 (H) Adopted ... 03/31 (S) Adopted ... 04/01 (H) Enrolled Bill Signed 04/01 (S) Enrolled Bill Signed"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.ls.state.ms.us/2026/pdf/all_measures/allmsrs.xml",
+              "quote": "04/15 (S) Died In Committee ... 04/15 (H) Died On Calendar ... 04/15 (H) Veto Overridden"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.ls.state.ms.us/2026/pdf/history/HB/HB0001.xml",
+              "quote": "01/06 (H) Referred To Judiciary B"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2026oct1.pdf",
+              "quote": "Mississippi Jan. 6 April 5"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.lbo.ms.gov/sessions/2026/daily-actions?date=2026-01-06",
+              "quote": "Tuesday, January 6, 2026 23 actions Roll Call House Present"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.lbo.ms.gov/sessions/2026/daily-actions?date=2026-04-15",
+              "quote": "Wednesday, April 15, 2026 200 actions Roll Call House Present"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "MS-2026E2",
+          "name": "2026 Second Extraordinary Session",
+          "kind": "special",
+          "legiscan_session_names": [
+            "2026 Second Extraordinary Session"
+          ],
+          "convened": "2026-12-02",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.ls.state.ms.us/20262E/pdf/history/HB/HB0001.xml",
+              "quote": "12/02 (H) Referred To Judiciary B 12/02 (H) Title Suff Do Pass 12/02 (H) Passed ... 12/04 (H) Enrolled Bill Signed 12/04 (S) Enrolled Bill Signed 12/10 Approved by Governor"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.ls.state.ms.us/20262E/pdf/history/SB/SB2001.xml",
+              "quote": "12/02 (S) Referred To Judiciary, Division A ... 12/04 (S) Enrolled Bill Signed 12/04 (H) Enrolled Bill Signed 12/10 Approved by Governor"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.ls.state.ms.us/20262E/pdf/all_measures/allmsrs.xml",
+              "quote": "2026 Second Extraordinary Session Report of All Measures 12/11/2026 at 09:09 ... MS Supreme Court Districts; re-apportion and bring forward certain sections. ... 12/10 Approved by Governor"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://billstatus.lbo.ms.gov/sessions/20262E/daily-actions?date=2026-12-02",
+              "quote": "Wednesday, December 2, 2026 7 actions Roll Call House Present"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "ND": {
+      "legislature": "North Dakota Legislative Assembly",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "The Legislative Assembly holds one regular session per biennium (not more than 80 natural days), and special sessions at the call of the governor. No opened source carries bills from one session to another; Senate Rule 315 treats a question laid on the table as finally disposed of when the Senate adjourns without fixing a time to reconvene. No opened source states in words that unpassed bills die at sine die.",
+        "citation": "North Dakota Constitution, Article IV, section 7; Senate Rule 315 (2025 and 2026 Legislative Rules)",
+        "source_url": "https://ndlegis.gov/constit/a04.pdf",
+        "quote": "No regular session of the legislative assembly may exceed eighty natural days during the biennium."
+      },
+      "sessions": [
+        {
+          "key": "ND-69RS",
+          "name": "69th Legislative Assembly Regular Session (2025)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "69th Legislative Assembly"
+          ],
+          "convened": "2025-01-07",
+          "adjourned_sine_die": "2025-05-03",
+          "death_date": "2025-05-03",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/sites/default/files/resource/69-2025/effective-dates-legislation/25.9565.03000.pdf",
+              "quote": "The 69th Legislative Assembly convened for a regular session on January 7, 2025, and adjourned on May 3, 2025."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/assembly/69-2025/regular/journals/hr-dailyjnl-74.pdf",
+              "quote": "Pursuant to Representative Bosch's motion, the House stood adjourned sine die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/assembly/69-2025/regular/journals/sr-dailyjnl-74.pdf",
+              "quote": "Pursuant to Senator Hogue's motion, the Senate stood adjourned sine die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/sites/default/files/resource/69-2025/legislative-rules/rules25c.pdf",
+              "quote": "A question laid on the table is deemed finally disposed of whenever a motion to adjourn without fixing a time for reconvening is approved."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://ndlegis.gov/constit/a04.pdf",
+              "quote": "No regular session of the legislative assembly may exceed eighty natural days during the biennium."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "ND-69SP1",
+          "name": "69th Legislative Assembly Special Session (January 2026)",
+          "kind": "special",
+          "legiscan_session_names": [
+            "69th Legislative Assembly Special Session"
+          ],
+          "convened": "2026-01-21",
+          "adjourned_sine_die": "2026-01-23",
+          "death_date": "2026-01-23",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/assembly/69-2025/special",
+              "quote": "Pursuant to Section 7 of Article V of the Constitution of North Dakota, the Governor called a special session of the Legislative Assembly to convene on Wednesday, January 21, 2026, for the purpose of acting on funding related to the Rural Health Transformation Program, and for other purposes as determined by the Legislative Assembly."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/sites/default/files/resource/69-2025/effective-dates-legislation/25.9565.03000.pdf",
+              "quote": "The 69th Legislative Assembly convened for a special session on January 21, 2026, and adjourned on January 23, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/assembly/69-2025/special/journals/hs-dailyjnl-03.pdf",
+              "quote": "REP. BOSCH MOVED that the House be on the Fourth, Fifteenth, and Sixteenth orders of business and at the conclusion of those orders, the House stand adjourned sine die, which motion prevailed on a voice vote."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "ND-69SP2",
+          "name": "69th Legislative Assembly Special Session (September 2026)",
+          "kind": "special",
+          "legiscan_session_names": [
+            "69th Legislative Assembly Special Session 2"
+          ],
+          "convened": "2026-09-02",
+          "adjourned_sine_die": "2026-09-04",
+          "death_date": "2026-09-04",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/assembly/69-2025/special-2",
+              "quote": "Pursuant to Section 7 of Article V of the Constitution of North Dakota, the Governor called a special session of the Legislative Assembly to convene on Wednesday, September 2, 2026,"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/sites/default/files/resource/69-2025/effective-dates-legislation/25.9565.03000.pdf",
+              "quote": "The Legislative Assembly convened for a second special session on September 2, 2026, and adjourned on September 4, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://ndlegis.gov/assembly/69-2025/special-2/journals/hs-dailyjnl-03.pdf",
+              "quote": "REP. BOSCH MOVED that a committee of three be appointed to notify the Governor that the House has completed its business and is about to adjourn sine die, which motion prevailed on a voice vote."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "NE": {
+      "legislature": "Nebraska Legislature (Unicameral)",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Bills with no final action at adjournment of the odd-year regular session are held over to the even-year session of the same Legislature; bills of a special session that are not enacted stand indefinitely postponed at its conclusion.",
+        "citation": "Rules of the Nebraska Unicameral Legislature, One Hundred Ninth Legislature, Rule 5, section 14 (Holding of Bills)",
+        "source_url": "https://nebraskalegislature.gov/FloorDocs/Current/PDF/Rules/RuleBook.pdf",
+        "quote": "Unless otherwise disposed of, all bills on which no final action has been taken by the time of adjournment of the regular session in odd-numbered years shall be held over for consideration at the regular session convening in even-numbered years."
+      },
+      "sessions": [
+        {
+          "key": "NE-109L",
+          "name": "One Hundred Ninth Legislature (First and Second Sessions)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "109th Legislature"
+          ],
+          "convened": "2025-01-08",
+          "adjourned_sine_die": "2026-04-17",
+          "death_date": "2026-04-17",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Journal/r1day1.pdf",
+              "quote": "FIRST DAY - JANUARY 8, 2025"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://nebraskalegislature.gov/FloorDocs/Current/PDF/Journal/r2day60.pdf",
+              "quote": "Senator Hansen moved that the One Hundred Ninth Legislature, Second Session, 2026 Session of the Nebraska Legislature, having finished all business before it, now at 2:57 p.m., adjourn sine die."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://nebraskalegislature.gov/FloorDocs/Current/PDF/Rules/RuleBook.pdf",
+              "quote": "Unless otherwise disposed of, all bills on which no final action has been taken by the time of adjournment of the regular session in odd-numbered years shall be held over for consideration at the regular session convening in even-numbered years."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Journal/r1journal.pdf",
+              "quote": "FIRST DAY - JANUARY 8, 2025"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Journal/r2journal.pdf",
+              "quote": "business before it, now at 2:57 p.m., adjourn sine die."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "NJ": {
+      "legislature": "New Jersey Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Each Legislature sits for a two-year term from noon on the second Tuesday in January of the even-numbered year. Business pending at the end of the first annual session may be resumed in the second; the second annual session terminates at noon on the second Tuesday in January following, unless sooner ended by adjournment sine die, and unpassed bills die then.",
+        "citation": "N.J. Const. art. IV, sec. I, para. 3",
+        "source_url": "https://www.njleg.state.nj.us/constitution",
+        "quote": "All business before either House or any of the committees thereof at the end of the first annual session may be resumed in the second annual session."
+      },
+      "sessions": [
+        {
+          "key": "NJ-2026-27",
+          "name": "2026-2027 Legislative Session (222nd Legislature)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026-2027 Regular Session"
+          ],
+          "convened": "2026-01-13",
+          "adjourned_sine_die": "",
+          "death_date": "2028-01-11",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "constitution",
+              "url": "https://www.njleg.state.nj.us/constitution",
+              "quote": "Each Legislature shall be constituted for a term of 2 years beginning at noon on the second Tuesday in January in each even numbered year, at which time the Senate and General Assembly shall meet and organize separately and the first annual session of the Legislature shall commence."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf",
+              "quote": "New Jersey Jan. 13 * ... *=Legislature meets throughout the year."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://pub.njleg.state.nj.us/publications/legislative-calendar/010926.htm",
+              "quote": "TUESDAY, JANUARY 13, 2026 SENATE SESSION 12:00 PM Assembly Chambers Reorganization of the Senate for the 222 nd Legislature ASSEMBLY SESSION 12:00 PM War Memorial Reorganization of the Assembly for the 222 nd Legislature"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-1 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-1 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "NM": {
+      "legislature": "New Mexico Legislature",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each regular session begins annually; a session in an even-numbered year lasts at most thirty days and considers only budgets, appropriations and revenue bills, bills drawn pursuant to special messages of the governor, and bills of the last previous regular session vetoed by the governor. No provision read carries an unpassed bill into a later session, so unpassed bills die when the session ends.",
+        "citation": "New Mexico Constitution, Article 4, Section 5 (current text as set out, unbracketed, in 2020 HJR 7)",
+        "source_url": "https://www.nmlegis.gov/Sessions/20%20Regular/resolutions/house/HJR07.PDF",
+        "quote": "Every regular session of the legislature convening during an odd-numbered year shall remain in session not to exceed sixty days, and every regular session of the legislature convening during an even-numbered year shall remain in session not to exceed thirty days."
+      },
+      "sessions": [
+        {
+          "key": "NM-2026RS",
+          "name": "Second Session of the 57th Legislature (2026 regular session)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-20",
+          "adjourned_sine_die": "2026-02-19",
+          "death_date": "2026-02-19",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.nmlegis.gov/Publications/Session_Dates.pdf",
+              "quote": "2026 January 2, 2026 - January 16 Legislation may be prefiled January 20 Opening day (noon) February 4 Deadline for introduction February 19 Session ends (noon) March 11 Legislation not acted upon by governor is pocket vetoed"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.nmlegis.gov/Glossary",
+              "quote": "SINE DIE A Latin term literally meaning \"without day\". It normally refers to the final adjournment of a particular session."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.nmlegis.gov/Sessions/20%20Regular/resolutions/house/HJR07.PDF",
+              "quote": "Every regular session of the legislature convening during an odd-numbered year shall remain in session not to exceed sixty days, and every regular session of the legislature convening during an even-numbered year shall remain in session not to exceed thirty days."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "NY": {
+      "legislature": "New York State Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "The legislative term is two years and begins on January 1 of the odd-numbered year; bills carry over from the first year to the second and unpassed bills die when the term ends on December 31 of the even-numbered year.",
+        "citation": "N.Y. Const. art. XIII, sec. 4; art. III, sec. 2",
+        "source_url": "https://www.nysenate.gov/legislation/laws/CNS/A13S4",
+        "quote": "§ 4. The political year and legislative term shall begin on the first day of January"
+      },
+      "sessions": [
+        {
+          "key": "NY-2025-26",
+          "name": "2025-2026 Legislative Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2025-2026 General Assembly"
+          ],
+          "convened": "2025-01-08",
+          "adjourned_sine_die": "",
+          "death_date": "2026-12-31",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.nysenate.gov/calendar/sessions/january-08-2025/session-01-08-2025",
+              "quote": "Session 01-08-2025 ... Senate Session has ADJOURNED."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-calendar-2025dec22.pdf",
+              "quote": "New York Jan. 8 * In recess 6/18/25-1/7/26"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.nysenate.gov/transcripts/2026-06-04t1351",
+              "quote": "On motion, the Senate stands adjourned until the call of the Temporary President, with the intervening days being legislative."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.nysenate.gov/calendar/sessions/june-04-2026/session-06-04-2026",
+              "quote": "Senate Session has ADJOURNED. Scheduled to RECONVENE: Call of the Temporary President."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.nysenate.gov/legislation/laws/CNS/A13S4",
+              "quote": "§ 4. The political year and legislative term shall begin on the first day of January"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf",
+              "quote": "New York Jan. 7 * ... *=Legislature meets throughout the year."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://nyassembly.gov/write/upload/leg/session_cal/session_calendar_2025.pdf",
+              "quote": "January 8 2025 Legislative Session convenes"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://nyassembly.gov/Rules/rules_2026.pdf",
+              "quote": "Any Assembly bill introduced in the regular legislative session of the first year of the term of the Assembly shall be deemed to be reintroduced for the second year of such term"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://ballotpedia.org/Article_XIII,_New_York_Constitution",
+              "quote": "The political year and legislative term shall begin on the first day of January; and the legislature shall, every year, assemble on the first Wednesday after the first Monday in January."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://nyassembly.gov/write/upload/leg/session_cal/session_calendar_2027.pdf",
+              "quote": "January 6 2027 Legislative Session convenes"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-1 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-1 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "OK": {
+      "legislature": "Oklahoma Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "A bill or joint resolution pending at the sine die adjournment of the First Regular Session of a Legislature carries over to the Second Regular Session with the same status, except a measure pending in a conference committee. No rule read carries a measure past the Second Regular Session, so unpassed bills die at the sine die adjournment of the Second Regular Session.",
+        "citation": "Rules of the Oklahoma House of Representatives, 60th Legislature, Rule 6.9; Rules of the Oklahoma State Senate, 60th Legislature, Rule 6-23",
+        "source_url": "https://dgbf0g52sf9l0.cloudfront.net/House_Rules_60th_Oklahoma_Legislature_2025_2026_6420761aba.pdf",
+        "quote": "Any bill or joint resolution pending in the House at the sine die adjournment of the First Regular Session of a Legislature shall carry over to the Second Regular Session with the same status as if there had been no adjournment; provided, however, that this Rule shall not apply to bills and joint resolutions pending in a conference committee at the time of sine die adjournment."
+      },
+      "sessions": [
+        {
+          "key": "OK-2026RS",
+          "name": "Second Regular Session of the 60th Oklahoma Legislature",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-02-02",
+          "adjourned_sine_die": "2026-05-14",
+          "death_date": "2026-05-14",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hres/HCR1027%20ENR.PDF",
+              "quote": "WHEREAS, based on these parameters, the legislative calendar for the 2nd Session of the 60th Oklahoma Legislature began on February 2, 2026, and will end not later than May 29, 2026; and"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://oksenate.gov/sites/default/files/2026-08/sj20260514.pdf",
+              "quote": "Second Regular Session of the Sixtieth Legislature of the State of Oklahoma Fifty-fourth Legislative Day, Thursday, May 14, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://dgbf0g52sf9l0.cloudfront.net/House_Rules_60th_Oklahoma_Legislature_2025_2026_6420761aba.pdf",
+              "quote": "Any bill or joint resolution pending in the House at the sine die adjournment of the First Regular Session of a Legislature shall carry over to the Second Regular Session with the same status as if there had been no adjournment"
+            },
+            {
+              "kind": "news",
+              "url": "https://www.kgou.org/show/capitol-insider/2026-05-15/sine-die-oklahoma-lawmakers-wrap-up-the-2026-legislative-session",
+              "quote": "Both chambers finished their work a little after 4 p.m. Thursday and adjourned sine die"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://former.okhouse.gov/Journals/HJ2026/2026%20HLeg%20Day58.pdf",
+              "quote": "The clerk's desk being clear, and as provided in the West (Josh) motion, the House of Representatives of the Second Regular Session of the 2026 Sixtieth Legislature at the hour of 4:25 p.m. adjourned sine die."
+            },
+            {
+              "kind": "news",
+              "url": "https://www.okappleseed.org/blog/how-laws-get-made-in-oklahoma-a-citizens-guide-to-the-2026-legislative-session",
+              "quote": "All unpassed bills are dead after the Second Session."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "OK-2027RS",
+          "name": "First Regular Session of the 61st Oklahoma Legislature",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2027 Regular Session"
+          ],
+          "convened": "2027-01-05",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.okhouse.gov/leg_deadlines",
+              "quote": "February 1, 2027, 12:00 NOON - First Day of the First Regular Session of the 61st Legislature"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hres/HCR1027%20ENR.PDF",
+              "quote": "WHEREAS, Section 26 of Article V of the Oklahoma Constitution establishes the first Monday in February as the day on which the regular legislative session commences, after an organizational day on the first Tuesday after the first Monday in odd-numbered years, and requires that the regular session be finally adjourned sine die not later than the last Friday in May; and"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hres/HCR1030%20ENR.PDF",
+              "quote": "The First Regular Session of the 61st Oklahoma Legislature shall convene at 12:00 noon on January 5, 2027, for the purposes only of performing the duties set forth in Section 5 of Article VI of the Oklahoma Constitution and organizing pursuant to the provisions of Article V of the Oklahoma Constitution and shall recess no later than 5:00 p.m. on that same day until February 1, 2027, beginning at 12:00 noon."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://dgbf0g52sf9l0.cloudfront.net/House_Rules_60th_Oklahoma_Legislature_2025_2026_6420761aba.pdf",
+              "quote": "Any bill or joint resolution pending in the House at the sine die adjournment of the First Regular Session of a Legislature shall carry over to the Second Regular Session with the same status as if there had been no adjournment"
+            }
+          ],
+          "reading_differences": "convened 2027-02-01 vs 2027-01-05",
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "OR": {
+      "legislature": "Oregon Legislative Assembly",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "The Legislative Assembly meets annually (a long session in odd-numbered years, a short session in even-numbered years), and each session ends with a sine die resolution adopted in the same form by both chambers, without adjourning to a time or date. No provision read carries an unpassed measure into a later session, so unpassed measures die at the session's sine die adjournment.",
+        "citation": "SCR 205 (2026) staff measure summary, Legislative Policy and Research Office",
+        "source_url": "https://apps.oregonlegislature.gov/liz/2026R1/Downloads/MeasureAnalysisDocument/95518",
+        "quote": "The sine die resolution is used to connote the final adjournment of a legislative session, without adjourning to a specific time or date. To be valid, the resolution must be adopted in the same form by the Senate and the House of Representatives."
+      },
+      "sessions": [
+        {
+          "key": "OR-2026R1",
+          "name": "2026 Regular Session, Eighty-third Legislative Assembly",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Legislative Measures"
+          ],
+          "convened": "2026-02-02",
+          "adjourned_sine_die": "2026-03-06",
+          "death_date": "2026-03-06",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.oregonlegislature.gov/",
+              "quote": "The Oregon Legislative Assembly convened the 2026 Regular Session on Monday, February 2nd, and adjourned Sine Die on March 6th."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SCR205/Enrolled",
+              "quote": "That the 2026 regular session of the Senate and the House of Representatives of the Eighty-third Legislative Assembly is adjourned sine die. Adopted by Senate March 6, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/GetHistory/SCR205",
+              "quote": "3-6 (H) Rules suspended. Read. Carried by Helm. Adopted."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://apps.oregonlegislature.gov/liz/2026R1/Downloads/MeasureAnalysisDocument/95518",
+              "quote": "Prior to the passage of Measure 71 (2010), the legislature met once a biennium, during odd-numbered years. The legislature began meeting annually in 2011, with a long session occurring in odd-numbered years and a short session in even-numbered years."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.oregonlegislature.gov/Pages/session.aspx",
+              "quote": "The Oregon Legislative Assembly convened for the 2026 Legislative Session on Monday, February 2nd, and adjourned Sine Die on March 6th."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.oregonlegislature.gov/citizen_engagement/Pages/Legislative-Glossary.aspx",
+              "quote": "Sine Die: \"Without fixing a day for a future meeting\"--the last day of a Legislative Session."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "PA": {
+      "legislature": "General Assembly of the Commonwealth of Pennsylvania",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "The General Assembly is a continuing body for the two-year term of the House of Representatives. Members' terms begin on December 1 after their election, so the term of the 2025-2026 General Assembly ends November 30, 2026, and unpassed bills die then.",
+        "citation": "Pa. Const. art. II, sec. 2 and sec. 4",
+        "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=00&div=0&chapter=2",
+        "quote": "The General Assembly shall be a continuing body during the term for which its Representatives are elected. It shall meet at 12 o'clock noon on the first Tuesday of January each year."
+      },
+      "sessions": [
+        {
+          "key": "PA-2025-26RS",
+          "name": "2025-2026 Regular Session (209th General Assembly)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2025-2026 Regular Session"
+          ],
+          "convened": "2025-01-07",
+          "adjourned_sine_die": "",
+          "death_date": "2026-11-30",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.palegis.us/house/session/journals?sessYr=2025&sessInd=0&pdfName=20250107.pdf",
+              "quote": "TUESDAY, JANUARY 7, 2025 SESSION OF 2025 209TH OF THE GENERAL ASSEMBLY HOUSE OF REPRESENTATIVES The House convened at 12 m., e.s.t."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.palegis.us/senate/session/journals?sessYr=2026&sessInd=0&pdfName=Sj20261117.pdf",
+              "quote": "The Senate recessed at 3:25 p.m., Eastern Standard Time. (NOTE: The Senate did not reconvene, but Session constitutionally expired November 30, 2026, at 12 o'clock midnight.)"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=00&div=0&chapter=2",
+              "quote": "Members of the General Assembly shall be chosen at the general election every second year. Their term of service shall begin on the first day of December next after their election."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf",
+              "quote": "Pennsylvania Jan. 6 Nov. 30"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=00&div=0&chpt=002.&subchpt=000.",
+              "quote": "The General Assembly shall be a continuing body during the term for which its Representatives are elected. It shall meet at 12 o'clock noon on the first Tuesday of January each year."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.legis.state.pa.us/WU01/LI/HS/2025/0/20261119.htm",
+              "quote": "The House of Representatives adjourned Until the CALL OF THE CHAIR."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.legis.state.pa.us/WU01/LI/SN/2025/0/20261117.pdf",
+              "quote": "THE SENATE OF PENNSYLVANIA RECESSED AT 3:25 P.M. TO THE CALL OF THE PRESIDENT PRO TEMPORE"
+            }
+          ],
+          "reading_differences": "adjourned_sine_die 2026-11-30 vs blank; left blank",
+          "drafted_by": "agent:legislative-clerk-1 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-1 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "RI": {
+      "legislature": "Rhode Island General Assembly",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "The General Assembly meets in an annual January session; no opened source states a rule that carries bills into the next annual session. The exact rule text on when unpassed bills of a January session die was not established from an opened source.",
+        "citation": "Not established; session practice shown in the House Journal of the January Session 2026",
+        "source_url": "https://rilegislature.gov/journals/housejournals//2026%20House%20Journals/01-06-2026.pdf",
+        "quote": "JANUARY SESSION of the General Assembly begun and held at the State House in the City of Providence on Tuesday, the Sixth Day of January in the year of Our Lord Two Thousand and Twenty-Six."
+      },
+      "sessions": [
+        {
+          "key": "RI-2026RS",
+          "name": "January Session 2026",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-06",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://rilegislature.gov/journals/housejournals//2026%20House%20Journals/01-06-2026.pdf",
+              "quote": "JANUARY SESSION of the General Assembly begun and held at the State House in the City of Providence on Tuesday, the Sixth Day of January in the year of Our Lord Two Thousand and Twenty-Six."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://rilegislature.gov/journals/housejournals//2026%20House%20Journals/06-11-2026.pdf",
+              "quote": "At 11:59 o’clock P.M., on motion of Representative Edwards, and as a further mark of respect to the memory of Ruth E. Bento, seconded by Leaders Kazarian and Chippendale, the House adjourns, on a unanimous rising vote."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://rilegislature.gov/journals/housejournals//2026%20House%20Journals/12-01-2026.pdf",
+              "quote": "By unanimous consent, the session of Thursday, June 11, 2026, is adjourned."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://rilegislature.gov/journals/senatejournals/2026%20Senate%20Journals/SJ%2001-06-2026.pdf",
+              "quote": "JANUARY SESSION of the General Assembly begun and held at the State House in the City of Providence on Tuesday, the Sixth day of January in the year of Our Lord Two Thousand and Twenty Six."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://rilegislature.gov/journals/housejournals/2026%20House%20Journals/06-11-2026.pdf",
+              "quote": "At 11:59 o’clock P.M., on motion of Representative Edwards, and as a further mark of respect to the memory of Ruth E. Bento, seconded by Leaders Kazarian and Chippendale, the House adjourns, on a unanimous rising vote."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://rilegislature.gov/journals/housejournals/2026%20House%20Journals/12-01-2026.pdf",
+              "quote": "By unanimous consent, the session of Thursday, June 11, 2026, is adjourned."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://www.rilegislature.gov/riconstitution/Constitution/C06.aspx",
+              "quote": "There shall be a session of the general assembly at Providence commencing on the first Tuesday of January in each year."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "SC": {
+      "legislature": "South Carolina General Assembly (Senate and House of Representatives), 126th General Assembly (2025-2026)",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "A General Assembly sits for two years. A bill introduced in the first year (2025) and not finally acted on carries over to the second year (2026). The regular annual session adjourns sine die by statute at 5:00 p.m. on the second Thursday in May. Bills of the General Assembly do not carry into the next General Assembly. In 2026 the Governor convened an extra session the day after the regular session's sine die adjournment, and pending bills of the 126th General Assembly were acted on in it, so a bill not passed by May 14, 2026 was not finally dead on that day; the day the 126th General Assembly's term ends is not fixed by any source opened.",
+        "citation": "S.C. Code Section 2-1-180 (as printed in 2026 S. 238, Act No. 246); S.C. Constitution, Article III, Section 9 and Article IV, Section 19",
+        "source_url": "https://www.scstatehouse.gov/sess126_2025-2026/bills/238.htm",
+        "quote": "Section 2-1-180. (A) The regular annual session of the General Assembly shall adjourn sine die each year not later than five o'clock p.m. on the second Thursday in May."
+      },
+      "sessions": []
+    },
+    "TN": {
+      "legislature": "Tennessee General Assembly",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "The regular session is held over the two-year General Assembly; bills carry from the odd-numbered year to the even-numbered year, and sine die adjournment at the completion of the General Assembly ends them.",
+        "citation": "Tennessee General Assembly glossary (Session; Sine die Adjournment); Tennessee Constitution, Article II, section 8",
+        "source_url": "https://wapp.capitol.tn.gov/apps/Information/About/Glossary",
+        "quote": "Regular - The 90-legislative-day session held over a two-year general assembly."
+      },
+      "sessions": [
+        {
+          "key": "TN-114GA",
+          "name": "114th General Assembly (2025-2026)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "114th General Assembly"
+          ],
+          "convened": "2025-01-14",
+          "adjourned_sine_die": "2026-04-23",
+          "death_date": "2026-04-23",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SJR1280&GA=114",
+              "quote": "General Assembly, Adjournment - Adjourns 114th General Assembly sine die on April 23, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.capitol.tn.gov/Bills/114/Bill/HJR0037.pdf",
+              "quote": "BE IT FURTHER RESOLVED, that pursuant to Article II, Section 8, of the Constitution of Tennessee, the One Hundred Fourteenth General Assembly convene in regular session on Thursday, January 16, 2025, immediately following adjournment of the One Hundred Fourteenth General Assembly organizational session."
+            },
+            {
+              "kind": "news",
+              "url": "https://tnpharm.org/wp-content/uploads/Leglislative-Summary-1-21-25.pdf",
+              "quote": "The first year of the One Hundred Fourteenth General Assembly gaveled into session at noon (CST) on Tuesday, January 14th, 2025."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://wapp.capitol.tn.gov/apps/Information/About/Glossary",
+              "quote": "Sine die Adjournment Final adjournment at the completion of a General Assembly."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://capitol.tn.gov/bills/114/House/Journals/01142025OD1.pdf",
+              "quote": "The House of Representatives of the One Hundred Fourteenth General Assembly of the State of Tennessee was called to order at twelve o’clock noon by Cameron Sexton, Speaker of the One Hundred Thirteenth General Assembly, in accordance with Article II, Sections 3 and 8 of the Constitution of the State of Tennessee."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://capitol.tn.gov/bills/114/House/Journals/04232026RD65.pdf",
+              "quote": "Senate Joint Resolution No. 1280 -- General Assembly, Adjournment - Adjourns 114th General Assembly sine die on April 23, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.capitol.tn.gov/about/",
+              "quote": "Each General Assembly meets 90 session days over a two-year period."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "TN-115GA",
+          "name": "115th General Assembly (2027-2028)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "115th General Assembly"
+          ],
+          "convened": "2027-01-12",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.capitol.tn.gov/",
+              "quote": "The One Hundred Fifteenth General Assembly will convene at noon (CST) on Tuesday, January 12, 2027."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "TX": {
+      "legislature": "Texas Legislature",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "The Legislature meets in regular session every two years, and no regular session may exceed 140 days; a special session considers only subjects the governor designates. No constitutional, statutory or rule provision read carries an unpassed bill from a regular session into a special session or the next regular session, so unpassed bills of a regular session die at its sine die adjournment.",
+        "citation": "Texas Constitution, Article 3, Sections 5(a), 24(b) and 40",
+        "source_url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+        "quote": "(a) The Legislature shall meet every two years at such time as may be provided by law and at other times when convened by the Governor."
+      },
+      "sessions": [
+        {
+          "key": "TX-89R",
+          "name": "89th Legislature, Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "89th Legislature Regular Session"
+          ],
+          "convened": "2025-01-14",
+          "adjourned_sine_die": "2025-06-02",
+          "death_date": "2025-06-02",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://lrl.texas.gov/sessions/sessionYears.cfm",
+              "quote": "89th Regular current session Jan 14, 2025 Jun 2, 2025 140"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://tcss.legis.texas.gov/resources/CN/htm/CN.3.htm",
+              "quote": "(b) No Regular Session shall be of longer duration than one hundred and forty (140) days."
+            },
+            {
+              "kind": "news",
+              "url": "https://www.texastribune.org/2017/05/31/hey-texplainer-how-do-i-know-if-my-bill-died/",
+              "quote": "If the bill hasn't been sent to or signed by the governor, it's dead."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY81FINAL.HTM",
+              "quote": "In accordance with a previous motion, Speaker Burrows, at 5:12 p.m., pronounced the House of Representatives of the Regular Session of the Eighty-Ninth Legislature adjourned sine die."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://tlc.texas.gov/docs/legref/TxConst.pdf",
+              "quote": "The Legislature shall meet every two years at such time as may be provided by law and at other times when convened by the Governor."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "TX-90R",
+          "name": "90th Legislature, Regular Session",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "90th Legislature Regular Session"
+          ],
+          "convened": "2027-01-12",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://lrl.texas.gov/sessions/sessionYears.cfm",
+              "quote": "90th Regular Jan 12, 2027 May 31, 2027 140"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://tlc.texas.gov/docs/legref/legislativeprocess.pdf",
+              "quote": "Bill filing for a regular legislative session begins the first Monday after the general election preceding the session"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "VA": {
+      "legislature": "General Assembly of Virginia (Senate of Virginia and House of Delegates)",
+      "carryover": {
+        "death_rule": "unless_continued",
+        "rule": "A bill introduced in an even-numbered year that its committee has not reported may be continued on the committee's agenda to the following odd-numbered year regular session; the committee reports the continued bills before sine die adjournment and the Clerk enters the continuation on the Journal. A bill not continued dies at the sine die adjournment of the regular session. Bills are not continued from an odd-numbered year session. The constitution lets the houses jointly provide for continuity between sessions held during the House of Delegates' term.",
+        "citation": "Rules of the House of Delegates, Rule 22 (2026 HR 6, engrossed); Constitution of Virginia, Article IV, Section 7",
+        "source_url": "https://lis.blob.core.windows.net/files/1087952.PDF",
+        "quote": "Rule 22. Any bill or resolution introduced in an even-numbered year and not reported to the House of Delegates by the committee to which it has been referred, may be continued on the agenda of the committee for hearings and committee action during the interim between regular sessions and not otherwise. The committee will report, prior to the adjournment sine die of the House of Delegates, such bills or resolutions as will be continued and the Clerk of the House of Delegates will enter upon the Journal the fact that such bill or resolution has been continued."
+      },
+      "sessions": [
+        {
+          "key": "VA-2026RS",
+          "name": "2026 Session (Regular Session)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-14",
+          "adjourned_sine_die": "2026-03-14",
+          "death_date": "2026-03-14",
+          "death_rule": "unless_continued",
+          "continuation_pattern": "(?i)(?:\\bcontinued to 2027\\b)|(?:\\bcontinued to (next session|2027)\\b)",
+          "continued_to": "2027 Regular Session",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://history.house.virginia.gov/sessions/273",
+              "quote": "2026 Session Information ... Start Date: January 14, 2026 End Date: March 14, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://dls.virginia.gov/pubs/calendar/cal2026_2.pdf",
+              "quote": "14 (1) Prefiling ends at 10:00 a.m.; General Assembly convenes at noon; Joint Assembly ... 14 (60) Adjournment Sine Die [March 2026]. Reconvened Session is scheduled for April 22, 2026."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://lis.blob.core.windows.net/files/1087952.PDF",
+              "quote": "Rule 22. Any bill or resolution introduced in an even-numbered year and not reported to the House of Delegates by the committee to which it has been referred, may be continued on the agenda of the committee for hearings and committee action during the interim between regular sessions and not otherwise."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://law.lis.virginia.gov/constitution/article4/section6/",
+              "quote": "The General Assembly shall reconvene on the sixth Wednesday after adjournment of each regular or special session for the purpose of considering bills which may have been returned by the Governor with recommendations for their amendment and bills and items of appropriation bills which may have been returned by the Governor with his objections. No other business shall be considered at a reconvened session."
+            },
+            {
+              "kind": "news",
+              "url": "https://www.cavalierdaily.com/article/2026/04/general-assembly-reconvened-wednesday-vetoed-many-amendments-for-marquee-bills",
+              "quote": "The General Assembly reconvened Wednesday to act upon Gov. Abigail Spanberger’s (D) recommended amendments"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://history.house.virginia.gov/sessions",
+              "quote": "2026 January 14, 2026 March 14, 2026 Don Scott G. Paul Nardo"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://dls.virginia.gov/pubs/calendar/cal2027_1.pdf",
+              "quote": "Last day for committees to act on legislation continued from the 2026 Regular Session by midnight"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://house.vga.virginia.gov/committees/H02/agendas/5390",
+              "quote": "2/6/2026 - Continued to next session in Appropriations (Voice Vote)"
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "Virginia 01/14/2026 03/14/2026 April 23 June 29 Veto session 04/22/2026 Re: Budget"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "VA-2026SP1",
+          "name": "2026 Special Session I",
+          "kind": "special",
+          "legiscan_session_names": [
+            "2026 Special I"
+          ],
+          "convened": "2026-04-23",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.governor.virginia.gov/newsroom/proclamations/proclamation-list/special-session-of-the-general-assembly.html",
+              "quote": "I, Abigail D. Spanberger, Governor of Virginia, do hereby summon the members of the Senate and the House of Delegates ... commencing the 23rd day of April, two thousand twenty-six"
+            },
+            {
+              "kind": "news",
+              "url": "https://www.cavalierdaily.com/article/2026/04/general-assembly-reconvened-wednesday-vetoed-many-amendments-for-marquee-bills",
+              "quote": "The legislature also entered a budget special session, but it recessed Thursday without a deal ... The Senate recessed early afternoon Thursday to be called back with 48 hours notice by the Senate Rules Chair."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://vga.virginia.gov/engage/meeting-calendars-schedules/",
+              "quote": "House recessed at 12:39 p.m. on Monday, June 29, 2026, pursuant to the provisions of HR 2069 ... The Senate recessed at 2:02 p.m. on Monday, June 29, 2026, pursuant to S.R. 2001."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "Virginia 01/14/2026 03/14/2026 April 23 June 29 Veto session 04/22/2026 Re: Budget"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://vga.virginia.gov/engage/meeting-calendars-schedules",
+              "quote": "House of Delegates: House recessed at 12:39 p.m. on Monday, June 29, 2026, pursuant to the provisions of HR 2069 Senate of Virginia: The Senate recessed at 2:02 p.m. on Monday, June 29, 2026, pursuant to S.R. 2001."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        },
+        {
+          "key": "VA-2027RS",
+          "name": "2027 Session (Regular Session)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2027 Regular Session"
+          ],
+          "convened": "2027-01-13",
+          "adjourned_sine_die": "",
+          "death_date": "",
+          "death_rule": "",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://dls.virginia.gov/pubs/calendar/cal2027_1.pdf",
+              "quote": "Adopted by the General Assembly pursuant to 2026 HJ 30 ... JANUARY 2027 2027 Session Prefiling Schedule ... 13 (1) Prefiling ends at 10:00 a.m. ... Prefiling begins Monday, July 20, 2026"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://law.lis.virginia.gov/constitution/article4/section6/",
+              "quote": "The General Assembly shall meet once each year on the second Wednesday in January."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://dls.virginia.gov/pubs/calendar/cal2026_2.pdf",
+              "quote": "Prefiling for the 2027 Regular Session begins July 20, 2026."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "VT": {
+      "legislature": "Vermont General Assembly",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "The General Assembly meets in a biennial session that convenes in the odd-numbered year and continues into the even-numbered year; bills not passed by the final (sine die) adjournment of the second half of the biennial session die.",
+        "citation": "Vermont Constitution, Chapter II, section 7 (biennial sessions); Senate and House Journals, May 29, 2026",
+        "source_url": "https://legislature.vermont.gov/statutes/constitution-of-the-state-of-vermont/",
+        "quote": "The General Assembly shall meet biennially on the first Wednesday next after the first Monday of January, beginning in A.D. 1915."
+      },
+      "sessions": [
+        {
+          "key": "VT-2025-26",
+          "name": "Biennial Session 2025-2026",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2025-2026 Session"
+          ],
+          "convened": "2025-01-08",
+          "adjourned_sine_die": "2026-05-29",
+          "death_date": "2026-05-29",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250108.pdf",
+              "quote": "Pursuant to the provisions of the Constitution and Laws of the State of Vermont, the members-elect of the House of Representatives convened in the State House in Montpelier on the first Wednesday after the first Monday, being the eighth day of January, two thousand and twenty-five."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj260529.pdf",
+              "quote": "On motion of Senator Lyons, at five o'clock and fifty-two minutes in the evening (5:52 P.M.), the Senate adjourned sine die, pursuant to the provisions of J.R.S. 56."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260529.pdf",
+              "quote": "At seven o'clock and forty-six minutes in the evening, on motion of Rep. Houghton of Essex Junction, the House adjourned sine die pursuant to the provisions of J.R.S. 56."
+            },
+            {
+              "kind": "constitution",
+              "url": "https://legislature.vermont.gov/statutes/constitution-of-the-state-of-vermont/",
+              "quote": "The General Assembly shall meet biennially on the first Wednesday next after the first Monday of January, beginning in A.D. 1915."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://legislature.vermont.gov/Documents/2026/Docs/RESOLUTN/JRS056/JRS056%20As%20Introduced.pdf",
+              "quote": "That the President of the Senate and the Speaker of the House of Representatives adjourn their respective houses sine die on the twenty-ninth or thirtieth day of May, 2026."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-4 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-4 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "WA": {
+      "legislature": "Washington State Legislature",
+      "carryover": {
+        "death_rule": "at_term_end",
+        "rule": "Measures introduced in the 2025 regular session were reintroduced in the 2026 regular session by concurrent resolution with their numbers and highest status. At the 2026 sine die adjournment, a concurrent resolution directed the Secretary of the Senate and the Chief Clerk of the House to retain all measures in their status for any special session of the Sixty-ninth Legislature. Unpassed measures therefore die when the legislative biennium ends on the second Monday in January of the next odd-numbered year.",
+        "citation": "HCR 4407 (2026); SCR 8410 (2026); Washington State Legislature glossary (legislative biennium)",
+        "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Senate%20Passed%20Legislature/8410.PL.htm",
+        "quote": "BE IT FURTHER RESOLVED, That the Secretary of the Senate and the Chief Clerk of the House of Representatives shall retain in their possession and in the status that exists upon the adjournment SINE DIE of the 2026 Regular Session of the Sixty-ninth Legislature, all legislative measures including all bills, joint resolutions, concurrent resolutions, and joint memorials that may at that time be in their respective houses and all records, journals, dockets, and other documents pertaining thereto; and BE IT FURTHER RESOLVED, That all measures introduced at any special session of the Sixty-ninth Legislature shall be numbered as a continuation of the numbers assigned to measures of the 2026 Regular Session of the Sixty-ninth Legislature."
+      },
+      "sessions": [
+        {
+          "key": "WA-69L",
+          "name": "Sixty-ninth Legislature, 2025-2026 (2025 and 2026 regular sessions)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2025-2026 Regular Session"
+          ],
+          "convened": "2025-01-13",
+          "adjourned_sine_die": "2026-03-12",
+          "death_date": "2027-01-11",
+          "death_rule": "at_term_end",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://leg.wa.gov/media/bvibhsxb/2025cutoffcalendar-long.pdf",
+              "quote": "2025 Session Cutoff Calendar January 13 M 1 First day of session."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://leg.wa.gov/media/b2akn2nz/2026-cutoff-calendar-short.pdf",
+              "quote": "2026 Session Cutoff Calendar January 12 M 1 First day of session."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Concurrent%20Resolutions/4407.htm",
+              "quote": "That all bills, joint resolutions, joint memorials, and concurrent resolutions introduced in the 2025 regular session of the sixty-ninth Legislature are reintroduced in the house in which they originated and shall retain the same number and be given the highest legislative status that they attained in the original house as shown by the official House and Senate dockets upon the adjournment SINE DIE of the regular session."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Passed%20Legislature/4409.PL.htm",
+              "quote": "HOUSE CONCURRENT RESOLUTION 4409 69TH LEGISLATURE 2026 REGULAR SESSION Adopted by the House March 12, 2026 Speaker of the House of Representatives Adopted by the Senate March 12, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Senate%20Passed%20Legislature/8410.PL.htm",
+              "quote": "BE IT FURTHER RESOLVED, That the Secretary of the Senate and the Chief Clerk of the House of Representatives shall retain in their possession and in the status that exists upon the adjournment SINE DIE of the 2026 Regular Session of the Sixty-ninth Legislature, all legislative measures"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://app.leg.wa.gov/billsummary?BillNumber=8410&Year=2025&Initiative=false",
+              "quote": "Mar 12 Third reading, adopted. In the House Mar 12 Read first time, rules suspended, and placed on second reading calendar. Third reading, adopted."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://leg.wa.gov/learn-and-participate/glossary/",
+              "quote": "The legislative biennium is from the second Monday in January in odd-numbered years to the 2nd Monday in January two years later."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://leg.wa.gov/",
+              "quote": "The 2027 Regular Session convenes on January 11"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://app.leg.wa.gov/billsummary?BillNumber=8400&Year=2026&Initiative=false",
+              "quote": "2026 Regular Session In the Senate Jan 12 By resolution, reintroduced and retained in present status."
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-3 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-3 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    },
+    "WI": {
+      "legislature": "Wisconsin Legislature",
+      "carryover": {},
+      "sessions": []
+    },
+    "WV": {
+      "legislature": "West Virginia Legislature (Senate and House of Delegates)",
+      "carryover": {
+        "death_rule": "at_adjournment",
+        "rule": "Each regular session lasts at most sixty calendar days (extendable by a two-thirds concurrent resolution). No constitutional, statutory or joint rule provision found carries an unpassed bill into the next session, including from the first to the second regular session of the same Legislature; a measure not finally passed dies when the Legislature adjourns sine die.",
+        "citation": "Constitution of West Virginia, Article VI, Section 22; West Virginia Legislature, How a Bill Becomes Law",
+        "source_url": "https://home.wvlegislature.gov/how-a-bill-becomes-law/",
+        "quote": "If a compromise is not reached, then another conference committee may be appointed or the measure dies in committee when the Legislature adjourns."
+      },
+      "sessions": [
+        {
+          "key": "WV-2026RS",
+          "name": "Eighty-Seventh Legislature, Second Regular Session (2026 Regular Session)",
+          "kind": "regular",
+          "legiscan_session_names": [
+            "2026 Regular Session"
+          ],
+          "convened": "2026-01-14",
+          "adjourned_sine_die": "2026-03-14",
+          "death_date": "2026-03-14",
+          "death_rule": "at_adjournment",
+          "sources": [
+            {
+              "kind": "legislature",
+              "url": "https://www.wvlegislature.gov/Bulletin_Board/2026/RS/h_journal/hdj2026-03-14-60.pdf",
+              "quote": "SIXTIETH DAY ... Saturday, March 14, 2026 ... On motion of Delegate Vance, the House of Delegates adjourned sine die at 11:59 p.m."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.wvlegislature.gov/Bulletin_Board/2026/RS/h_journal/hdj2026-01-14-01.pdf",
+              "quote": "Charleston, Wednesday, January 14, 2026"
+            },
+            {
+              "kind": "constitution",
+              "url": "https://home.wvlegislature.gov/constitution-of-west-virginia/",
+              "quote": "Regular sessions of the Legislature shall commence on the second Wednesday of January of each year. ... the regular session held in all other years shall not exceed sixty calendar days computed from and including the second Wednesday of January. Any regular session may be extended by a concurrent resolution adopted by a two-thirds vote of the members elected to each house determined by yeas and nays and entered on the journals."
+            },
+            {
+              "kind": "legislature",
+              "url": "https://home.wvlegislature.gov/how-a-bill-becomes-law/",
+              "quote": "the measure dies in committee when the Legislature adjourns"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.wvlegislature.gov/",
+              "quote": "2026 REGULAR SESSION January 14 - March 14, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.wvlegislature.gov/legisdocs/publications/info/2026_PACKET.pdf",
+              "quote": "First Day - January 14, 2026: First day of session. (WV Const. Art. VI, §18)"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://blog.wvlegislature.gov/house-floor-session/2026/03/14/house-advances-beekeeping-bill/",
+              "quote": "House Adjourns Sine Die By Soleil Woolard March 14, 2026"
+            },
+            {
+              "kind": "legislature",
+              "url": "https://www.wvlegislature.gov/House/rules.cfm",
+              "quote": "Effect of the 2023 amendment. The rule was completely abolished."
+            },
+            {
+              "kind": "ncsl",
+              "url": "https://www.ncsl.org/about-state-legislatures/2026-state-legislative-session-calendar/maptype",
+              "quote": "West Virginia 01/14/2026 03/14/2026"
+            }
+          ],
+          "drafted_by": "agent:legislative-clerk-2 (Claude Code, 2026-12-11)",
+          "reviewed_by": "agent:blind-reviewer-2 (Claude Code, 2026-12-11)",
+          "checked_on": "2026-12-11"
+        }
+      ]
+    }
+  }
+}

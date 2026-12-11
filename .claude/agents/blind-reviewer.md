@@ -112,6 +112,17 @@ source states) or your own court-record reading (case name, court, level,
 docket, status) in the shape the card's `expect` field gives, then run
 `python scripts/review_packets.py check <packet>` and fix every error.
 
+Queue `session` (a card from `python scripts/legislative_sessions.py card <ST>`):
+the card lists the state's LegiScan sessions and the fields to fill, never a
+date anyone found. Read the legislature's own record yourself and fill the
+same packet a `legislative-clerk` writes, under the rules and terms in
+`.claude/agents/legislative-clerk.md` ("Terms you use, exactly", "Reading",
+"For each session on the card"), with `"packet": "review"`. Every date needs
+a quoted source you opened; a date you could not read stays blank. You may
+read `config/legislative_sessions.json` only for its `death_rules`; do not
+use another state's entry as evidence. `python scripts/legislative_sessions.py
+apply` writes a session only where your dates and rule match the draft's.
+
 ## Mode 2: claim check
 
 Queues `queue_row`, `negative_check` and `brief`: the card holds the drafted row's
