@@ -130,7 +130,12 @@ def test_linn_ia_shows_the_held_back_moratorium_and_not_linn_ks(data):
     held = [r["source_record_id"] for r in p["not_published"]["held_back"]]
     assert "REC-0118" in held
     assert all(r["state"] == "IA" for r in p["in_county"]["restrictions"])
-    assert any("KS" in f for f in p["flags"])          # same-name warning
+    # Same-name warning: it shows only while a Linn County, KS record is published.
+    # The 2026-12-07 verification batch read the KS wind moratorium (sabin:REC-0130)
+    # as contradicted, so that row can be held back and the warning then has no twin.
+    ks = [r for r in data.restrictions + data.projects
+          if r.get("state") == "KS" and "linn" in r.get("jurisdiction", "").lower()]
+    assert any("KS" in f for f in p["flags"]) == bool(ks)
 
 
 def test_nicholas_ky_finds_the_multi_county_flemingsburg_project_next_door(data):
